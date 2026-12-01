@@ -98,33 +98,46 @@
     }
   ];
 
-  // Ultra-Fast Studio Preloader (0% -> 100% in ~0.85s)
+  // Ultra-Fast Circular SVG Studio Preloader (0% -> 100% in ~0.82s)
   const loader = document.getElementById('studioLoader');
-  const loaderBar = document.getElementById('loaderBar');
+  const loaderRing = document.getElementById('loaderRing');
   const loaderPct = document.getElementById('loaderPct');
+  const RING_CIRC = 2 * Math.PI * 52; // ~326.73
   const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (loader) {
     if (prefersReduced) {
       loader.classList.add('is-done');
     } else {
-      let pct = 0;
       const start = performance.now();
-      const duration = 780;
+      const duration = 820;
       function tick(now) {
         const progress = Math.min(1, (now - start) / duration);
-        // Smooth ease-out curve from 0 to 100
-        pct = Math.round((1 - Math.pow(1 - progress, 3)) * 100);
-        if (loaderBar) loaderBar.style.width = `${pct}%`;
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const pct = Math.round(eased * 100);
+        if (loaderRing) {
+          loaderRing.style.strokeDashoffset = String(RING_CIRC * (1 - eased));
+        }
         if (loaderPct) loaderPct.textContent = `${pct}%`;
         if (progress < 1) {
           requestAnimationFrame(tick);
         } else {
-          setTimeout(() => loader.classList.add('is-done'), 140);
+          setTimeout(() => loader.classList.add('is-done'), 160);
         }
       }
       requestAnimationFrame(tick);
-      setTimeout(() => loader.classList.add('is-done'), 1600);
+      setTimeout(() => loader.classList.add('is-done'), 1700);
     }
+  }
+
+  // Anti-Spam Bot Email Assembly (Protects Gmail from HTML Scraper Bots)
+  const studioEmail = ['aichashiq', 'gmail.com'].join('@');
+  const directEmailLink = document.getElementById('directEmailLink');
+  const protectedEmailText = document.getElementById('protectedEmailText');
+  if (protectedEmailText) {
+    protectedEmailText.textContent = `${studioEmail} · Send mascot references, logos & briefs`;
+  }
+  if (directEmailLink) {
+    directEmailLink.href = `mailto:${studioEmail}?subject=${encodeURIComponent('2D Mascot / Design Project Inquiry (From Portfolio)')}`;
   }
 
   // Live Scroll Progress Bar + Active Scroll-Spy Header Nav
@@ -276,7 +289,7 @@
     sendEmailBrief.addEventListener('click', () => {
       trackEvent('brief_submit', { channel: 'email', service: selectedService });
       const subj = `Project Inquiry: ${selectedService}`;
-      window.location.href = `mailto:aichashiq@gmail.com?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(buildMessage())}`;
+      window.location.href = `mailto:${studioEmail}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(buildMessage())}`;
     });
   }
 
@@ -284,13 +297,13 @@
   const copyBtn = document.getElementById('copyEmailBtn');
   if (copyBtn) {
     copyBtn.addEventListener('click', async () => {
-      const email = copyBtn.dataset.email || 'aichashiq@gmail.com';
+      trackEvent('hire_click', { platform: 'email_copy' });
       try {
-        await navigator.clipboard.writeText(email);
+        await navigator.clipboard.writeText(studioEmail);
         copyBtn.textContent = 'Copied ✓';
         setTimeout(() => (copyBtn.textContent = 'Copy Email'), 2000);
       } catch {
-        window.prompt('Copy email address:', email);
+        window.prompt('Copy email address:', studioEmail);
       }
     });
   }
