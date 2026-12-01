@@ -5,36 +5,52 @@
       cat: '2D Brand Mascot · Featured',
       service: '2D Mascot / Character',
       title: 'Multi-Pose 2D Cartoon Character Pack',
-      desc: 'Consistent multi-pose character sheet designed for brand mascots, sticker packs, packaging, marketing campaigns, and 2D animated shorts.',
+      desc: 'Consistent multi-pose character lineup across construction, streetwear, tech, and corporate styles — built cleanly in vectors for brand identity, merch, and 2D motion.',
       specs: 'Format: Multi-Pose Vector Set (AI, EPS, SVG, 300 DPI PNG) · Full Commercial Rights'
     },
     {
-      img: 'assets/mascot-showcase.jpg',
-      cat: '2D Mascots & Branding',
+      img: 'assets/behance-fox.jpg',
+      cat: 'Corporate 2D Mascot · 2026 Behance',
       service: '2D Mascot / Character',
-      title: 'Custom 2D Brand Mascot & Character System',
-      desc: 'Original hand-crafted cartoon mascots designed for restaurants, clothing labels, and consumer brands—built cleanly in vectors so they scale anywhere.',
-      specs: 'Tools: Adobe Illustrator & Clip Studio Paint EX · Full Commercial Rights Included'
+      title: 'Executive Fennec Fox — Corporate 2D Brand Mascot',
+      desc: 'Sharp executive 2D mascot character designed in Adobe Illustrator for SaaS, finance, consulting, and premium brand identities.',
+      specs: 'Tool: Adobe Illustrator · Scalable Vector AI/EPS/SVG + High-Res Transparent PNG'
     },
     {
-      img: 'assets/mascot-head.jpg',
-      cat: '2D Brand Mascot',
+      img: 'assets/behance-tiger.jpg',
+      cat: 'Esports & Gaming Mascot · 2026 Behance',
       service: '2D Mascot / Character',
-      title: 'Original 2D Character Head Emblem',
-      desc: 'High-impact cartoon character emblem with confident line weights and bold shading crafted for merch patches, stickers, and creator branding.',
-      specs: 'Deliverables: Layered Vector AI/EPS/SVG + Transparent High-Res PNG'
+      title: 'White Tiger Ninja — Esports & Gaming 2D Mascot',
+      desc: 'Dynamic vector mascot character crafted with bold clean line weights for esports jerseys, creator merch, stickers, and stream branding.',
+      specs: 'Tool: Adobe Illustrator · Print, Merch & Digital Ready Source Files'
+    },
+    {
+      img: 'assets/behance-set2.jpg',
+      cat: 'Character Pack · 2026 Behance',
+      service: '2D Mascot / Character',
+      title: 'Action, Chibi & Streetwear 5-Character Lineup',
+      desc: 'Versatile multi-style 2D character sheet covering fantasy, chibi, cartoon, and urban streetwear illustration tailored for games, comics, and apparel.',
+      specs: 'Tools: Adobe Illustrator & Clip Studio Paint EX · Full Commercial Rights'
+    },
+    {
+      img: 'assets/behance-skeleton.jpg',
+      cat: 'Streetwear Brand Mascot · 2026 Behance',
+      service: '2D Mascot / Character',
+      title: 'Streetwear Skeleton — Custom Client Merch Mascot',
+      desc: 'Custom commissioned character illustration created for bold streetwear hoodies, T-shirts, vinyl stickers, and urban packaging.',
+      specs: 'Client Commission · Color-Separated Print-Ready Vector Artwork'
     },
     {
       img: 'assets/mascot-catdog.jpg',
       cat: '2D Character Illustration',
       service: '2D Mascot / Character',
-      title: 'Cat & Dog Duo — Custom Vector Illustration',
+      title: 'Cat & Dog Duo — Custom Brand Illustration',
       desc: 'Playful original vector character duo tailored for pet brands, greeting cards, packaging, and die-cut vinyl stickers.',
       specs: 'Tool: Adobe Illustrator · Clean Vector Layers & Print-Ready Colors'
     },
     {
       img: 'assets/tracing-1.jpg',
-      cat: 'Manual Vector Tracing',
+      cat: 'Manual Vector Tracing · 2026 Behance',
       service: 'Manual Vector Tracing',
       title: 'Low-Res Artwork → Crisp Print-Ready Vector',
       desc: '100% manual Adobe Illustrator Pen Tool redraw transforming blurry raster art into clean, scalable vector paths ready for DTF, screen printing, and signage.',
@@ -42,27 +58,19 @@
     },
     {
       img: 'assets/tracing-2.jpg',
-      cat: 'Manual Vector Tracing',
+      cat: 'Manual Vector Tracing · 2026 Behance',
       service: 'Manual Vector Tracing',
-      title: 'Detailed Logo & Badge Vector Redraw',
-      desc: 'Rebuilt from a low-resolution file with smooth curves, balanced line weights, and crisp typography ready for embroidery digitization and apparel printing.',
+      title: 'Detailed Cartoon Chef — Manual Vector Redraw',
+      desc: 'Rebuilt manually from a low-resolution file with smooth curves, balanced line weights, and crisp color separation ready for embroidery and apparel.',
       specs: 'Tool: Adobe Illustrator · Zero Auto-Trace · Print & Embroidery Ready'
-    },
-    {
-      img: 'assets/vector-showcase.jpg',
-      cat: 'Print Prepress',
-      service: 'Manual Vector Tracing',
-      title: 'Why Print Shops Choose Manual Tracing',
-      desc: 'Side-by-side prepress breakdown showing clean anchor points, sharp outer edges, and Pantone/CMYK spot separation readiness for commercial print shops.',
-      specs: 'Format: Spot CMYK / Pantone · Ideal for DTF, Screen Print & Laser Engraving'
     },
     {
       img: 'assets/pinterest-strategy.jpg',
       cat: 'Pinterest Marketing & Pin Design',
       service: 'Pinterest Marketing & Pin Design',
       title: '3-Angle 1000×1500 Pinterest Pin System',
-      desc: 'Turning one product into 3 scroll-stopping vertical Pinterest Pin angles (Lifestyle, Benefit Checklist, Seasonal Offer) optimized for US/UK Pinterest search.',
-      specs: 'Size: 1000×1500 (2:3) · Includes SEO Pin Titles, Descriptions & Alt Text'
+      desc: 'Turning one product into 3 scroll-stopping vertical Pinterest Pin angles optimized for US/UK Pinterest search. Includes Free 2-Pin Audit & live trial Pins!',
+      specs: 'Size: 1000×1500 (2:3) · Includes SEO Pin Titles, Descriptions & Live Analytics Test'
     },
     {
       img: 'assets/pinterest-redesign.jpg',
@@ -87,14 +95,6 @@
       title: 'Bold Streetwear & Print-Ready Merch Art',
       desc: 'Original graphic design built cleanly in vectors so typography and outlines print razor-sharp across hoodies, tees, and tote bags.',
       specs: 'Format: Outlined Fonts · Color-Separated Vector Ready'
-    },
-    {
-      img: 'assets/sticker-checklist.jpg',
-      cat: 'Sticker & Print Prepress',
-      service: 'Apparel & Sticker Graphics',
-      title: '4-Rule Manufacturer Vector Checklist',
-      desc: 'Production checklist covering manual Pen Tool paths, CMYK/Pantone spot separation, 0.125" bleed + die-cut contour line, and outlined fonts.',
-      specs: 'Built for Print Shops, Sticker Makers & Apparel Founders'
     }
   ];
 
@@ -349,6 +349,9 @@
     lbTitle.textContent = w.title;
     lbDesc.textContent = w.desc;
     lbSpecs.textContent = w.specs;
+    lbHireBtn.textContent = w.service === 'Pinterest Marketing & Pin Design'
+      ? 'Claim Free 2-Pin Trial →'
+      : 'Request 1 Rough Preview →';
     lbHireBtn.onclick = () => {
       setService(w.service);
       closeLightbox();
