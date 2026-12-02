@@ -271,7 +271,7 @@ if (w < 24 || h < 12) return;
 const cs = getComputedStyle(el);
 const lh = parseFloat(cs.lineHeight) || (parseFloat(cs.fontSize) * 1.45) || 22;
 const lines = Math.max(1, Math.min(5, Math.round(h / lh)));
-el.classList.add('doodle-wavy-text');
+el.classList.add('doodle-wavy-text', 'doodle-wavy-host');
 taggedWavy.push(el);
 const svg = document.createElementNS(SVG_NS, 'svg');
 svg.setAttribute('class', 'doodle-wavy-svg');
@@ -342,7 +342,7 @@ injectedSvgs.forEach(s => s.remove());
 injectedSvgs.length = 0;
 taggedBoxes.forEach(b => b.classList.remove('doodle-box-host'));
 taggedBoxes.length = 0;
-taggedWavy.forEach(w => w.classList.remove('doodle-wavy-text'));
+taggedWavy.forEach(w => w.classList.remove('doodle-wavy-text', 'doodle-wavy-host'));
 taggedWavy.length = 0;
 }
 function runPencilEraserExit() {
@@ -350,19 +350,16 @@ if (doodleExited) return;
 doodleExited = true;
 if (doodleRingFill) doodleRingFill.style.strokeDashoffset = '0';
 if (doodlePct) doodlePct.textContent = '100%';
-rootEl.classList.add('is-doodle-erasing');
+rootEl.classList.add('is-doodle-blooming', 'is-doodle-erasing');
 if (doodleCircle) doodleCircle.classList.add('is-exiting');
 setTimeout(() => {
+rootEl.classList.remove('is-doodle-mode', 'is-doodle-prep');
+taggedWavy.forEach(w => w.classList.remove('doodle-wavy-text'));
+}, 35);
+setTimeout(() => {
 cleanupPencilSketchDOM();
-rootEl.classList.remove('is-doodle-mode', 'is-doodle-prep', 'is-doodle-drawing', 'is-doodle-erasing');
+rootEl.classList.remove('is-doodle-drawing', 'is-doodle-erasing', 'is-doodle-blooming');
 if (doodleCircle) doodleCircle.classList.remove('is-visible', 'is-exiting');
-rootEl.classList.add('is-site-entering');
-void rootEl.offsetHeight;
-requestAnimationFrame(() => {
-rootEl.classList.remove('is-site-entering');
-rootEl.classList.add('is-site-revealing');
-setTimeout(() => rootEl.classList.remove('is-site-revealing'), 560);
-});
 }, 940);
 }
 if (doodleCircle) {
