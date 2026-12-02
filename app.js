@@ -34,12 +34,12 @@ desc: 'Friendly, confident 2D brand mascot illustrated for construction, HVAC, r
 specs: 'Tool: Adobe Illustrator · Print, Vehicle Wrap & Merch Ready Vector Files'
 },
 {
-img: 'assets/mascot-pitbull.jpg?v=12',
-cat: 'Pet & Merch Mascot · Client Commission',
+img: 'assets/mascot-cat.jpg?v=13',
+cat: 'EdTech & SaaS Mascot · 2026 Behance',
 service: '2D Mascot / Character',
-title: 'American Bully Pitbull — Custom Vector Mascot',
-desc: 'Clean client-commissioned vector dog mascot built with razor-sharp line weights for pet brands, kennels, decals, and apparel.',
-specs: 'Tool: Adobe Illustrator · Manual Vector Art · Full Commercial Rights'
+title: 'Smart Black Cat — EdTech & Tech Mascot',
+desc: 'Modern tech-savvy 2D mascot character illustrated in Adobe Illustrator for EdTech platforms, SaaS startups, mobile apps, and digital agencies.',
+specs: 'Tool: Adobe Illustrator · Scalable Vector AI/EPS/SVG + High-Res Transparent PNG'
 },
 {
 img: 'assets/behance-set2.jpg?v=12',
@@ -59,11 +59,19 @@ specs: 'Client Commission · Color-Separated Print-Ready Vector Artwork'
 },
 {
 img: 'assets/vector-8pack.jpg?v=12',
-cat: 'Bulk Manual Vector Retrace · 2026',
+cat: 'Manual Vector Retrace · 2026',
 service: 'Manual Vector Tracing',
 title: '8-Character Streetwear Manual Vector Retrace Pack',
 desc: 'Complete 8-character streetwear apparel set hand-traced 100% manually using the Adobe Illustrator Pen Tool for crisp commercial screen print and DTF production.',
 specs: 'Tool: Adobe Illustrator · 100% Manual Pen Tool · AI, EPS, SVG, CMYK PDF'
+},
+{
+img: 'assets/mascot-pitbull.jpg?v=12',
+cat: 'Manual Vector Retrace · Client Order',
+service: 'Manual Vector Tracing',
+title: 'American Bully Pitbull — Client Vector Retrace',
+desc: '100% hand-traced Adobe Illustrator vector retrace commissioned for a client — clean scalable outlines ready for apparel, decals, kennels, and merch.',
+specs: 'Tool: Adobe Illustrator · 100% Manual Pen Tool · AI, EPS, SVG, Print PDF'
 },
 {
 img: 'assets/tracing-1.jpg?v=12',
@@ -227,9 +235,18 @@ filterBtns.forEach(b => {
 b.classList.toggle('active', b === btn);
 b.setAttribute('aria-selected', String(b === btn));
 });
+let visIdx = 0;
 cards.forEach(c => {
 const show = cat === 'all' || c.dataset.cat === cat;
 c.classList.toggle('is-hidden', !show);
+if (show && !prefersReduced) {
+c.classList.remove('is-visible', 'from-top');
+c.style.transitionDelay = '0ms';
+void c.offsetWidth;
+c.style.transitionDelay = `${(visIdx % 4) * 55}ms`;
+c.classList.add('is-visible');
+visIdx++;
+}
 });
 });
 });
@@ -402,9 +419,23 @@ window.prompt('Copy email address:', studioEmail);
 }
 const statCards = document.querySelectorAll('.circle-stat-card');
 const STAT_CIRC = 2 * Math.PI * 50;
+const statRafMap = new WeakMap();
+function resetStatCard(card) {
+const prevRaf = statRafMap.get(card);
+if (prevRaf) cancelAnimationFrame(prevRaf);
+statRafMap.delete(card);
+const ring = card.querySelector('.stat-fill');
+const numEl = card.querySelector('.count-num');
+const dec = parseInt(card.dataset.decimal || '0', 10);
+if (ring) {
+ring.style.transition = 'none';
+ring.style.strokeDashoffset = String(STAT_CIRC);
+}
+if (numEl) numEl.textContent = dec ? '0.0' : '0';
+}
 function animateStatCard(card) {
-if (card.dataset.animated === 'true') return;
-card.dataset.animated = 'true';
+const prevRaf = statRafMap.get(card);
+if (prevRaf) cancelAnimationFrame(prevRaf);
 const target = parseFloat(card.dataset.target || '0');
 const dec = parseInt(card.dataset.decimal || '0', 10);
 const pct = parseFloat(card.dataset.percent || '100') / 100;
@@ -416,51 +447,65 @@ if (numEl) numEl.textContent = dec ? target.toFixed(dec) : String(Math.round(tar
 return;
 }
 if (ring) {
+ring.style.transition = 'none';
+ring.style.strokeDashoffset = String(STAT_CIRC);
+void ring.getBoundingClientRect();
+ring.style.transition = 'stroke-dashoffset 1.25s cubic-bezier(0.22, 1, 0.36, 1)';
 requestAnimationFrame(() => {
 ring.style.strokeDashoffset = String(STAT_CIRC * (1 - pct));
 });
 }
 const start = performance.now();
-const dur = 1350;
+const dur = 1250;
 function step(now) {
 const p = Math.min(1, (now - start) / dur);
 const eased = 1 - Math.pow(1 - p, 3);
 const val = target * eased;
 if (numEl) numEl.textContent = dec ? val.toFixed(dec) : String(Math.round(val));
-if (p < 1) requestAnimationFrame(step);
+if (p < 1) {
+statRafMap.set(card, requestAnimationFrame(step));
+} else {
+statRafMap.delete(card);
 }
-requestAnimationFrame(step);
+}
+statRafMap.set(card, requestAnimationFrame(step));
 }
 if (statCards.length) {
 if (!prefersReduced && 'IntersectionObserver' in window) {
-const statIO = new IntersectionObserver((entries, obs) => {
+const statIO = new IntersectionObserver(entries => {
 entries.forEach(entry => {
 if (entry.isIntersecting) {
 animateStatCard(entry.target);
-obs.unobserve(entry.target);
+} else {
+resetStatCard(entry.target);
 }
 });
-}, { threshold: 0.25 });
+}, { threshold: 0.18 });
 statCards.forEach(c => statIO.observe(c));
 } else {
 statCards.forEach(animateStatCard);
 }
 }
-const revealTargets = document.querySelectorAll('.work-card, .service-card, .review-card, .about-portrait-card, .timeline-item, .cred-card, .hire-panel, .neon-callout');
+const revealTargets = document.querySelectorAll('.client-ribbon, .hero-copy, .proof-frame, .section-head, .work-card, .portfolio-more, .service-card, .circle-stat-card, .review-card, .about-portrait-card, .timeline-item, .cred-card, .hire-panel, .neon-callout, .faq-list details');
 const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (!reducedMotion && 'IntersectionObserver' in window) {
 revealTargets.forEach((el, idx) => {
 el.classList.add('reveal');
-el.style.transitionDelay = `${(idx % 3) * 55}ms`;
+el.dataset.stagger = String((idx % 4) * 55);
 });
-const io = new IntersectionObserver((entries, obs) => {
+const io = new IntersectionObserver(entries => {
 entries.forEach(entry => {
+const el = entry.target;
 if (entry.isIntersecting) {
-entry.target.classList.add('is-visible');
-obs.unobserve(entry.target);
+el.style.transitionDelay = `${el.dataset.stagger || 0}ms`;
+el.classList.add('is-visible');
+} else {
+el.style.transitionDelay = '0ms';
+el.classList.remove('is-visible');
+el.classList.toggle('from-top', entry.boundingClientRect.top < 0);
 }
 });
-}, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+}, { threshold: 0.06, rootMargin: '0px 0px -24px 0px' });
 revealTargets.forEach(el => io.observe(el));
 }
 const lightbox = document.getElementById('lightbox');
