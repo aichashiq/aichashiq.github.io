@@ -168,38 +168,165 @@ const doodleRingFill = document.getElementById('doodleRingFill');
 const doodlePct = document.getElementById('doodlePct');
 const DOODLE_CIRC = 2 * Math.PI * 42;
 const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SVG_NS = 'http://www.w3.org/2000/svg';
 let doodleExited = false;
-function runUnifiedDoodleExit() {
+const injectedSvgs = [];
+const taggedBoxes = [];
+const taggedItems = [];
+const rand = (min, max) => Math.round(min + Math.random() * (max - min));
+const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+function makeStrokePath(d, width, opacity, inMin, inMax, outMin, outMax) {
+const p = document.createElementNS(SVG_NS, 'path');
+p.setAttribute('d', d);
+p.setAttribute('pathLength', '100');
+p.setAttribute('class', 'ds-stroke');
+p.setAttribute('stroke-width', String(width));
+if (opacity < 1) p.setAttribute('stroke-opacity', String(opacity));
+p.style.setProperty('--s-in', `${rand(inMin, inMax)}ms`);
+p.style.setProperty('--s-dur', `${rand(340, 560)}ms`);
+p.style.setProperty('--s-out', `${rand(outMin, outMax)}ms`);
+p.style.setProperty('--s-edur', `${rand(300, 470)}ms`);
+p.style.setProperty('--s-edir', Math.random() < 0.5 ? '-102' : '102');
+return p;
+}
+function injectBoxSketch(el, isImgBox) {
+el.classList.add('doodle-box-host');
+taggedBoxes.push(el);
+const svg = document.createElementNS(SVG_NS, 'svg');
+svg.setAttribute('class', 'doodle-sketch-svg');
+svg.setAttribute('viewBox', '0 0 300 200');
+svg.setAttribute('preserveAspectRatio', 'none');
+svg.setAttribute('aria-hidden', 'true');
+const topWob = rand(1, 4);
+const botWob = rand(196, 199);
+const leftWob = rand(1, 4);
+const rightWob = rand(296, 299);
+svg.appendChild(makeStrokePath(`M 4 3 Q 150 ${topWob} 296 3`, 1.75, 0.9, 0, 440, 0, 410));
+svg.appendChild(makeStrokePath(`M 297 4 Q ${rightWob} 100 297 196`, 1.75, 0.9, 0, 440, 0, 410));
+svg.appendChild(makeStrokePath(`M 296 197 Q 150 ${botWob} 4 197`, 1.75, 0.9, 0, 440, 0, 410));
+svg.appendChild(makeStrokePath(`M 3 196 Q ${leftWob} 100 3 4`, 1.75, 0.9, 0, 440, 0, 410));
+if (isImgBox) {
+svg.appendChild(makeStrokePath('M 7 6 Q 152 103 293 194', 1.35, 0.52, 40, 460, 0, 390));
+svg.appendChild(makeStrokePath('M 293 6 Q 148 103 7 194', 1.35, 0.52, 40, 460, 0, 390));
+}
+el.appendChild(svg);
+injectedSvgs.push(svg);
+if (isImgBox) {
+const ico = document.createElementNS(SVG_NS, 'svg');
+ico.setAttribute('class', 'doodle-sketch-icon');
+ico.setAttribute('viewBox', '0 0 100 80');
+ico.setAttribute('aria-hidden', 'true');
+const bg = document.createElementNS(SVG_NS, 'path');
+bg.setAttribute('d', 'M 10 12 C 34 9 68 10 90 13 C 93 32 92 54 89 69 C 66 72 32 71 11 68 C 8 50 9 28 10 12 Z');
+bg.setAttribute('class', 'ds-box-fill');
+bg.style.setProperty('--s-in', `${rand(80, 320)}ms`);
+bg.style.setProperty('--s-out', `${rand(40, 320)}ms`);
+ico.appendChild(bg);
+ico.appendChild(makeStrokePath('M 10 12 C 34 9 68 10 90 13 C 93 32 92 54 89 69 C 66 72 32 71 11 68 C 8 50 9 28 10 12 Z', 2.0, 0.95, 60, 440, 20, 410));
+ico.appendChild(makeStrokePath('M 33 25 A 6 6 0 1 0 33.1 25 Z', 1.7, 0.9, 100, 480, 0, 400));
+ico.appendChild(makeStrokePath('M 33 15 V 12 M 43 25 H 46 M 33 35 V 38 M 23 25 H 20', 1.35, 0.8, 120, 480, 0, 380));
+ico.appendChild(makeStrokePath('M 17 62 Q 35 38 50 50 Q 66 33 84 62', 1.9, 0.92, 90, 470, 0, 410));
+el.appendChild(ico);
+injectedSvgs.push(ico);
+}
+}
+function preparePencilSketchDOM() {
+const hdr = document.querySelector('.site-header');
+if (hdr) {
+const hSvg = document.createElementNS(SVG_NS, 'svg');
+hSvg.setAttribute('class', 'doodle-sketch-svg');
+hSvg.setAttribute('viewBox', '0 0 1000 10');
+hSvg.setAttribute('preserveAspectRatio', 'none');
+hSvg.setAttribute('aria-hidden', 'true');
+hSvg.style.top = 'auto';
+hSvg.style.height = '6px';
+hSvg.style.bottom = '-2px';
+hSvg.appendChild(makeStrokePath('M 2 5 Q 500 2 998 5', 1.6, 0.85, 20, 240, 40, 360));
+hdr.appendChild(hSvg);
+injectedSvgs.push(hSvg);
+}
+const boxSel = '.client-ribbon, .proof-frame, .work-card, .service-card, .circle-stat-card, .review-card, .about-portrait-card, .cred-card, .hire-panel, .all-work-banner, .channel-card, .payment-box, .quick-brief, .portfolio-more, .faq-list details, .timeline-item';
+const imgSel = '.work-thumb, .proof-main-shot, .sub-shot';
+document.querySelectorAll(boxSel).forEach(el => injectBoxSketch(el, false));
+document.querySelectorAll(imgSel).forEach(el => injectBoxSketch(el, true));
+const textSel = [
+'.brand', '.nav-links a', '.theme-toggle', '.header-actions .btn',
+'.client-ribbon > span', '.eyebrow',
+'h1', 'h2', 'h3', 'h4', 'p', '.trust-strip li', '.service-list li',
+'.hero-cta-row .btn', '.filter-btn', '.pill',
+'.spec-pill', '.designer-chip', '.shot-caption-bar', '.sub-shot span',
+'.proof-footer .mono-label', '.proof-footer strong', '.proof-footer .mini-cta',
+'.section-kicker', '.work-cat', '.zoom-pill',
+'.service-num', '.service-tag', '.service-link',
+'.rev-stars', '.rev-platform', '.rev-author', '.circle-label', '.circle-value',
+'.cred-tag', '.panel-badge', '.pay-badge', '.time-badge',
+'.channel-card strong', '.channel-card span', '.payment-box strong', '.payment-box span',
+'.quick-brief label', '.quick-brief input', '.quick-brief textarea', '.quick-brief .btn',
+'.all-work-banner .btn', '.hire-panel .btn', '.neon-callout-inner',
+'.faq-list summary', '.site-footer a'
+].join(',');
+const skDirs = ['sk-lr', 'sk-lr', 'sk-rl', 'sk-tb'];
+const erDirs = ['er-lr', 'er-rl', 'er-bt'];
+document.querySelectorAll(textSel).forEach(el => {
+if (el.closest('.doodle-sketch-item') || el.closest('#doodleCircle') || el.closest('#lightbox')) return;
+const sk = pick(skDirs);
+const er = pick(erDirs);
+el.classList.add('doodle-sketch-item', sk, er);
+el.style.setProperty('--dd-in', `${rand(0, 480)}ms`);
+el.style.setProperty('--dd-dur', `${rand(340, 540)}ms`);
+el.style.setProperty('--dd-out', `${rand(0, 440)}ms`);
+el.style.setProperty('--dd-edur', `${rand(300, 460)}ms`);
+taggedItems.push({ el, sk, er });
+});
+}
+function cleanupPencilSketchDOM() {
+injectedSvgs.forEach(s => s.remove());
+injectedSvgs.length = 0;
+taggedBoxes.forEach(b => b.classList.remove('doodle-box-host'));
+taggedBoxes.length = 0;
+taggedItems.forEach(({ el, sk, er }) => {
+el.classList.remove('doodle-sketch-item', sk, er);
+el.style.removeProperty('--dd-in');
+el.style.removeProperty('--dd-dur');
+el.style.removeProperty('--dd-out');
+el.style.removeProperty('--dd-edur');
+});
+taggedItems.length = 0;
+}
+function runPencilEraserExit() {
 if (doodleExited) return;
 doodleExited = true;
 if (doodleRingFill) doodleRingFill.style.strokeDashoffset = '0';
 if (doodlePct) doodlePct.textContent = '100%';
-rootEl.classList.add('is-doodle-exiting');
+rootEl.classList.add('is-doodle-erasing');
 if (doodleCircle) doodleCircle.classList.add('is-exiting');
 setTimeout(() => {
-rootEl.classList.remove('is-doodle-mode', 'is-doodle-entering', 'is-doodle-exiting');
+cleanupPencilSketchDOM();
+rootEl.classList.remove('is-doodle-mode', 'is-doodle-prep', 'is-doodle-drawing', 'is-doodle-erasing');
 if (doodleCircle) doodleCircle.classList.remove('is-visible', 'is-exiting');
 rootEl.classList.add('is-site-entering');
 void rootEl.offsetHeight;
 requestAnimationFrame(() => {
 rootEl.classList.remove('is-site-entering');
 rootEl.classList.add('is-site-revealing');
-setTimeout(() => rootEl.classList.remove('is-site-revealing'), 600);
+setTimeout(() => rootEl.classList.remove('is-site-revealing'), 560);
 });
-}, 550);
+}, 940);
 }
 if (doodleCircle) {
 if (prefersReduced) {
-rootEl.classList.remove('is-doodle-mode', 'is-doodle-entering', 'is-doodle-exiting');
+rootEl.classList.remove('is-doodle-mode', 'is-doodle-prep', 'is-doodle-drawing', 'is-doodle-erasing');
 } else {
-rootEl.classList.add('is-doodle-mode', 'is-doodle-entering');
+rootEl.classList.add('is-doodle-mode');
+preparePencilSketchDOM();
+rootEl.classList.remove('is-doodle-prep');
 if (doodleRingFill) doodleRingFill.style.strokeDashoffset = String(DOODLE_CIRC);
 if (doodlePct) doodlePct.textContent = '0%';
 requestAnimationFrame(() => {
 requestAnimationFrame(() => {
-rootEl.classList.remove('is-doodle-entering');
+rootEl.classList.add('is-doodle-drawing');
 doodleCircle.classList.add('is-visible');
-const loadDuration = 1120;
+const loadDuration = 1280;
 const start = performance.now();
 function tickIn(now) {
 const p = Math.min(1, (now - start) / loadDuration);
@@ -212,13 +339,13 @@ if (doodlePct) doodlePct.textContent = `${pct}%`;
 if (p < 1) {
 requestAnimationFrame(tickIn);
 } else {
-setTimeout(runUnifiedDoodleExit, 180);
+setTimeout(runPencilEraserExit, 180);
 }
 }
 requestAnimationFrame(tickIn);
 });
 });
-setTimeout(runUnifiedDoodleExit, 2400);
+setTimeout(runPencilEraserExit, 2800);
 }
 }
 const studioEmail = ['aichashiq', 'gmail.com'].join('@');
