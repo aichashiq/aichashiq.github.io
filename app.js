@@ -131,19 +131,21 @@ specs: 'Format: Outlined Fonts · Color-Separated Vector Ready'
 }
 ];
 const doodleLoader = document.getElementById('doodleLoader');
-const doodleProgress = document.getElementById('doodleProgress');
+const doodleRingFill = document.getElementById('doodleRingFill');
 const doodlePct = document.getElementById('doodlePct');
 const doodleStatus = document.getElementById('doodleStatus');
+const DOODLE_CIRC = 2 * Math.PI * 54;
 const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 let doodleRaf = null;
-let doodleTimer = null;
+let doodleExitTimer = null;
+let doodleDoneTimer = null;
 const WF_LABELS = {
-hero: 'Sketching studio…',
-work: 'Sketching portfolio…',
-services: 'Sketching services…',
-reviews: 'Sketching reviews…',
-about: 'Sketching profile…',
-hire: 'Sketching hire hub…'
+hero: 'Studio',
+work: 'Portfolio',
+services: 'Services',
+reviews: 'Reviews',
+about: 'About Me',
+hire: 'Hire Hub'
 };
 function hashToWf(hash) {
 const h = (hash || '').toLowerCase();
@@ -152,23 +154,39 @@ if (h === '#services') return 'services';
 if (h === '#reviews') return 'reviews';
 if (h === '#about') return 'about';
 if (h === '#hire' || h === '#quick-brief') return 'hire';
-return 'hero';
+return '';
+}
+function detectSectionAtScroll() {
+const y = window.scrollY + 220;
+const order = ['work', 'services', 'reviews', 'about', 'hire'];
+let found = 'hero';
+for (const id of order) {
+const el = document.getElementById(id);
+if (el && el.offsetTop <= y) found = id;
+}
+return found;
+}
+function saveCurrentSection(wf) {
+try { sessionStorage.setItem('aichashiq_last_wf', wf); } catch {}
 }
 function runDoodleLoad(wfKey, durationMs, fastMode, onMidScroll) {
 if (!doodleLoader) return;
 if (prefersReduced) {
-doodleLoader.classList.remove('is-active', 'is-fast');
+doodleLoader.classList.remove('is-active', 'is-exiting', 'is-fast');
 doodleLoader.classList.add('is-done');
 if (onMidScroll) onMidScroll();
 return;
 }
 if (doodleRaf) cancelAnimationFrame(doodleRaf);
-clearTimeout(doodleTimer);
-doodleLoader.setAttribute('data-wf', wfKey || 'hero');
-if (doodleStatus) doodleStatus.textContent = WF_LABELS[wfKey] || 'Sketching page…';
-if (doodleProgress) doodleProgress.style.width = '0%';
+clearTimeout(doodleExitTimer);
+clearTimeout(doodleDoneTimer);
+const key = WF_LABELS[wfKey] ? wfKey : 'hero';
+doodleLoader.setAttribute('data-wf', key);
+saveCurrentSection(key);
+if (doodleStatus) doodleStatus.textContent = WF_LABELS[key];
+if (doodleRingFill) doodleRingFill.style.strokeDashoffset = String(DOODLE_CIRC);
 if (doodlePct) doodlePct.textContent = '0%';
-doodleLoader.classList.remove('is-done', 'is-active', 'is-fast');
+doodleLoader.classList.remove('is-done', 'is-exiting', 'is-active', 'is-fast');
 void doodleLoader.offsetWidth;
 if (fastMode) doodleLoader.classList.add('is-fast');
 doodleLoader.classList.add('is-active');
@@ -178,29 +196,38 @@ setTimeout(onMidScroll, 60);
 const start = performance.now();
 function tick(now) {
 const p = Math.min(1, (now - start) / durationMs);
-const eased = 1 - Math.pow(1 - p, 2.6);
+const eased = 1 - Math.pow(1 - p, 2.5);
 const pct = Math.round(eased * 100);
-if (doodleProgress) doodleProgress.style.width = `${pct}%`;
+if (doodleRingFill) {
+doodleRingFill.style.strokeDashoffset = String(DOODLE_CIRC * (1 - eased));
+}
 if (doodlePct) doodlePct.textContent = `${pct}%`;
 if (p < 1) {
 doodleRaf = requestAnimationFrame(tick);
 } else {
 doodleRaf = null;
-doodleTimer = setTimeout(() => {
-doodleLoader.classList.add('is-done');
+doodleExitTimer = setTimeout(() => {
 doodleLoader.classList.remove('is-active');
-}, fastMode ? 110 : 180);
+doodleLoader.classList.add('is-exiting');
+if (doodleRingFill) doodleRingFill.style.strokeDashoffset = String(DOODLE_CIRC);
+doodleDoneTimer = setTimeout(() => {
+doodleLoader.classList.add('is-done');
+doodleLoader.classList.remove('is-exiting', 'is-fast');
+}, 720);
+}, fastMode ? 80 : 140);
 }
 }
 doodleRaf = requestAnimationFrame(tick);
-doodleTimer = setTimeout(() => {
-doodleLoader.classList.add('is-done');
-doodleLoader.classList.remove('is-active');
-}, durationMs + 700);
 }
 if (doodleLoader) {
-const initialWf = hashToWf(location.hash);
-runDoodleLoad(initialWf, 1080, false);
+let initialWf = hashToWf(location.hash);
+if (!initialWf) {
+const liveScrollWf = window.scrollY > 120 ? detectSectionAtScroll() : '';
+let savedWf = '';
+try { savedWf = sessionStorage.getItem('aichashiq_last_wf') || ''; } catch {}
+initialWf = liveScrollWf || (WF_LABELS[savedWf] ? savedWf : 'hero');
+}
+runDoodleLoad(initialWf, 1020, false);
 }
 document.querySelectorAll('.nav-links a[href^="#"], .mobile-nav a[href^="#"], .brand[href="#top"], .header-actions a[href^="#"]').forEach(link => {
 link.addEventListener('click', e => {
@@ -209,7 +236,7 @@ if (!href || !href.startsWith('#')) return;
 const target = document.querySelector(href);
 if (!target) return;
 e.preventDefault();
-const wfKey = hashToWf(href);
+const wfKey = hashToWf(href) || 'hero';
 runDoodleLoad(wfKey, 560, true, () => {
 if (href === '#top') {
 window.scrollTo({ top: 0, behavior: 'instant' });
@@ -248,7 +275,11 @@ if (sec.offsetTop <= offset) activeId = sec.id;
 navAnchors.forEach(a => {
 a.classList.toggle('active-link', a.getAttribute('href') === `#${activeId}`);
 });
+if (doodleLoader && doodleLoader.classList.contains('is-done')) {
+saveCurrentSection(activeId || 'hero');
 }
+}
+window.addEventListener('beforeunload', () => saveCurrentSection(detectSectionAtScroll()));
 window.addEventListener('scroll', onScroll, { passive: true });
 onScroll();
 const yearEl = document.getElementById('yearNow');
