@@ -228,6 +228,7 @@ taggedBoxes.push(el);
 const svg = document.createElementNS(SVG_NS, 'svg');
 svg.setAttribute('class', 'doodle-sketch-svg');
 svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+svg.setAttribute('preserveAspectRatio', 'none');
 svg.setAttribute('aria-hidden', 'true');
 const pad = 1.5;
 const amp = isCompact ? 1.55 : 2.1;
