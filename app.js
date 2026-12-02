@@ -130,123 +130,68 @@ desc: 'Original graphic design built cleanly in vectors so typography and outlin
 specs: 'Format: Outlined Fonts · Color-Separated Vector Ready'
 }
 ];
-const doodleLoader = document.getElementById('doodleLoader');
+const rootEl = document.documentElement;
+const doodleCircle = document.getElementById('doodleCircle');
 const doodleRingFill = document.getElementById('doodleRingFill');
 const doodlePct = document.getElementById('doodlePct');
-const doodleStatus = document.getElementById('doodleStatus');
-const DOODLE_CIRC = 2 * Math.PI * 54;
+const DOODLE_CIRC = 2 * Math.PI * 43;
 const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-let doodleRaf = null;
-let doodleExitTimer = null;
-let doodleDoneTimer = null;
-const WF_LABELS = {
-hero: 'Studio',
-work: 'Portfolio',
-services: 'Services',
-reviews: 'Reviews',
-about: 'About Me',
-hire: 'Hire Hub'
-};
-function hashToWf(hash) {
-const h = (hash || '').toLowerCase();
-if (h === '#work') return 'work';
-if (h === '#services') return 'services';
-if (h === '#reviews') return 'reviews';
-if (h === '#about') return 'about';
-if (h === '#hire' || h === '#quick-brief') return 'hire';
-return '';
+function finishDoodleMode() {
+rootEl.classList.add('is-doodle-transitioning');
+rootEl.classList.remove('is-doodle-mode');
+if (doodleCircle) {
+doodleCircle.classList.remove('is-visible', 'is-exiting');
 }
-function detectSectionAtScroll() {
-const y = window.scrollY + 220;
-const order = ['work', 'services', 'reviews', 'about', 'hire'];
-let found = 'hero';
-for (const id of order) {
-const el = document.getElementById(id);
-if (el && el.offsetTop <= y) found = id;
+setTimeout(() => rootEl.classList.remove('is-doodle-transitioning'), 650);
 }
-return found;
-}
-function saveCurrentSection(wf) {
-try { sessionStorage.setItem('aichashiq_last_wf', wf); } catch {}
-}
-function runDoodleLoad(wfKey, durationMs, fastMode, onMidScroll) {
-if (!doodleLoader) return;
+if (doodleCircle) {
 if (prefersReduced) {
-doodleLoader.classList.remove('is-active', 'is-exiting', 'is-fast');
-doodleLoader.classList.add('is-done');
-if (onMidScroll) onMidScroll();
-return;
-}
-if (doodleRaf) cancelAnimationFrame(doodleRaf);
-clearTimeout(doodleExitTimer);
-clearTimeout(doodleDoneTimer);
-const key = WF_LABELS[wfKey] ? wfKey : 'hero';
-doodleLoader.setAttribute('data-wf', key);
-saveCurrentSection(key);
-if (doodleStatus) doodleStatus.textContent = WF_LABELS[key];
+rootEl.classList.remove('is-doodle-mode');
+} else {
+rootEl.classList.add('is-doodle-mode');
+doodleCircle.classList.add('is-visible');
 if (doodleRingFill) doodleRingFill.style.strokeDashoffset = String(DOODLE_CIRC);
 if (doodlePct) doodlePct.textContent = '0%';
-doodleLoader.classList.remove('is-done', 'is-exiting', 'is-active', 'is-fast');
-void doodleLoader.offsetWidth;
-if (fastMode) doodleLoader.classList.add('is-fast');
-doodleLoader.classList.add('is-active');
-if (onMidScroll) {
-setTimeout(onMidScroll, 60);
-}
+const loadDuration = 1080;
 const start = performance.now();
-function tick(now) {
-const p = Math.min(1, (now - start) / durationMs);
-const eased = 1 - Math.pow(1 - p, 2.5);
+function tickIn(now) {
+const p = Math.min(1, (now - start) / loadDuration);
+const eased = 1 - Math.pow(1 - p, 2.4);
 const pct = Math.round(eased * 100);
 if (doodleRingFill) {
 doodleRingFill.style.strokeDashoffset = String(DOODLE_CIRC * (1 - eased));
 }
 if (doodlePct) doodlePct.textContent = `${pct}%`;
 if (p < 1) {
-doodleRaf = requestAnimationFrame(tick);
+requestAnimationFrame(tickIn);
 } else {
-doodleRaf = null;
-doodleExitTimer = setTimeout(() => {
-doodleLoader.classList.remove('is-active');
-doodleLoader.classList.add('is-exiting');
-if (doodleRingFill) doodleRingFill.style.strokeDashoffset = String(DOODLE_CIRC);
-doodleDoneTimer = setTimeout(() => {
-doodleLoader.classList.add('is-done');
-doodleLoader.classList.remove('is-exiting', 'is-fast');
-}, 720);
-}, fastMode ? 80 : 140);
+setTimeout(() => {
+const outStart = performance.now();
+const outDur = 460;
+doodleCircle.classList.add('is-exiting');
+rootEl.classList.add('is-doodle-transitioning');
+rootEl.classList.remove('is-doodle-mode');
+function tickOut(tNow) {
+const q = Math.min(1, (tNow - outStart) / outDur);
+const qEase = q * q;
+if (doodleRingFill) {
+doodleRingFill.style.strokeDashoffset = String(DOODLE_CIRC * qEase);
 }
-}
-doodleRaf = requestAnimationFrame(tick);
-}
-if (doodleLoader) {
-let initialWf = hashToWf(location.hash);
-if (!initialWf) {
-const liveScrollWf = window.scrollY > 120 ? detectSectionAtScroll() : '';
-let savedWf = '';
-try { savedWf = sessionStorage.getItem('aichashiq_last_wf') || ''; } catch {}
-initialWf = liveScrollWf || (WF_LABELS[savedWf] ? savedWf : 'hero');
-}
-runDoodleLoad(initialWf, 1020, false);
-}
-document.querySelectorAll('.nav-links a[href^="#"], .mobile-nav a[href^="#"], .brand[href="#top"], .header-actions a[href^="#"]').forEach(link => {
-link.addEventListener('click', e => {
-const href = link.getAttribute('href');
-if (!href || !href.startsWith('#')) return;
-const target = document.querySelector(href);
-if (!target) return;
-e.preventDefault();
-const wfKey = hashToWf(href) || 'hero';
-runDoodleLoad(wfKey, 560, true, () => {
-if (href === '#top') {
-window.scrollTo({ top: 0, behavior: 'instant' });
+if (q < 1) {
+requestAnimationFrame(tickOut);
 } else {
-target.scrollIntoView({ behavior: 'instant', block: 'start' });
+doodleCircle.classList.remove('is-visible', 'is-exiting');
+setTimeout(() => rootEl.classList.remove('is-doodle-transitioning'), 300);
 }
-try { history.replaceState(null, '', href); } catch {}
-});
-});
-});
+}
+requestAnimationFrame(tickOut);
+}, 120);
+}
+}
+requestAnimationFrame(tickIn);
+setTimeout(finishDoodleMode, 2500);
+}
+}
 const studioEmail = ['aichashiq', 'gmail.com'].join('@');
 const directEmailLink = document.getElementById('directEmailLink');
 const protectedEmailText = document.getElementById('protectedEmailText');
@@ -275,11 +220,7 @@ if (sec.offsetTop <= offset) activeId = sec.id;
 navAnchors.forEach(a => {
 a.classList.toggle('active-link', a.getAttribute('href') === `#${activeId}`);
 });
-if (doodleLoader && doodleLoader.classList.contains('is-done')) {
-saveCurrentSection(activeId || 'hero');
 }
-}
-window.addEventListener('beforeunload', () => saveCurrentSection(detectSectionAtScroll()));
 window.addEventListener('scroll', onScroll, { passive: true });
 onScroll();
 const yearEl = document.getElementById('yearNow');
