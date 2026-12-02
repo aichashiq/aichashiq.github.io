@@ -172,9 +172,38 @@ const SVG_NS = 'http://www.w3.org/2000/svg';
 let doodleExited = false;
 const injectedSvgs = [];
 const taggedBoxes = [];
-const taggedItems = [];
+const taggedWavy = [];
 const rand = (min, max) => Math.round(min + Math.random() * (max - min));
-const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+const rf = (min, max) => min + Math.random() * (max - min);
+function shakySegment(x1, y1, x2, y2, amp, moveFirst) {
+const dist = Math.hypot(x2 - x1, y2 - y1) || 1;
+const steps = Math.max(3, Math.min(20, Math.round(dist / 36)));
+let d = moveFirst ? `M ${x1.toFixed(1)} ${y1.toFixed(1)}` : '';
+const dx = (x2 - x1) / steps;
+const dy = (y2 - y1) / steps;
+const nx = -(y2 - y1) / dist;
+const ny = (x2 - x1) / dist;
+for (let i = 1; i <= steps; i++) {
+const isEnd = i === steps;
+const jEnd = isEnd ? 0 : (Math.random() - 0.5) * 2 * amp;
+const jMid = (Math.random() - 0.5) * 2 * amp * 1.25;
+const px = x1 + dx * i + nx * jEnd;
+const py = y1 + dy * i + ny * jEnd;
+const cx = x1 + dx * (i - 0.5) + nx * jMid;
+const cy = y1 + dy * (i - 0.5) + ny * jMid;
+d += ` Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${px.toFixed(1)} ${py.toFixed(1)}`;
+}
+return d;
+}
+function shakyClosedRect(x1, y1, x2, y2, amp) {
+return (
+shakySegment(x1, y1, x2, y1, amp, true) +
+shakySegment(x2, y1, x2, y2, amp, false) +
+shakySegment(x2, y2, x1, y2, amp, false) +
+shakySegment(x1, y2, x1, y1, amp, false) +
+' Z'
+);
+}
 function makeStrokePath(d, width, opacity, inMin, inMax, outMin, outMax) {
 const p = document.createElementNS(SVG_NS, 'path');
 p.setAttribute('d', d);
@@ -183,31 +212,32 @@ p.setAttribute('class', 'ds-stroke');
 p.setAttribute('stroke-width', String(width));
 if (opacity < 1) p.setAttribute('stroke-opacity', String(opacity));
 p.style.setProperty('--s-in', `${rand(inMin, inMax)}ms`);
-p.style.setProperty('--s-dur', `${rand(340, 560)}ms`);
+p.style.setProperty('--s-dur', `${rand(380, 580)}ms`);
 p.style.setProperty('--s-out', `${rand(outMin, outMax)}ms`);
-p.style.setProperty('--s-edur', `${rand(300, 470)}ms`);
+p.style.setProperty('--s-edur', `${rand(320, 480)}ms`);
 p.style.setProperty('--s-edir', Math.random() < 0.5 ? '-102' : '102');
 return p;
 }
-function injectBoxSketch(el, isImgBox) {
+function injectBoxSketch(el, isImgBox, isCompact) {
+const rect = el.getBoundingClientRect();
+const w = Math.round(rect.width);
+const h = Math.round(rect.height);
+if (w < 16 || h < 14) return;
 el.classList.add('doodle-box-host');
 taggedBoxes.push(el);
 const svg = document.createElementNS(SVG_NS, 'svg');
 svg.setAttribute('class', 'doodle-sketch-svg');
-svg.setAttribute('viewBox', '0 0 300 200');
-svg.setAttribute('preserveAspectRatio', 'none');
+svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
 svg.setAttribute('aria-hidden', 'true');
-const topWob = rand(1, 4);
-const botWob = rand(196, 199);
-const leftWob = rand(1, 4);
-const rightWob = rand(296, 299);
-svg.appendChild(makeStrokePath(`M 4 3 Q 150 ${topWob} 296 3`, 1.75, 0.9, 0, 440, 0, 410));
-svg.appendChild(makeStrokePath(`M 297 4 Q ${rightWob} 100 297 196`, 1.75, 0.9, 0, 440, 0, 410));
-svg.appendChild(makeStrokePath(`M 296 197 Q 150 ${botWob} 4 197`, 1.75, 0.9, 0, 440, 0, 410));
-svg.appendChild(makeStrokePath(`M 3 196 Q ${leftWob} 100 3 4`, 1.75, 0.9, 0, 440, 0, 410));
+const pad = 1.5;
+const amp = isCompact ? 1.55 : 2.1;
+svg.appendChild(makeStrokePath(shakyClosedRect(pad, pad, w - pad, h - pad, amp), isCompact ? 1.65 : 1.9, 0.92, 0, 400, 0, 400));
+if (!isCompact) {
+svg.appendChild(makeStrokePath(shakyClosedRect(pad + 1, pad + 1, w - pad - 1, h - pad - 1, amp + 0.4), 1.05, 0.3, 40, 440, 10, 420));
+}
 if (isImgBox) {
-svg.appendChild(makeStrokePath('M 7 6 Q 152 103 293 194', 1.35, 0.52, 40, 460, 0, 390));
-svg.appendChild(makeStrokePath('M 293 6 Q 148 103 7 194', 1.35, 0.52, 40, 460, 0, 390));
+svg.appendChild(makeStrokePath(shakySegment(pad, pad, w - pad, h - pad, 2.2, true), 1.45, 0.58, 50, 420, 0, 380));
+svg.appendChild(makeStrokePath(shakySegment(w - pad, pad, pad, h - pad, 2.2, true), 1.45, 0.58, 50, 420, 0, 380));
 }
 el.appendChild(svg);
 injectedSvgs.push(svg);
@@ -216,82 +246,103 @@ const ico = document.createElementNS(SVG_NS, 'svg');
 ico.setAttribute('class', 'doodle-sketch-icon');
 ico.setAttribute('viewBox', '0 0 100 80');
 ico.setAttribute('aria-hidden', 'true');
+const boxPath = shakyClosedRect(10, 11, 90, 69, 1.8);
 const bg = document.createElementNS(SVG_NS, 'path');
-bg.setAttribute('d', 'M 10 12 C 34 9 68 10 90 13 C 93 32 92 54 89 69 C 66 72 32 71 11 68 C 8 50 9 28 10 12 Z');
+bg.setAttribute('d', boxPath);
 bg.setAttribute('class', 'ds-box-fill');
-bg.style.setProperty('--s-in', `${rand(80, 320)}ms`);
-bg.style.setProperty('--s-out', `${rand(40, 320)}ms`);
+bg.style.setProperty('--s-in', `${rand(80, 300)}ms`);
+bg.style.setProperty('--s-out', `${rand(40, 300)}ms`);
 ico.appendChild(bg);
-ico.appendChild(makeStrokePath('M 10 12 C 34 9 68 10 90 13 C 93 32 92 54 89 69 C 66 72 32 71 11 68 C 8 50 9 28 10 12 Z', 2.0, 0.95, 60, 440, 20, 410));
-ico.appendChild(makeStrokePath('M 33 25 A 6 6 0 1 0 33.1 25 Z', 1.7, 0.9, 100, 480, 0, 400));
-ico.appendChild(makeStrokePath('M 33 15 V 12 M 43 25 H 46 M 33 35 V 38 M 23 25 H 20', 1.35, 0.8, 120, 480, 0, 380));
-ico.appendChild(makeStrokePath('M 17 62 Q 35 38 50 50 Q 66 33 84 62', 1.9, 0.92, 90, 470, 0, 410));
+ico.appendChild(makeStrokePath(boxPath, 2.0, 0.95, 60, 400, 20, 400));
+ico.appendChild(makeStrokePath('M 33 25 A 6 6 0 1 0 33.1 25 Z', 1.7, 0.9, 100, 440, 0, 390));
+ico.appendChild(makeStrokePath('M 33 15 V 12 M 43 25 H 46 M 33 35 V 38 M 23 25 H 20', 1.35, 0.82, 120, 440, 0, 370));
+ico.appendChild(makeStrokePath('M 16 62 Q 35 37 50 50 Q 66 32 84 62', 1.95, 0.92, 90, 430, 0, 400));
 el.appendChild(ico);
 injectedSvgs.push(ico);
 }
 }
+function injectWavyTextLines(el) {
+if (el.closest('.doodle-wavy-text') || el.closest('#doodleCircle') || el.closest('#lightbox')) return;
+const rect = el.getBoundingClientRect();
+const w = Math.round(rect.width);
+const h = Math.round(rect.height);
+if (w < 24 || h < 12) return;
+const cs = getComputedStyle(el);
+const lh = parseFloat(cs.lineHeight) || (parseFloat(cs.fontSize) * 1.45) || 22;
+const lines = Math.max(1, Math.min(5, Math.round(h / lh)));
+el.classList.add('doodle-wavy-text');
+taggedWavy.push(el);
+const svg = document.createElementNS(SVG_NS, 'svg');
+svg.setAttribute('class', 'doodle-wavy-svg');
+svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+svg.setAttribute('aria-hidden', 'true');
+const stepY = h / lines;
+for (let i = 0; i < lines; i++) {
+const y = stepY * (i + 0.5);
+const isLast = i === lines - 1 && lines > 1;
+const endX = w * (isLast ? rf(0.52, 0.78) : rf(0.84, 0.98));
+const startX = rf(1, 5);
+const d = shakySegment(startX, y, endX, y + rf(-1.4, 1.4), 1.85, true);
+const sw = i === 0 && lines > 2 ? 2.15 : 1.65;
+svg.appendChild(makeStrokePath(d, sw, 0.78, 20, 440, 0, 410));
+}
+el.appendChild(svg);
+injectedSvgs.push(svg);
+}
 function preparePencilSketchDOM() {
 const hdr = document.querySelector('.site-header');
 if (hdr) {
+const hw = Math.max(320, Math.round(hdr.getBoundingClientRect().width));
 const hSvg = document.createElementNS(SVG_NS, 'svg');
 hSvg.setAttribute('class', 'doodle-sketch-svg');
-hSvg.setAttribute('viewBox', '0 0 1000 10');
-hSvg.setAttribute('preserveAspectRatio', 'none');
+hSvg.setAttribute('viewBox', `0 0 ${hw} 12`);
 hSvg.setAttribute('aria-hidden', 'true');
 hSvg.style.top = 'auto';
-hSvg.style.height = '6px';
-hSvg.style.bottom = '-2px';
-hSvg.appendChild(makeStrokePath('M 2 5 Q 500 2 998 5', 1.6, 0.85, 20, 240, 40, 360));
+hSvg.style.height = '12px';
+hSvg.style.bottom = '-6px';
+hSvg.appendChild(makeStrokePath(shakySegment(0, 6, hw, 6, 2.0, true), 1.85, 0.9, 10, 200, 30, 360));
 hdr.appendChild(hSvg);
 injectedSvgs.push(hSvg);
 }
 const boxSel = '.client-ribbon, .proof-frame, .work-card, .service-card, .circle-stat-card, .review-card, .about-portrait-card, .cred-card, .hire-panel, .all-work-banner, .channel-card, .payment-box, .quick-brief, .portfolio-more, .faq-list details, .timeline-item';
+const compactSel = '.btn, .filter-btn, .pill, .eyebrow, .theme-toggle, .spec-pill, .panel-badge, .service-tag, .pay-badge, .cred-tag, .quick-brief input, .quick-brief textarea';
 const imgSel = '.work-thumb, .proof-main-shot, .sub-shot';
-document.querySelectorAll(boxSel).forEach(el => injectBoxSketch(el, false));
-document.querySelectorAll(imgSel).forEach(el => injectBoxSketch(el, true));
-const textSel = [
-'.brand', '.nav-links a', '.theme-toggle', '.header-actions .btn',
-'.client-ribbon > span', '.eyebrow',
-'h1', 'h2', 'h3', 'h4', 'p', '.trust-strip li', '.service-list li',
-'.hero-cta-row .btn', '.filter-btn', '.pill',
-'.spec-pill', '.designer-chip', '.shot-caption-bar', '.sub-shot span',
-'.proof-footer .mono-label', '.proof-footer strong', '.proof-footer .mini-cta',
-'.section-kicker', '.work-cat', '.zoom-pill',
-'.service-num', '.service-tag', '.service-link',
-'.rev-stars', '.rev-platform', '.rev-author', '.circle-label', '.circle-value',
-'.cred-tag', '.panel-badge', '.pay-badge', '.time-badge',
-'.channel-card strong', '.channel-card span', '.payment-box strong', '.payment-box span',
-'.quick-brief label', '.quick-brief input', '.quick-brief textarea', '.quick-brief .btn',
-'.all-work-banner .btn', '.hire-panel .btn', '.neon-callout-inner',
-'.faq-list summary', '.site-footer a'
-].join(',');
-const skDirs = ['sk-lr', 'sk-lr', 'sk-rl', 'sk-tb'];
-const erDirs = ['er-lr', 'er-rl', 'er-bt'];
-document.querySelectorAll(textSel).forEach(el => {
-if (el.closest('.doodle-sketch-item') || el.closest('#doodleCircle') || el.closest('#lightbox')) return;
-const sk = pick(skDirs);
-const er = pick(erDirs);
-el.classList.add('doodle-sketch-item', sk, er);
-el.style.setProperty('--dd-in', `${rand(0, 480)}ms`);
-el.style.setProperty('--dd-dur', `${rand(340, 540)}ms`);
-el.style.setProperty('--dd-out', `${rand(0, 440)}ms`);
-el.style.setProperty('--dd-edur', `${rand(300, 460)}ms`);
-taggedItems.push({ el, sk, er });
+document.querySelectorAll(boxSel).forEach(el => injectBoxSketch(el, false, false));
+document.querySelectorAll(compactSel).forEach(el => {
+if (!el.closest('#lightbox') && !el.closest('#doodleCircle')) injectBoxSketch(el, false, true);
 });
+document.querySelectorAll(imgSel).forEach(el => injectBoxSketch(el, true, false));
+const wavySel = [
+'.hero-lead',
+'.trust-strip li',
+'.work-meta p',
+'.work-cat',
+'.proof-footer strong',
+'.proof-footer .mono-label',
+'.service-card p',
+'.service-list li',
+'.review-card p',
+'.rev-author',
+'.about-copy p',
+'.timeline-item p',
+'.cred-card p',
+'.hire-panel > p',
+'.channel-card span',
+'.payment-box span',
+'.all-work-banner p',
+'.work-page-lead',
+'.faq-list details p',
+'.site-footer p'
+].join(',');
+document.querySelectorAll(wavySel).forEach(injectWavyTextLines);
 }
 function cleanupPencilSketchDOM() {
 injectedSvgs.forEach(s => s.remove());
 injectedSvgs.length = 0;
 taggedBoxes.forEach(b => b.classList.remove('doodle-box-host'));
 taggedBoxes.length = 0;
-taggedItems.forEach(({ el, sk, er }) => {
-el.classList.remove('doodle-sketch-item', sk, er);
-el.style.removeProperty('--dd-in');
-el.style.removeProperty('--dd-dur');
-el.style.removeProperty('--dd-out');
-el.style.removeProperty('--dd-edur');
-});
-taggedItems.length = 0;
+taggedWavy.forEach(w => w.classList.remove('doodle-wavy-text'));
+taggedWavy.length = 0;
 }
 function runPencilEraserExit() {
 if (doodleExited) return;
