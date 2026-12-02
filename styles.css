@@ -1064,10 +1064,12 @@ h2 {
 .stat-val {
   position: absolute;
   inset: 0;
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
   font-family: 'Space Grotesk', sans-serif;
-  font-size: 1.52rem;
+  font-size: 1.48rem;
   font-weight: 700;
   letter-spacing: -0.03em;
   color: var(--ink);
