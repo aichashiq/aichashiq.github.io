@@ -2,7 +2,7 @@
 (() => {
 const WORKS = [
 {
-img: 'assets/mascot-set.jpg',
+img: 'assets/mascot-set.jpg?v=12',
 cat: '2D Brand Mascot · Featured',
 service: '2D Mascot / Character',
 title: 'Multi-Pose 2D Cartoon Character Pack',
@@ -10,7 +10,7 @@ desc: 'Consistent multi-pose character lineup across construction, streetwear, t
 specs: 'Format: Multi-Pose Vector Set (AI, EPS, SVG, 300 DPI PNG) · Full Commercial Rights'
 },
 {
-img: 'assets/behance-fox.jpg',
+img: 'assets/behance-fox.jpg?v=12',
 cat: 'Corporate 2D Mascot · 2026 Behance',
 service: '2D Mascot / Character',
 title: 'Executive Fennec Fox — Corporate 2D Brand Mascot',
@@ -18,7 +18,7 @@ desc: 'Sharp executive 2D mascot character designed in Adobe Illustrator for Saa
 specs: 'Tool: Adobe Illustrator · Scalable Vector AI/EPS/SVG + High-Res Transparent PNG'
 },
 {
-img: 'assets/behance-tiger.jpg',
+img: 'assets/behance-tiger.jpg?v=12',
 cat: 'Esports & Gaming Mascot · 2026 Behance',
 service: '2D Mascot / Character',
 title: 'White Tiger Ninja — Esports & Gaming 2D Mascot',
@@ -26,7 +26,23 @@ desc: 'Dynamic vector mascot character crafted with bold clean line weights for 
 specs: 'Tool: Adobe Illustrator · Print, Merch & Digital Ready Source Files'
 },
 {
-img: 'assets/behance-set2.jpg',
+img: 'assets/mascot-monkey.jpg?v=12',
+cat: 'Trades & Service Mascot · 2026 Behance',
+service: '2D Mascot / Character',
+title: 'Construction Handyman Monkey — Brand Mascot',
+desc: 'Friendly, confident 2D brand mascot illustrated for construction, HVAC, roofing, plumbing, and home-service businesses across trucks, uniforms, and signage.',
+specs: 'Tool: Adobe Illustrator · Print, Vehicle Wrap & Merch Ready Vector Files'
+},
+{
+img: 'assets/mascot-pitbull.jpg?v=12',
+cat: 'Pet & Merch Mascot · Client Commission',
+service: '2D Mascot / Character',
+title: 'American Bully Pitbull — Custom Vector Mascot',
+desc: 'Clean client-commissioned vector dog mascot built with razor-sharp line weights for pet brands, kennels, decals, and apparel.',
+specs: 'Tool: Adobe Illustrator · Manual Vector Art · Full Commercial Rights'
+},
+{
+img: 'assets/behance-set2.jpg?v=12',
 cat: 'Character Pack · 2026 Behance',
 service: '2D Mascot / Character',
 title: 'Action, Chibi & Streetwear 5-Character Lineup',
@@ -34,7 +50,7 @@ desc: 'Versatile multi-style 2D character sheet covering fantasy, chibi, cartoon
 specs: 'Tools: Adobe Illustrator & Clip Studio Paint EX · Full Commercial Rights'
 },
 {
-img: 'assets/behance-skeleton.jpg',
+img: 'assets/behance-skeleton.jpg?v=12',
 cat: 'Streetwear Brand Mascot · 2026 Behance',
 service: '2D Mascot / Character',
 title: 'Streetwear Skeleton — Custom Client Merch Mascot',
@@ -42,15 +58,15 @@ desc: 'Custom commissioned character illustration created for bold streetwear ho
 specs: 'Client Commission · Color-Separated Print-Ready Vector Artwork'
 },
 {
-img: 'assets/mascot-catdog.jpg',
-cat: '2D Character Illustration',
-service: '2D Mascot / Character',
-title: 'Cat & Dog Duo — Custom Brand Illustration',
-desc: 'Playful original vector character duo tailored for pet brands, greeting cards, packaging, and die-cut vinyl stickers.',
-specs: 'Tool: Adobe Illustrator · Clean Vector Layers & Print-Ready Colors'
+img: 'assets/vector-8pack.jpg?v=12',
+cat: 'Bulk Manual Vector Retrace · 2026',
+service: 'Manual Vector Tracing',
+title: '8-Character Streetwear Manual Vector Retrace Pack',
+desc: 'Complete 8-character streetwear apparel set hand-traced 100% manually using the Adobe Illustrator Pen Tool for crisp commercial screen print and DTF production.',
+specs: 'Tool: Adobe Illustrator · 100% Manual Pen Tool · AI, EPS, SVG, CMYK PDF'
 },
 {
-img: 'assets/tracing-1.jpg',
+img: 'assets/tracing-1.jpg?v=12',
 cat: 'Manual Vector Tracing · 2026 Behance',
 service: 'Manual Vector Tracing',
 title: 'Low-Res Artwork → Crisp Print-Ready Vector',
@@ -58,7 +74,7 @@ desc: '100% manual Adobe Illustrator Pen Tool redraw transforming blurry raster 
 specs: 'Tool: Adobe Illustrator · Deliverables: AI, EPS, SVG, CMYK PDF, 300 DPI PNG'
 },
 {
-img: 'assets/tracing-2.jpg',
+img: 'assets/tracing-2.jpg?v=12',
 cat: 'Manual Vector Tracing · 2026 Behance',
 service: 'Manual Vector Tracing',
 title: 'Detailed Cartoon Chef — Manual Vector Redraw',
@@ -66,7 +82,15 @@ desc: 'Rebuilt manually from a low-resolution file with smooth curves, balanced 
 specs: 'Tool: Adobe Illustrator · Zero Auto-Trace · Print & Embroidery Ready'
 },
 {
-img: 'assets/pinterest-strategy.jpg',
+img: 'assets/mascot-catdog.jpg?v=12',
+cat: 'Manual Vector Tracing · Character Art',
+service: 'Manual Vector Tracing',
+title: 'Cat & Dog Duo — Print-Ready Vector Redraw',
+desc: 'Playful character duo redrawn cleanly in Adobe Illustrator for pet brands, greeting cards, packaging, and die-cut vinyl stickers.',
+specs: 'Tool: Adobe Illustrator · Clean Vector Layers & Print-Ready Colors'
+},
+{
+img: 'assets/pinterest-strategy.jpg?v=12',
 cat: 'Pinterest Marketing & Pin Design',
 service: 'Pinterest Marketing & Pin Design',
 title: '3-Angle 1000×1500 Pinterest Pin System',
@@ -74,7 +98,7 @@ desc: 'Turning one product into 3 scroll-stopping vertical Pinterest Pin angles 
 specs: 'Size: 1000×1500 (2:3) · Includes SEO Pin Titles, Descriptions & Live Analytics Test'
 },
 {
-img: 'assets/pinterest-redesign.jpg',
+img: 'assets/pinterest-redesign.jpg?v=12',
 cat: 'Pinterest Pin Redesign',
 service: 'Pinterest Marketing & Pin Design',
 title: 'Plain Product Photo → High-CTR Vertical Pin',
@@ -82,7 +106,7 @@ desc: 'Before-and-after Pin conversion redesign with clear mobile typography, st
 specs: 'Proven Organic Growth: 95 → 1.9k+ Monthly Views on @aichashiq'
 },
 {
-img: 'assets/tshirt-1.jpg',
+img: 'assets/tshirt-1.jpg?v=12',
 cat: 'Apparel & Merch',
 service: 'Apparel & Sticker Graphics',
 title: 'Custom Vector T-Shirt & Hoodie Graphic',
@@ -90,7 +114,7 @@ desc: 'Print-ready apparel graphic engineered with clean vector shapes and bold 
 specs: 'Deliverables: Print-Ready Vector + 300 DPI Transparent PNG'
 },
 {
-img: 'assets/tshirt-2.jpg',
+img: 'assets/tshirt-2.jpg?v=12',
 cat: 'Apparel & Merch',
 service: 'Apparel & Sticker Graphics',
 title: 'Bold Streetwear & Print-Ready Merch Art',
