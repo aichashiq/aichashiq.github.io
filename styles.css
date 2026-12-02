@@ -1,3 +1,53 @@
+/* Self-Hosted Studio Typography: Lora (Editorial Display Serif) + Poppins (Geometric Sans) */
+@font-face {
+  font-family: 'Lora';
+  src: url('webfonts/Lora-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Lora';
+  src: url('webfonts/Lora-Italic.ttf') format('truetype');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Lora';
+  src: url('webfonts/Lora-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Poppins';
+  src: url('webfonts/Poppins-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Poppins';
+  src: url('webfonts/Poppins-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Poppins';
+  src: url('webfonts/Poppins-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Poppins';
+  src: url('webfonts/Poppins-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
 :root,
 [data-theme="light"] {
   /* Architectural Drafting Mist — Soft Editorial Slate, NEVER stark #FFFFFF */
@@ -93,7 +143,7 @@ html {
 
 body {
   margin: 0;
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
   color: var(--ink);
   background-color: var(--paper);
   background-image:
@@ -208,14 +258,14 @@ section[id], #quick-brief { scroll-margin-top: 88px; }
   gap: 0.1rem;
 }
 .loader-monogram {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Lora', Georgia, serif;
   font-weight: 700;
   font-size: 1.85rem;
   line-height: 1;
   color: var(--ink);
 }
 .loader-pct {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Poppins', sans-serif;
   font-size: 0.8rem;
   font-weight: 700;
   color: var(--cobalt);
@@ -223,12 +273,12 @@ section[id], #quick-brief { scroll-margin-top: 88px; }
 }
 .loader-meta strong {
   display: block;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Lora', Georgia, serif;
   font-size: 1.05rem;
   color: var(--ink);
 }
 .loader-meta span {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Poppins', sans-serif;
   font-size: 0.72rem;
   color: var(--muted);
 }
@@ -272,7 +322,7 @@ section[id], #quick-brief { scroll-margin-top: 88px; }
   place-items: center;
   background: #0F172A;
   color: #fff;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Lora', Georgia, serif;
   font-weight: 700;
   font-size: 1.15rem;
   border-radius: 8px;
@@ -294,12 +344,12 @@ section[id], #quick-brief { scroll-margin-top: 88px; }
 
 .brand-text { display: flex; flex-direction: column; line-height: 1.2; }
 .brand-text strong {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Lora', Georgia, serif;
   font-size: 0.98rem;
   letter-spacing: -0.02em;
 }
 .brand-text small {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Poppins', sans-serif;
   font-size: 0.72rem;
   color: var(--muted);
 }
@@ -354,7 +404,7 @@ section[id], #quick-brief { scroll-margin-top: 88px; }
   border: 1.5px solid var(--border-strong);
   background: var(--surface);
   color: var(--ink);
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Poppins', sans-serif;
   font-size: 0.76rem;
   font-weight: 600;
   cursor: pointer;
@@ -380,7 +430,7 @@ section[id], #quick-brief { scroll-margin-top: 88px; }
   align-items: center;
   justify-content: center;
   gap: 0.45rem;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Poppins', sans-serif;
   font-weight: 700;
   text-decoration: none;
   border-radius: 10px;
@@ -503,7 +553,7 @@ section[id], #quick-brief { scroll-margin-top: 88px; }
   border-radius: 999px;
   background: var(--surface);
   border: 1px solid var(--border);
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Poppins', sans-serif;
   font-size: 0.74rem;
   font-weight: 600;
   color: var(--cobalt);
@@ -519,10 +569,10 @@ section[id], #quick-brief { scroll-margin-top: 88px; }
 }
 
 h1 {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Lora', Georgia, serif;
   font-size: clamp(2.15rem, 3.8vw, 3.25rem);
-  line-height: 1.09;
-  letter-spacing: -0.03em;
+  line-height: 1.14;
+  letter-spacing: -0.02em;
   margin: 0 0 1.2rem;
 }
 
@@ -563,7 +613,7 @@ h1 {
 }
 .trust-strip li { display: flex; align-items: baseline; gap: 0.45rem; }
 .trust-strip .mono {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Poppins', sans-serif;
   font-size: 0.72rem;
   color: var(--cobalt);
   font-weight: 600;
@@ -619,7 +669,7 @@ h1 {
 .designer-chip:hover img { transform: scale(1.06); }
 .designer-chip strong {
   display: block;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Lora', Georgia, serif;
   font-size: 0.98rem;
   line-height: 1.15;
 }
@@ -630,7 +680,7 @@ h1 {
 }
 
 .spec-pill {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Poppins', sans-serif;
   font-size: 0.68rem;
   font-weight: 600;
   color: var(--ink);
@@ -672,12 +722,12 @@ h1 {
   font-size: 0.76rem;
 }
 .shot-caption-bar strong {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Lora', Georgia, serif;
   font-weight: 700;
 }
 .shot-caption-bar em {
   font-style: normal;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Poppins', sans-serif;
   font-size: 0.7rem;
   color: #93C5FD;
   white-space: nowrap;
@@ -719,7 +769,7 @@ h1 {
 }
 .mono-label {
   display: block;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Poppins', sans-serif;
   font-size: 0.66rem;
   font-weight: 600;
   color: var(--cobalt);
@@ -762,7 +812,7 @@ h1 {
 }
 .section-kicker {
   display: inline-block;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Poppins', sans-serif;
   font-size: 0.75rem;
   font-weight: 600;
   color: var(--cobalt);
@@ -770,7 +820,7 @@ h1 {
   margin-bottom: 0.4rem;
 }
 h2 {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Lora', Georgia, serif;
   font-size: clamp(1.65rem, 2.7vw, 2.25rem);
   line-height: 1.15;
   letter-spacing: -0.025em;
@@ -817,13 +867,13 @@ h2 {
   margin-bottom: 0.85rem;
 }
 .service-num {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Poppins', sans-serif;
   font-size: 0.76rem;
   font-weight: 600;
   color: var(--muted);
 }
 .service-tag {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Poppins', sans-serif;
   font-size: 0.69rem;
   font-weight: 600;
   padding: 0.22rem 0.55rem;
@@ -837,7 +887,7 @@ h2 {
 }
 
 .service-card h3 {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Lora', Georgia, serif;
   font-size: 1.15rem;
   line-height: 1.25;
   margin: 0 0 0.6rem;
@@ -848,7 +898,7 @@ h2 {
   margin: 0 0 1rem;
 }
 .service-card code {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Poppins', sans-serif;
   font-size: 0.8rem;
   background: var(--surface-tint);
   padding: 0.1rem 0.35rem;
@@ -896,7 +946,7 @@ h2 {
   border-radius: 999px;
   border: 1px solid var(--border-strong);
   background: var(--surface);
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Poppins', sans-serif;
   font-size: 0.84rem;
   font-weight: 600;
   color: var(--muted);
@@ -956,7 +1006,7 @@ h2 {
   bottom: 10px;
   background: rgba(15, 23, 42, 0.88);
   color: #F8FAFC;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Poppins', sans-serif;
   font-size: 0.7rem;
   padding: 0.28rem 0.58rem;
   border-radius: 6px;
@@ -967,14 +1017,14 @@ h2 {
 }
 .work-cat {
   display: inline-block;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Poppins', sans-serif;
   font-size: 0.7rem;
   font-weight: 600;
   color: var(--cobalt);
   margin-bottom: 0.35rem;
 }
 .work-meta h3 {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Lora', Georgia, serif;
   font-size: 1.02rem;
   line-height: 1.25;
   margin: 0 0 0.4rem;
@@ -1068,14 +1118,14 @@ h2 {
   align-items: center;
   justify-content: center;
   gap: 1px;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Lora', Georgia, serif;
   font-size: 1.48rem;
   font-weight: 700;
   letter-spacing: -0.03em;
   color: var(--ink);
 }
 .circle-stat-card strong {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Lora', Georgia, serif;
   font-size: 0.98rem;
   margin-bottom: 0.2rem;
 }
@@ -1120,14 +1170,14 @@ h2 {
   font-weight: 700;
 }
 .rev-stars span {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Poppins', sans-serif;
   font-size: 0.78rem;
   color: var(--ink);
   letter-spacing: 0;
   margin-left: 0.2rem;
 }
 .rev-platform {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Poppins', sans-serif;
   font-size: 0.68rem;
   font-weight: 600;
   padding: 0.22rem 0.55rem;
@@ -1146,6 +1196,8 @@ h2 {
 
 .review-card blockquote {
   margin: 0;
+  font-family: 'Lora', Georgia, serif;
+  font-style: italic;
   font-size: 0.9rem;
   color: var(--ink);
   line-height: 1.58;
@@ -1158,7 +1210,7 @@ h2 {
   gap: 0.35rem;
 }
 .upwork-tags span {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Poppins', sans-serif;
   font-size: 0.67rem;
   padding: 0.18rem 0.5rem;
   border-radius: 6px;
@@ -1184,7 +1236,7 @@ h2 {
   background: var(--cobalt-soft);
   border: 1.5px solid var(--cobalt-border);
   color: var(--cobalt);
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Lora', Georgia, serif;
   font-weight: 700;
   font-size: 0.9rem;
 }
@@ -1195,7 +1247,7 @@ h2 {
 }
 .review-author strong {
   display: block;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Lora', Georgia, serif;
   font-size: 0.88rem;
   line-height: 1.2;
 }
@@ -1255,7 +1307,7 @@ h2 {
   box-shadow: 0 14px 28px -12px rgba(29, 78, 216, 0.34);
 }
 .portrait-verified {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Poppins', sans-serif;
   font-size: 0.71rem;
   font-weight: 600;
   color: var(--green);
@@ -1274,13 +1326,13 @@ h2 {
   margin-bottom: 0.65rem;
 }
 .portrait-header h3 {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Lora', Georgia, serif;
   font-size: 1.45rem;
   margin: 0;
   letter-spacing: -0.02em;
 }
 .loc-pill {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Poppins', sans-serif;
   font-size: 0.72rem;
   font-weight: 600;
   color: var(--cobalt);
@@ -1309,14 +1361,14 @@ h2 {
 }
 .proc-step span {
   display: block;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Poppins', sans-serif;
   font-size: 0.67rem;
   font-weight: 600;
   color: var(--cobalt);
 }
 .proc-step strong {
   display: block;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Lora', Georgia, serif;
   font-size: 0.9rem;
   margin: 0.12rem 0;
 }
@@ -1334,7 +1386,7 @@ h2 {
   gap: 1.8rem;
 }
 .col-title {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Lora', Georgia, serif;
   font-size: 1.1rem;
   margin: 0 0 1rem;
   color: var(--ink);
@@ -1353,7 +1405,7 @@ h2 {
 }
 .time-badge, .cred-tag {
   display: inline-block;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Poppins', sans-serif;
   font-size: 0.72rem;
   font-weight: 600;
   color: var(--cobalt);
@@ -1363,7 +1415,7 @@ h2 {
   margin-bottom: 0.55rem;
 }
 .timeline-item h4, .cred-card h4 {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Lora', Georgia, serif;
   font-size: 1.08rem;
   margin: 0 0 0.25rem;
 }
@@ -1438,7 +1490,7 @@ h2 {
 
 .panel-badge {
   display: inline-block;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Poppins', sans-serif;
   font-size: 0.72rem;
   font-weight: 600;
   padding: 0.25rem 0.65rem;
@@ -1453,7 +1505,7 @@ h2 {
 }
 
 .panel-header h3 {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Lora', Georgia, serif;
   font-size: 1.35rem;
   margin: 0 0 0.4rem;
   color: #FFFFFF;
@@ -1507,7 +1559,7 @@ h2 {
   border-radius: 10px;
   display: grid;
   place-items: center;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Lora', Georgia, serif;
   font-weight: 700;
   font-size: 0.92rem;
   color: #fff;
@@ -1537,7 +1589,7 @@ h2 {
 }
 .tag-inline {
   font-style: normal;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Poppins', sans-serif;
   font-size: 0.67rem;
   padding: 0.14rem 0.45rem;
   border-radius: 5px;
@@ -1564,7 +1616,7 @@ h2 {
   border: 1px solid rgba(148, 163, 184, 0.25);
 }
 .payment-title {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Poppins', sans-serif;
   font-size: 0.74rem;
   font-weight: 600;
   text-transform: uppercase;
@@ -1580,7 +1632,7 @@ h2 {
   align-items: start;
 }
 .pay-badge {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Poppins', sans-serif;
   font-size: 0.68rem;
   font-weight: 700;
   padding: 0.24rem 0.5rem;
@@ -1608,7 +1660,7 @@ h2 {
   gap: 0.5rem;
 }
 .qb-head h4 {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Lora', Georgia, serif;
   margin: 0;
   font-size: 1rem;
   color: #fff;
@@ -1617,7 +1669,7 @@ h2 {
   background: rgba(255, 255, 255, 0.1);
   border: 1px solid rgba(148, 163, 184, 0.35);
   color: #E2E8F0;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Poppins', sans-serif;
   font-size: 0.72rem;
   padding: 0.3rem 0.62rem;
   border-radius: 6px;
@@ -1697,7 +1749,7 @@ h2 {
   padding: 1rem 1.2rem;
 }
 .faq-list summary {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Lora', Georgia, serif;
   font-weight: 700;
   font-size: 1rem;
   cursor: pointer;
@@ -1709,7 +1761,7 @@ h2 {
 }
 .faq-list summary::after {
   content: "+";
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Poppins', sans-serif;
   color: var(--cobalt);
   font-size: 1.2rem;
 }
@@ -1720,7 +1772,7 @@ h2 {
   color: var(--muted);
 }
 .faq-list code {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Poppins', sans-serif;
   font-size: 0.8rem;
   background: var(--surface-tint);
   padding: 0.08rem 0.35rem;
@@ -1819,7 +1871,7 @@ h2 {
   flex-direction: column;
 }
 .lb-info h3 {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Lora', Georgia, serif;
   margin: 0.25rem 0 0.65rem;
   font-size: 1.25rem;
 }
@@ -1829,7 +1881,7 @@ h2 {
   margin: 0 0 1rem;
 }
 .lb-specs {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Poppins', sans-serif;
   font-size: 0.74rem;
   color: var(--ink);
   background: var(--surface-tint);
@@ -2059,7 +2111,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, textarea:focus-vis
   display: inline-flex;
   align-items: center;
   gap: 0.48rem;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Poppins', sans-serif;
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -2123,7 +2175,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, textarea:focus-vis
   border-radius: 999px;
   background: #15803D;
   color: #FFFFFF;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Lora', Georgia, serif;
   font-size: 0.84rem;
   font-weight: 700;
   text-decoration: none;
