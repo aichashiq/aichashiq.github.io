@@ -1,9 +1,58 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://aichashiq.github.io/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://aichashiq.github.io/assets/mascot-set.jpg</image:loc>
+      <image:title>Multi-Pose Custom 2D Brand Mascot Character Pack by MD Ashikul Islam</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://aichashiq.github.io/assets/behance-fox.jpg</image:loc>
+      <image:title>Executive Fennec Fox Corporate 2D Brand Mascot Vector Illustration</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://aichashiq.github.io/assets/behance-tiger.jpg</image:loc>
+      <image:title>White Tiger Ninja Esports and Gaming 2D Mascot Character</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://aichashiq.github.io/assets/behance-set2.jpg</image:loc>
+      <image:title>Action Chibi and Streetwear 5-Character 2D Mascot Lineup</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://aichashiq.github.io/assets/behance-skeleton.jpg</image:loc>
+      <image:title>Streetwear Skeleton Custom Merch Mascot Vector Illustration</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://aichashiq.github.io/assets/mascot-catdog.jpg</image:loc>
+      <image:title>Cat and Dog Duo Original 2D Brand Character Illustration</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://aichashiq.github.io/assets/tracing-1.jpg</image:loc>
+      <image:title>Manual Adobe Illustrator Vector Tracing Before and After Print Prepress</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://aichashiq.github.io/assets/tracing-2.jpg</image:loc>
+      <image:title>Cartoon Chef Manual Vector Redraw for Screen Printing and Embroidery</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://aichashiq.github.io/assets/pinterest-strategy.jpg</image:loc>
+      <image:title>3-Angle 1000x1500 Pinterest Pin Design and SEO Strategy for E-commerce</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://aichashiq.github.io/assets/pinterest-redesign.jpg</image:loc>
+      <image:title>Pinterest Pin Redesign Before and After High-CTR Vertical Pin</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://aichashiq.github.io/assets/tshirt-1.jpg</image:loc>
+      <image:title>Custom Vector T-Shirt and Hoodie Apparel Graphic Design</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://aichashiq.github.io/assets/tshirt-2.jpg</image:loc>
+      <image:title>Bold Streetwear Print-Ready Vector Merch Artwork</image:title>
+    </image:image>
   </url>
 </urlset>

@@ -1,9 +1,6 @@
-# MD Ashikul Islam — Studio Portfolio & Multi-Option Hire Hub
+# MD Ashikul Islam — Official Portfolio & Hire Hub
 
-Live Website: **[https://aichashiq.github.io](https://aichashiq.github.io)**
+Live Studio Website: **https://aichashiq.github.io/**
 
-Visual & Graphic Designer (`7+ years`, `320+ 5.0★ orders`, US Remote Designer at Triple H Construction Inc.) specializing in:
-- **Manual Vector Tracing & Print Prepress** (Adobe Illustrator Pen Tool — DTF, Screen Print, Embroidery, Die-Cut Stickers)
-- **Custom 2D Character & Brand Mascots**
-- **Pinterest Marketing & High-CTR 1000×1500 Pin Design**
-- **2D Animated Social Ads & Print Collateral**
+> **Copyright © 2026 MD Ashikul Islam. All Rights Reserved.**  
+> All portfolio artwork previews, 2D brand mascots, vector illustrations, and compiled website assets are proprietary and protected under copyright. Unauthorized copying, cloning, or reuse of code or artwork is strictly prohibited. See [`LICENSE`](./LICENSE).
