@@ -170,9 +170,7 @@ const DOODLE_CIRC = 2 * Math.PI * 42;
 const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const SVG_NS = 'http://www.w3.org/2000/svg';
 let doodleExited = false;
-const injectedSvgs = [];
-const taggedBoxes = [];
-const taggedWavy = [];
+let doodleStage = null;
 const rand = (min, max) => Math.round(min + Math.random() * (max - min));
 const rf = (min, max) => min + Math.random() * (max - min);
 function shakySegment(x1, y1, x2, y2, amp, moveFirst) {
@@ -212,107 +210,145 @@ p.setAttribute('class', 'ds-stroke');
 p.setAttribute('stroke-width', String(width));
 if (opacity < 1) p.setAttribute('stroke-opacity', String(opacity));
 p.style.setProperty('--s-in', `${rand(inMin, inMax)}ms`);
-p.style.setProperty('--s-dur', `${rand(380, 580)}ms`);
+p.style.setProperty('--s-dur', `${rand(380, 560)}ms`);
 p.style.setProperty('--s-out', `${rand(outMin, outMax)}ms`);
-p.style.setProperty('--s-edur', `${rand(320, 480)}ms`);
-p.style.setProperty('--s-edir', Math.random() < 0.5 ? '-102' : '102');
+p.style.setProperty('--s-edur', `${rand(380, 540)}ms`);
+p.style.setProperty('--s-edir', Math.random() < 0.5 ? '102' : '-102');
 return p;
 }
-function injectBoxSketch(el, isImgBox, isCompact) {
-const rect = el.getBoundingClientRect();
-const w = Math.round(rect.width);
-const h = Math.round(rect.height);
-if (w < 16 || h < 14) return;
-el.classList.add('doodle-box-host');
-taggedBoxes.push(el);
+function buildDoodleStage() {
+const scrollX = window.scrollX;
+const scrollY = window.scrollY;
+const docH = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight, window.innerHeight);
+const stage = document.createElement('div');
+stage.className = 'doodle-stage';
+stage.setAttribute('aria-hidden', 'true');
+stage.style.height = `${docH}px`;
+const paper = document.createElement('div');
+paper.className = 'doodle-paper-sheet';
+const textLayer = document.createElement('div');
+textLayer.className = 'doodle-text-layer';
+const linesLayer = document.createElement('div');
+linesLayer.className = 'doodle-lines-layer';
+const hdrLayer = document.createElement('div');
+hdrLayer.className = 'doodle-header-layer';
+const hdrBg = document.createElement('div');
+hdrBg.className = 'doodle-header-bg';
+const hdrText = document.createElement('div');
+hdrText.className = 'doodle-header-text';
+hdrLayer.appendChild(hdrBg);
+hdrLayer.appendChild(hdrText);
+stage.appendChild(paper);
+stage.appendChild(textLayer);
+stage.appendChild(linesLayer);
+stage.appendChild(hdrLayer);
+const placeSvg = (target, left, top, w, h) => {
 const svg = document.createElementNS(SVG_NS, 'svg');
-svg.setAttribute('class', 'doodle-sketch-svg');
+svg.setAttribute('class', 'doodle-box-svg');
 svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
-svg.setAttribute('preserveAspectRatio', 'none');
-svg.setAttribute('aria-hidden', 'true');
+svg.style.left = `${left}px`;
+svg.style.top = `${top}px`;
+svg.style.width = `${w}px`;
+svg.style.height = `${h}px`;
+target.appendChild(svg);
+return svg;
+};
+const addBoxAt = (el, isImgBox, isCompact, isFixed) => {
+const r = el.getBoundingClientRect();
+const w = Math.round(r.width);
+const h = Math.round(r.height);
+if (w < 16 || h < 14) return;
+const left = Math.round(r.left + (isFixed ? 0 : scrollX));
+const top = Math.round(r.top + (isFixed ? 0 : scrollY));
+const host = isFixed ? hdrLayer : linesLayer;
+const svg = placeSvg(host, left, top, w, h);
 const pad = 1.5;
 const amp = isCompact ? 1.55 : 2.1;
-svg.appendChild(makeStrokePath(shakyClosedRect(pad, pad, w - pad, h - pad, amp), isCompact ? 1.65 : 1.9, 0.92, 0, 400, 0, 400));
+svg.appendChild(makeStrokePath(shakyClosedRect(pad, pad, w - pad, h - pad, amp), isCompact ? 1.65 : 1.9, 0.92, 0, 400, 0, 380));
 if (!isCompact) {
-svg.appendChild(makeStrokePath(shakyClosedRect(pad + 1, pad + 1, w - pad - 1, h - pad - 1, amp + 0.4), 1.05, 0.3, 40, 440, 10, 420));
+svg.appendChild(makeStrokePath(shakyClosedRect(pad + 1, pad + 1, w - pad - 1, h - pad - 1, amp + 0.4), 1.05, 0.3, 40, 440, 20, 400));
 }
 if (isImgBox) {
-svg.appendChild(makeStrokePath(shakySegment(pad, pad, w - pad, h - pad, 2.2, true), 1.45, 0.58, 50, 420, 0, 380));
-svg.appendChild(makeStrokePath(shakySegment(w - pad, pad, pad, h - pad, 2.2, true), 1.45, 0.58, 50, 420, 0, 380));
-}
-el.appendChild(svg);
-injectedSvgs.push(svg);
-if (isImgBox) {
+svg.appendChild(makeStrokePath(shakySegment(pad, pad, w - pad, h - pad, 2.2, true), 1.45, 0.58, 50, 420, 0, 360));
+svg.appendChild(makeStrokePath(shakySegment(w - pad, pad, pad, h - pad, 2.2, true), 1.45, 0.58, 50, 420, 0, 360));
+const iw = 68, ih = 52;
 const ico = document.createElementNS(SVG_NS, 'svg');
-ico.setAttribute('class', 'doodle-sketch-icon');
+ico.setAttribute('class', 'doodle-box-svg');
 ico.setAttribute('viewBox', '0 0 100 80');
-ico.setAttribute('aria-hidden', 'true');
+ico.style.left = `${Math.round(left + (w - iw) / 2)}px`;
+ico.style.top = `${Math.round(top + (h - ih) / 2)}px`;
+ico.style.width = `${iw}px`;
+ico.style.height = `${ih}px`;
 const boxPath = shakyClosedRect(10, 11, 90, 69, 1.8);
 const bg = document.createElementNS(SVG_NS, 'path');
 bg.setAttribute('d', boxPath);
 bg.setAttribute('class', 'ds-box-fill');
 bg.style.setProperty('--s-in', `${rand(80, 300)}ms`);
-bg.style.setProperty('--s-out', `${rand(40, 300)}ms`);
 ico.appendChild(bg);
-ico.appendChild(makeStrokePath(boxPath, 2.0, 0.95, 60, 400, 20, 400));
-ico.appendChild(makeStrokePath('M 33 25 A 6 6 0 1 0 33.1 25 Z', 1.7, 0.9, 100, 440, 0, 390));
-ico.appendChild(makeStrokePath('M 33 15 V 12 M 43 25 H 46 M 33 35 V 38 M 23 25 H 20', 1.35, 0.82, 120, 440, 0, 370));
-ico.appendChild(makeStrokePath('M 16 62 Q 35 37 50 50 Q 66 32 84 62', 1.95, 0.92, 90, 430, 0, 400));
-el.appendChild(ico);
-injectedSvgs.push(ico);
+ico.appendChild(makeStrokePath(boxPath, 2.0, 0.95, 60, 400, 20, 380));
+ico.appendChild(makeStrokePath('M 33 25 A 6 6 0 1 0 33.1 25 Z', 1.7, 0.9, 100, 440, 0, 370));
+ico.appendChild(makeStrokePath('M 33 15 V 12 M 43 25 H 46 M 33 35 V 38 M 23 25 H 20', 1.35, 0.82, 120, 440, 0, 350));
+ico.appendChild(makeStrokePath('M 16 62 Q 35 37 50 50 Q 66 32 84 62', 1.95, 0.92, 90, 430, 0, 380));
+host.appendChild(ico);
 }
-}
-function injectWavyTextLines(el) {
-if (el.closest('.doodle-wavy-text') || el.closest('#doodleCircle') || el.closest('#lightbox')) return;
-const rect = el.getBoundingClientRect();
-const w = Math.round(rect.width);
-const h = Math.round(rect.height);
-if (w < 24 || h < 12) return;
+};
+const addLabelAt = (el, isHand, isHatch, isFixed) => {
+const r = el.getBoundingClientRect();
+if (r.width < 4 || r.height < 4) return;
+const txt = (el.textContent || '').replace(/\s+/g, ' ').trim();
+if (!txt) return;
 const cs = getComputedStyle(el);
-const lh = parseFloat(cs.lineHeight) || (parseFloat(cs.fontSize) * 1.45) || 22;
-const lines = Math.max(1, Math.min(5, Math.round(h / lh)));
-el.classList.add('doodle-wavy-text', 'doodle-wavy-host');
-taggedWavy.push(el);
-const svg = document.createElementNS(SVG_NS, 'svg');
-svg.setAttribute('class', 'doodle-wavy-svg');
-svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
-svg.setAttribute('aria-hidden', 'true');
-const stepY = h / lines;
-for (let i = 0; i < lines; i++) {
-const y = stepY * (i + 0.5);
-const isLast = i === lines - 1 && lines > 1;
-const endX = w * (isLast ? rf(0.52, 0.78) : rf(0.84, 0.98));
-const startX = rf(1, 5);
-const d = shakySegment(startX, y, endX, y + rf(-1.4, 1.4), 1.85, true);
-const sw = i === 0 && lines > 2 ? 2.15 : 1.65;
-svg.appendChild(makeStrokePath(d, sw, 0.78, 20, 440, 0, 410));
-}
-el.appendChild(svg);
-injectedSvgs.push(svg);
-}
-function preparePencilSketchDOM() {
+const node = document.createElement('div');
+node.className = 'doodle-label-copy' + (isHand ? ' is-hand' : '') + (isHatch ? ' is-hatch' : '');
+node.textContent = txt;
+node.style.left = `${Math.round(r.left + (isFixed ? 0 : scrollX))}px`;
+node.style.top = `${Math.round(r.top + (isFixed ? 0 : scrollY))}px`;
+node.style.width = `${Math.ceil(r.width) + 2}px`;
+node.style.height = `${Math.ceil(r.height) + 2}px`;
+node.style.fontFamily = cs.fontFamily;
+node.style.fontSize = cs.fontSize;
+node.style.fontWeight = cs.fontWeight;
+node.style.lineHeight = cs.lineHeight;
+node.style.letterSpacing = cs.letterSpacing;
+const lhNum = parseFloat(cs.lineHeight) || (parseFloat(cs.fontSize) * 1.35) || 20;
+if (isHand || r.height <= lhNum * 1.55) node.style.whiteSpace = 'nowrap';
+if (!isHand) node.style.textAlign = cs.textAlign;
+(isFixed ? hdrText : textLayer).appendChild(node);
+};
 const hdr = document.querySelector('.site-header');
 if (hdr) {
-const hw = Math.max(320, Math.round(hdr.getBoundingClientRect().width));
-const hSvg = document.createElementNS(SVG_NS, 'svg');
-hSvg.setAttribute('class', 'doodle-sketch-svg');
-hSvg.setAttribute('viewBox', `0 0 ${hw} 12`);
-hSvg.setAttribute('aria-hidden', 'true');
-hSvg.style.top = 'auto';
-hSvg.style.height = '12px';
-hSvg.style.bottom = '-6px';
-hSvg.appendChild(makeStrokePath(shakySegment(0, 6, hw, 6, 2.0, true), 1.85, 0.9, 10, 200, 30, 360));
-hdr.appendChild(hSvg);
-injectedSvgs.push(hSvg);
+const hr = hdr.getBoundingClientRect();
+hdrLayer.style.height = `${Math.round(hr.bottom)}px`;
+const hSvg = placeSvg(hdrLayer, 0, Math.round(hr.bottom) - 6, Math.round(hr.width), 12);
+hSvg.appendChild(makeStrokePath(shakySegment(0, 6, Math.round(hr.width), 6, 2.0, true), 1.85, 0.9, 10, 200, 30, 340));
+hdr.querySelectorAll('.brand-mark').forEach(el => {
+addBoxAt(el, false, true, true);
+addLabelAt(el, true, false, true);
+});
+hdr.querySelectorAll('.brand-text strong, .brand-text small, .nav-links a').forEach(el => addLabelAt(el, false, false, true));
+hdr.querySelectorAll('.theme-toggle, .header-actions .btn').forEach(el => {
+addBoxAt(el, false, true, true);
+addLabelAt(el, true, el.classList.contains('btn-primary'), true);
+});
 }
 const boxSel = '.client-ribbon, .proof-frame, .work-card, .service-card, .circle-stat-card, .review-card, .about-portrait-card, .cred-card, .hire-panel, .all-work-banner, .channel-card, .payment-box, .quick-brief, .portfolio-more, .faq-list details, .timeline-item';
-const compactSel = '.btn, .filter-btn, .pill, .eyebrow, .theme-toggle, .spec-pill, .panel-badge, .service-tag, .pay-badge, .cred-tag, .quick-brief input, .quick-brief textarea';
+const compactSel = 'main .btn, .filter-btn, .pill, .eyebrow, .spec-pill, .panel-badge, .service-tag, .pay-badge, .cred-tag, .quick-brief input, .quick-brief textarea';
 const imgSel = '.work-thumb, .proof-main-shot, .sub-shot';
-document.querySelectorAll(boxSel).forEach(el => injectBoxSketch(el, false, false));
+document.querySelectorAll(boxSel).forEach(el => addBoxAt(el, false, false, false));
 document.querySelectorAll(compactSel).forEach(el => {
-if (!el.closest('#lightbox') && !el.closest('#doodleCircle')) injectBoxSketch(el, false, true);
+if (!el.closest('#lightbox')) addBoxAt(el, false, true, false);
 });
-document.querySelectorAll(imgSel).forEach(el => injectBoxSketch(el, true, false));
+document.querySelectorAll(imgSel).forEach(el => addBoxAt(el, true, false, false));
+const headlineSel = 'main h1, main h2, main h3, main h4, .section-kicker, .client-ribbon > span, .designer-chip strong, .designer-chip span, .shot-caption-bar strong, .sub-shot span, .zoom-pill, .circle-value, .circle-label, .rev-stars, .rev-platform, .service-num, .service-link, .faq-list summary';
+document.querySelectorAll(headlineSel).forEach(el => {
+if (!el.closest('#lightbox')) addLabelAt(el, false, false, false);
+});
+document.querySelectorAll('main .btn, .filter-btn, .pill, .eyebrow, .spec-pill, .panel-badge, .service-tag, .pay-badge, .cred-tag').forEach(el => {
+if (!el.closest('#lightbox')) {
+const isHatch = el.classList.contains('btn-primary') || el.classList.contains('active') || el.classList.contains('spec-pill') || el.classList.contains('panel-badge');
+addLabelAt(el, true, isHatch, false);
+}
+});
 const wavySel = [
 '.hero-lead',
 '.trust-strip li',
@@ -335,49 +371,64 @@ const wavySel = [
 '.faq-list details p',
 '.site-footer p'
 ].join(',');
-document.querySelectorAll(wavySel).forEach(injectWavyTextLines);
+document.querySelectorAll(wavySel).forEach(el => {
+if (el.closest('#lightbox')) return;
+const r = el.getBoundingClientRect();
+const w = Math.round(r.width);
+const h = Math.round(r.height);
+if (w < 24 || h < 12) return;
+const cs = getComputedStyle(el);
+const lh = parseFloat(cs.lineHeight) || (parseFloat(cs.fontSize) * 1.45) || 22;
+const lines = Math.max(1, Math.min(5, Math.round(h / lh)));
+const svg = placeSvg(linesLayer, Math.round(r.left + scrollX), Math.round(r.top + scrollY), w, h);
+const stepY = h / lines;
+for (let i = 0; i < lines; i++) {
+const y = stepY * (i + 0.5);
+const isLast = i === lines - 1 && lines > 1;
+const endX = w * (isLast ? rf(0.52, 0.78) : rf(0.84, 0.98));
+const startX = rf(1, 5);
+const d = shakySegment(startX, y, endX, y + rf(-1.4, 1.4), 1.85, true);
+const sw = i === 0 && lines > 2 ? 2.15 : 1.65;
+svg.appendChild(makeStrokePath(d, sw, 0.78, 20, 440, 0, 380));
 }
-function cleanupPencilSketchDOM() {
-injectedSvgs.forEach(s => s.remove());
-injectedSvgs.length = 0;
-taggedBoxes.forEach(b => b.classList.remove('doodle-box-host'));
-taggedBoxes.length = 0;
-taggedWavy.forEach(w => w.classList.remove('doodle-wavy-text', 'doodle-wavy-host'));
-taggedWavy.length = 0;
+});
+document.body.appendChild(stage);
+return stage;
 }
-function runPencilEraserExit() {
+function runDoodleStageExit() {
 if (doodleExited) return;
 doodleExited = true;
 if (doodleRingFill) doodleRingFill.style.strokeDashoffset = '0';
 if (doodlePct) doodlePct.textContent = '100%';
-rootEl.classList.add('is-doodle-blooming', 'is-doodle-erasing');
+if (doodleStage) doodleStage.classList.add('is-erasing');
 if (doodleCircle) doodleCircle.classList.add('is-exiting');
 setTimeout(() => {
-rootEl.classList.remove('is-doodle-mode', 'is-doodle-prep');
-taggedWavy.forEach(w => w.classList.remove('doodle-wavy-text'));
-}, 35);
-setTimeout(() => {
-cleanupPencilSketchDOM();
-rootEl.classList.remove('is-doodle-drawing', 'is-doodle-erasing', 'is-doodle-blooming');
+if (doodleStage) {
+doodleStage.remove();
+doodleStage = null;
+}
+rootEl.classList.remove('is-doodle-veil', 'is-doodle-active');
 if (doodleCircle) doodleCircle.classList.remove('is-visible', 'is-exiting');
-}, 940);
+}, 980);
 }
 if (doodleCircle) {
 if (prefersReduced) {
-rootEl.classList.remove('is-doodle-mode', 'is-doodle-prep', 'is-doodle-drawing', 'is-doodle-erasing');
+rootEl.classList.remove('is-doodle-veil', 'is-doodle-active');
 } else {
-rootEl.classList.add('is-doodle-mode');
-preparePencilSketchDOM();
-rootEl.classList.remove('is-doodle-prep');
+doodleStage = buildDoodleStage();
+rootEl.classList.remove('is-doodle-veil');
 if (doodleRingFill) doodleRingFill.style.strokeDashoffset = String(DOODLE_CIRC);
 if (doodlePct) doodlePct.textContent = '0%';
 requestAnimationFrame(() => {
+if (doodleExited) return;
 requestAnimationFrame(() => {
-rootEl.classList.add('is-doodle-drawing');
+if (doodleExited) return;
+if (doodleStage) doodleStage.classList.add('is-drawing');
 doodleCircle.classList.add('is-visible');
 const loadDuration = 1280;
 const start = performance.now();
 function tickIn(now) {
+if (doodleExited) return;
 const p = Math.min(1, (now - start) / loadDuration);
 const eased = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
 const pct = Math.round(eased * 100);
@@ -388,13 +439,13 @@ if (doodlePct) doodlePct.textContent = `${pct}%`;
 if (p < 1) {
 requestAnimationFrame(tickIn);
 } else {
-setTimeout(runPencilEraserExit, 180);
+setTimeout(runDoodleStageExit, 180);
 }
 }
 requestAnimationFrame(tickIn);
 });
 });
-setTimeout(runPencilEraserExit, 2800);
+setTimeout(runDoodleStageExit, 2800);
 }
 }
 const studioEmail = ['aichashiq', 'gmail.com'].join('@');
