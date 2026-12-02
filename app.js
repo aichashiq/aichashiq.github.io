@@ -421,8 +421,9 @@ if (doodleStage) doodleStage.classList.add('is-erasing');
 if (doodleCircle) doodleCircle.classList.add('is-exiting');
 setTimeout(forceCleanupDoodle, 980);
 }
+const initW = window.innerWidth;
 function onLoadResize() {
-if (!doodleExited) runDoodleStageExit();
+if (!doodleExited && Math.abs(window.innerWidth - initW) > 24) runDoodleStageExit();
 }
 if (doodleCircle) {
 if (prefersReduced) {
