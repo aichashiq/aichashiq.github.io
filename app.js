@@ -308,8 +308,59 @@
     });
   }
 
+  // Animated Circular Metric Rings (Fiverr + Upwork Happy Clients, Orders, Reviews, 5.0★)
+  const statCards = document.querySelectorAll('.circle-stat-card');
+  const STAT_CIRC = 2 * Math.PI * 50; // ~314.16
+  function animateStatCard(card) {
+    if (card.dataset.animated === 'true') return;
+    card.dataset.animated = 'true';
+    const target = parseFloat(card.dataset.target || '0');
+    const dec = parseInt(card.dataset.decimal || '0', 10);
+    const pct = parseFloat(card.dataset.percent || '100') / 100;
+    const ring = card.querySelector('.stat-fill');
+    const numEl = card.querySelector('.count-num');
+
+    if (prefersReduced) {
+      if (ring) ring.style.strokeDashoffset = String(STAT_CIRC * (1 - pct));
+      if (numEl) numEl.textContent = dec ? target.toFixed(dec) : String(Math.round(target));
+      return;
+    }
+
+    if (ring) {
+      requestAnimationFrame(() => {
+        ring.style.strokeDashoffset = String(STAT_CIRC * (1 - pct));
+      });
+    }
+    const start = performance.now();
+    const dur = 1350;
+    function step(now) {
+      const p = Math.min(1, (now - start) / dur);
+      const eased = 1 - Math.pow(1 - p, 3);
+      const val = target * eased;
+      if (numEl) numEl.textContent = dec ? val.toFixed(dec) : String(Math.round(val));
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  if (statCards.length) {
+    if (!prefersReduced && 'IntersectionObserver' in window) {
+      const statIO = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            animateStatCard(entry.target);
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.25 });
+      statCards.forEach(c => statIO.observe(c));
+    } else {
+      statCards.forEach(animateStatCard);
+    }
+  }
+
   // Smooth Scroll-Reveal Animations (Studio Grade, Respects Reduced Motion)
-  const revealTargets = document.querySelectorAll('.work-card, .service-card, .about-portrait-card, .timeline-item, .cred-card, .hire-panel, .neon-callout');
+  const revealTargets = document.querySelectorAll('.work-card, .service-card, .review-card, .about-portrait-card, .timeline-item, .cred-card, .hire-panel, .neon-callout');
   const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!reducedMotion && 'IntersectionObserver' in window) {
     revealTargets.forEach((el, idx) => {
