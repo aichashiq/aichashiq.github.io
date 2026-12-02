@@ -462,14 +462,37 @@ section[id], #quick-brief { scroll-margin-top: 88px; }
 
 /* HERO */
 .hero {
-  padding: 3.4rem 0 4rem;
+  padding: 1.45rem 0 3.6rem;
 }
+
+/* Client Quick-Facts Ribbon (fills top space with high-value buyer answers) */
+.client-ribbon {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.55rem 0.9rem;
+  padding: 0.62rem 1.05rem;
+  margin-bottom: 1.65rem;
+  border-radius: 11px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.client-ribbon strong { color: var(--ink); font-weight: 700; }
+.rib-sep { color: var(--border-strong); user-select: none; }
 
 .hero-grid {
   display: grid;
   grid-template-columns: 1.06fr 0.94fr;
-  gap: 2.6rem;
-  align-items: center;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.hero-copy {
+  padding-top: 0.35rem;
 }
 
 .eyebrow {
@@ -1646,7 +1669,17 @@ h2 {
   .theme-toggle { padding: 0 0.58rem; height: 36px; }
   .theme-label { display: none; }
   .section { padding: 3rem 0; }
-  .hero { padding: 1.75rem 0 2.6rem; }
+  .hero { padding: 1.15rem 0 2.6rem; }
+  .client-ribbon {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.45rem 0.6rem;
+    padding: 0.65rem 0.75rem;
+    margin-bottom: 1.15rem;
+    font-size: 0.72rem;
+    line-height: 1.35;
+  }
+  .rib-sep { display: none; }
   h1 { font-size: clamp(1.85rem, 7.6vw, 2.35rem); }
   .hero-cta-row { flex-direction: column; align-items: stretch; }
   .hero-cta-row .btn { width: 100%; min-height: 46px; }
