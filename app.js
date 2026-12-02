@@ -253,25 +253,30 @@ svg.style.height = `${h}px`;
 target.appendChild(svg);
 return svg;
 };
+const vh = window.innerHeight || 800;
+const isNearView = r => r.bottom >= -vh * 0.9 && r.top <= vh * 1.9;
+const isSmallScreen = (window.innerWidth || 1200) < 768;
 const addBoxAt = (el, isImgBox, isCompact, isFixed) => {
 const r = el.getBoundingClientRect();
 const w = Math.round(r.width);
 const h = Math.round(r.height);
 if (w < 16 || h < 14) return;
+if (!isFixed && !isNearView(r)) return;
 const left = Math.round(r.left + (isFixed ? 0 : scrollX));
 const top = Math.round(r.top + (isFixed ? 0 : scrollY));
 const host = isFixed ? hdrLayer : linesLayer;
 const svg = placeSvg(host, left, top, w, h);
 const pad = 1.5;
 const amp = isCompact ? 1.55 : 2.1;
-svg.appendChild(makeStrokePath(shakyClosedRect(pad, pad, w - pad, h - pad, amp), isCompact ? 1.65 : 1.9, 0.92, 0, 400, 0, 380));
-if (!isCompact) {
-svg.appendChild(makeStrokePath(shakyClosedRect(pad + 1, pad + 1, w - pad - 1, h - pad - 1, amp + 0.4), 1.05, 0.3, 40, 440, 20, 400));
+svg.appendChild(makeStrokePath(shakyClosedRect(pad, pad, w - pad, h - pad, amp), isCompact ? 1.65 : 1.9, 0.92, 0, 380, 0, 360));
+if (!isCompact && !isSmallScreen) {
+svg.appendChild(makeStrokePath(shakyClosedRect(pad + 1, pad + 1, w - pad - 1, h - pad - 1, amp + 0.4), 1.05, 0.3, 40, 420, 20, 380));
 }
 if (isImgBox) {
-svg.appendChild(makeStrokePath(shakySegment(pad, pad, w - pad, h - pad, 2.2, true), 1.45, 0.58, 50, 420, 0, 360));
-svg.appendChild(makeStrokePath(shakySegment(w - pad, pad, pad, h - pad, 2.2, true), 1.45, 0.58, 50, 420, 0, 360));
-const iw = 68, ih = 52;
+svg.appendChild(makeStrokePath(shakySegment(pad, pad, w - pad, h - pad, 2.2, true), 1.45, 0.58, 50, 400, 0, 340));
+svg.appendChild(makeStrokePath(shakySegment(w - pad, pad, pad, h - pad, 2.2, true), 1.45, 0.58, 50, 400, 0, 340));
+const iw = isSmallScreen ? 56 : 68;
+const ih = isSmallScreen ? 44 : 52;
 const ico = document.createElementNS(SVG_NS, 'svg');
 ico.setAttribute('class', 'doodle-box-svg');
 ico.setAttribute('viewBox', '0 0 100 80');
@@ -283,19 +288,21 @@ const boxPath = shakyClosedRect(10, 11, 90, 69, 1.8);
 const bg = document.createElementNS(SVG_NS, 'path');
 bg.setAttribute('d', boxPath);
 bg.setAttribute('class', 'ds-box-fill');
-bg.style.setProperty('--s-in', `${rand(80, 300)}ms`);
+bg.style.setProperty('--s-in', `${rand(80, 280)}ms`);
 ico.appendChild(bg);
-ico.appendChild(makeStrokePath(boxPath, 2.0, 0.95, 60, 400, 20, 380));
-ico.appendChild(makeStrokePath('M 33 25 A 6 6 0 1 0 33.1 25 Z', 1.7, 0.9, 100, 440, 0, 370));
-ico.appendChild(makeStrokePath('M 33 15 V 12 M 43 25 H 46 M 33 35 V 38 M 23 25 H 20', 1.35, 0.82, 120, 440, 0, 350));
-ico.appendChild(makeStrokePath('M 16 62 Q 35 37 50 50 Q 66 32 84 62', 1.95, 0.92, 90, 430, 0, 380));
+ico.appendChild(makeStrokePath(boxPath, 2.0, 0.95, 60, 380, 20, 360));
+ico.appendChild(makeStrokePath('M 33 25 A 6 6 0 1 0 33.1 25 Z', 1.7, 0.9, 100, 420, 0, 350));
+ico.appendChild(makeStrokePath('M 33 15 V 12 M 43 25 H 46 M 33 35 V 38 M 23 25 H 20', 1.35, 0.82, 120, 420, 0, 340));
+ico.appendChild(makeStrokePath('M 16 62 Q 35 37 50 50 Q 66 32 84 62', 1.95, 0.92, 90, 410, 0, 360));
 host.appendChild(ico);
 }
 };
 const addLabelAt = (el, isHand, isHatch, isFixed) => {
 const r = el.getBoundingClientRect();
 if (r.width < 4 || r.height < 4) return;
-const txt = (el.textContent || '').replace(/\s+/g, ' ').trim();
+if (!isFixed && !isNearView(r)) return;
+const raw = typeof el.innerText === 'string' ? el.innerText : (el.textContent || '');
+const txt = raw.replace(/\s+/g, ' ').trim();
 if (!txt) return;
 const cs = getComputedStyle(el);
 const node = document.createElement('div');
@@ -376,7 +383,7 @@ if (el.closest('#lightbox')) return;
 const r = el.getBoundingClientRect();
 const w = Math.round(r.width);
 const h = Math.round(r.height);
-if (w < 24 || h < 12) return;
+if (w < 24 || h < 12 || !isNearView(r)) return;
 const cs = getComputedStyle(el);
 const lh = parseFloat(cs.lineHeight) || (parseFloat(cs.fontSize) * 1.45) || 22;
 const lines = Math.max(1, Math.min(5, Math.round(h / lh)));
@@ -395,28 +402,41 @@ svg.appendChild(makeStrokePath(d, sw, 0.78, 20, 440, 0, 380));
 document.body.appendChild(stage);
 return stage;
 }
-function runDoodleStageExit() {
-if (doodleExited) return;
-doodleExited = true;
-if (doodleRingFill) doodleRingFill.style.strokeDashoffset = '0';
-if (doodlePct) doodlePct.textContent = '100%';
-if (doodleStage) doodleStage.classList.add('is-erasing');
-if (doodleCircle) doodleCircle.classList.add('is-exiting');
-setTimeout(() => {
+function forceCleanupDoodle() {
 if (doodleStage) {
 doodleStage.remove();
 doodleStage = null;
 }
 rootEl.classList.remove('is-doodle-veil', 'is-doodle-active');
 if (doodleCircle) doodleCircle.classList.remove('is-visible', 'is-exiting');
-}, 980);
+}
+function runDoodleStageExit() {
+if (doodleExited) return;
+doodleExited = true;
+window.removeEventListener('resize', onLoadResize);
+window.removeEventListener('orientationchange', onLoadResize);
+if (doodleRingFill) doodleRingFill.style.strokeDashoffset = '0';
+if (doodlePct) doodlePct.textContent = '100%';
+if (doodleStage) doodleStage.classList.add('is-erasing');
+if (doodleCircle) doodleCircle.classList.add('is-exiting');
+setTimeout(forceCleanupDoodle, 980);
+}
+function onLoadResize() {
+if (!doodleExited) runDoodleStageExit();
 }
 if (doodleCircle) {
 if (prefersReduced) {
-rootEl.classList.remove('is-doodle-veil', 'is-doodle-active');
+forceCleanupDoodle();
 } else {
+try {
 doodleStage = buildDoodleStage();
+} catch {
+forceCleanupDoodle();
+}
 rootEl.classList.remove('is-doodle-veil');
+if (doodleStage) {
+window.addEventListener('resize', onLoadResize, { passive: true });
+window.addEventListener('orientationchange', onLoadResize, { passive: true });
 if (doodleRingFill) doodleRingFill.style.strokeDashoffset = String(DOODLE_CIRC);
 if (doodlePct) doodlePct.textContent = '0%';
 requestAnimationFrame(() => {
@@ -425,7 +445,7 @@ requestAnimationFrame(() => {
 if (doodleExited) return;
 if (doodleStage) doodleStage.classList.add('is-drawing');
 doodleCircle.classList.add('is-visible');
-const loadDuration = 1280;
+const loadDuration = 1220;
 const start = performance.now();
 function tickIn(now) {
 if (doodleExited) return;
@@ -445,7 +465,9 @@ setTimeout(runDoodleStageExit, 180);
 requestAnimationFrame(tickIn);
 });
 });
-setTimeout(runDoodleStageExit, 2800);
+setTimeout(runDoodleStageExit, 2600);
+setTimeout(forceCleanupDoodle, 3800);
+}
 }
 }
 const studioEmail = ['aichashiq', 'gmail.com'].join('@');
