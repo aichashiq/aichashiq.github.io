@@ -130,58 +130,96 @@ desc: 'Original graphic design built cleanly in vectors so typography and outlin
 specs: 'Format: Outlined Fonts · Color-Separated Vector Ready'
 }
 ];
-const loader = document.getElementById('studioLoader');
-const loaderRing = document.getElementById('loaderRing');
-const loaderPct = document.getElementById('loaderPct');
-const RING_CIRC = 2 * Math.PI * 52;
+const doodleLoader = document.getElementById('doodleLoader');
+const doodleProgress = document.getElementById('doodleProgress');
+const doodlePct = document.getElementById('doodlePct');
+const doodleStatus = document.getElementById('doodleStatus');
 const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-if (loader) {
+let doodleRaf = null;
+let doodleTimer = null;
+const WF_LABELS = {
+hero: 'Sketching studio…',
+work: 'Sketching portfolio…',
+services: 'Sketching services…',
+reviews: 'Sketching reviews…',
+about: 'Sketching profile…',
+hire: 'Sketching hire hub…'
+};
+function hashToWf(hash) {
+const h = (hash || '').toLowerCase();
+if (h === '#work') return 'work';
+if (h === '#services') return 'services';
+if (h === '#reviews') return 'reviews';
+if (h === '#about') return 'about';
+if (h === '#hire' || h === '#quick-brief') return 'hire';
+return 'hero';
+}
+function runDoodleLoad(wfKey, durationMs, fastMode, onMidScroll) {
+if (!doodleLoader) return;
 if (prefersReduced) {
-loader.classList.add('is-done');
-} else {
+doodleLoader.classList.remove('is-active', 'is-fast');
+doodleLoader.classList.add('is-done');
+if (onMidScroll) onMidScroll();
+return;
+}
+if (doodleRaf) cancelAnimationFrame(doodleRaf);
+clearTimeout(doodleTimer);
+doodleLoader.setAttribute('data-wf', wfKey || 'hero');
+if (doodleStatus) doodleStatus.textContent = WF_LABELS[wfKey] || 'Sketching page…';
+if (doodleProgress) doodleProgress.style.width = '0%';
+if (doodlePct) doodlePct.textContent = '0%';
+doodleLoader.classList.remove('is-done', 'is-active', 'is-fast');
+void doodleLoader.offsetWidth;
+if (fastMode) doodleLoader.classList.add('is-fast');
+doodleLoader.classList.add('is-active');
+if (onMidScroll) {
+setTimeout(onMidScroll, 60);
+}
 const start = performance.now();
-const duration = 820;
 function tick(now) {
-const progress = Math.min(1, (now - start) / duration);
-const eased = 1 - Math.pow(1 - progress, 3);
+const p = Math.min(1, (now - start) / durationMs);
+const eased = 1 - Math.pow(1 - p, 2.6);
 const pct = Math.round(eased * 100);
-if (loaderRing) {
-loaderRing.style.strokeDashoffset = String(RING_CIRC * (1 - eased));
-}
-if (loaderPct) loaderPct.textContent = `${pct}%`;
-if (progress < 1) {
-requestAnimationFrame(tick);
+if (doodleProgress) doodleProgress.style.width = `${pct}%`;
+if (doodlePct) doodlePct.textContent = `${pct}%`;
+if (p < 1) {
+doodleRaf = requestAnimationFrame(tick);
 } else {
-setTimeout(finishLoader, 160);
+doodleRaf = null;
+doodleTimer = setTimeout(() => {
+doodleLoader.classList.add('is-done');
+doodleLoader.classList.remove('is-active');
+}, fastMode ? 110 : 180);
 }
 }
-requestAnimationFrame(tick);
-setTimeout(finishLoader, 1700);
+doodleRaf = requestAnimationFrame(tick);
+doodleTimer = setTimeout(() => {
+doodleLoader.classList.add('is-done');
+doodleLoader.classList.remove('is-active');
+}, durationMs + 700);
 }
+if (doodleLoader) {
+const initialWf = hashToWf(location.hash);
+runDoodleLoad(initialWf, 1080, false);
 }
-const sketchWrap = document.getElementById('sketchWrap');
-const sketchVeil = document.getElementById('sketchVeil');
-let sketchStarted = false;
-function endSketch() {
-if (sketchWrap) sketchWrap.classList.add('is-done');
+document.querySelectorAll('.nav-links a[href^="#"], .mobile-nav a[href^="#"], .brand[href="#top"], .header-actions a[href^="#"]').forEach(link => {
+link.addEventListener('click', e => {
+const href = link.getAttribute('href');
+if (!href || !href.startsWith('#')) return;
+const target = document.querySelector(href);
+if (!target) return;
+e.preventDefault();
+const wfKey = hashToWf(href);
+runDoodleLoad(wfKey, 560, true, () => {
+if (href === '#top') {
+window.scrollTo({ top: 0, behavior: 'instant' });
+} else {
+target.scrollIntoView({ behavior: 'instant', block: 'start' });
 }
-function startSketchReveal() {
-if (sketchStarted || !sketchWrap) return;
-sketchStarted = true;
-if (prefersReduced) { endSketch(); return; }
-sketchWrap.classList.add('is-sketching');
-setTimeout(() => sketchWrap.classList.add('is-coloring'), 1150);
-if (sketchVeil) {
-sketchVeil.addEventListener('animationend', e => {
-if (e.target === sketchVeil) endSketch();
+try { history.replaceState(null, '', href); } catch {}
 });
-}
-setTimeout(endSketch, 1150 + 2150 + 600);
-}
-function finishLoader() {
-if (loader) loader.classList.add('is-done');
-startSketchReveal();
-}
+});
+});
 const studioEmail = ['aichashiq', 'gmail.com'].join('@');
 const directEmailLink = document.getElementById('directEmailLink');
 const protectedEmailText = document.getElementById('protectedEmailText');
