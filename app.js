@@ -128,21 +128,72 @@ service: 'Apparel & Sticker Graphics',
 title: 'Bold Streetwear & Print-Ready Merch Art',
 desc: 'Original graphic design built cleanly in vectors so typography and outlines print razor-sharp across hoodies, tees, and tote bags.',
 specs: 'Format: Outlined Fonts · Color-Separated Vector Ready'
+},
+{
+img: 'assets/mascot-chibi.jpg?v=18',
+cat: 'Anime & Chibi Mascot · 2026 Behance',
+service: '2D Mascot / Character',
+title: 'Chibi Action Agent — 2D Anime Mascot Vector',
+desc: 'Crisp anime chibi agent character illustrated in Adobe Illustrator for gaming creators, YouTube channels, stickers, and merch.',
+specs: 'Tool: Adobe Illustrator · Scalable Vector AI/EPS/SVG + 300 DPI PNG'
+},
+{
+img: 'assets/mascot-ninja.jpg?v=18',
+cat: 'Game & Creator Art · 2026 Behance',
+service: '2D Mascot / Character',
+title: 'Stylized Female Ninja Assassin — 2D Game Art',
+desc: 'Dynamic stylized 2D character illustration crafted with bold line weights and clean shading for game branding, posters, and esports.',
+specs: 'Tools: Adobe Illustrator & Clip Studio Paint EX · Full Commercial Rights'
+},
+{
+img: 'assets/mascot-pinkdog.jpg?v=18',
+cat: 'Streetwear Mascot · 2026 Behance',
+service: '2D Mascot / Character',
+title: 'Streetwear Pink Dog — Custom Merch Mascot',
+desc: 'High-attitude urban streetwear cartoon dog mascot built in clean print-ready vector layers for hoodies, tees, and die-cut stickers.',
+specs: 'Client Commission · Print-Ready Vector Artwork (AI, EPS, SVG, PNG)'
+},
+{
+img: 'assets/mascot-shaman.jpg?v=18',
+cat: 'Fantasy 2D Mascot · 2026 Behance',
+service: '2D Mascot / Character',
+title: 'Wild Cartoon Shaman — Original 2D Mascot',
+desc: 'Expressive comic-style character mascot with dynamic motion pose crafted for tabletop games, comics, and bold brand packaging.',
+specs: 'Tool: Adobe Illustrator · Editable Vector Layers & Print-Ready Colors'
 }
 ];
 const rootEl = document.documentElement;
 const doodleCircle = document.getElementById('doodleCircle');
 const doodleRingFill = document.getElementById('doodleRingFill');
 const doodlePct = document.getElementById('doodlePct');
-const DOODLE_CIRC = 2 * Math.PI * 43;
+const DOODLE_CIRC = 2 * Math.PI * 42;
 const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-function finishDoodleMode() {
+let doodleExited = false;
+function runSmoothDoodleExit() {
+if (doodleExited) return;
+doodleExited = true;
+const outStart = performance.now();
+const outDur = 680;
+if (doodleCircle) doodleCircle.classList.add('is-exiting');
 rootEl.classList.add('is-doodle-transitioning');
-rootEl.classList.remove('is-doodle-mode');
-if (doodleCircle) {
-doodleCircle.classList.remove('is-visible', 'is-exiting');
+setTimeout(() => rootEl.classList.remove('is-doodle-mode'), 140);
+function tickOut(tNow) {
+const q = Math.min(1, (tNow - outStart) / outDur);
+const qEase = q < 0.5 ? 2 * q * q : 1 - Math.pow(-2 * q + 2, 2) / 2;
+if (doodleRingFill) {
+doodleRingFill.style.strokeDashoffset = String(DOODLE_CIRC * qEase);
 }
-setTimeout(() => rootEl.classList.remove('is-doodle-transitioning'), 650);
+if (doodlePct) {
+doodlePct.textContent = `${Math.max(0, Math.round((1 - qEase) * 100))}%`;
+}
+if (q < 1) {
+requestAnimationFrame(tickOut);
+} else {
+if (doodleCircle) doodleCircle.classList.remove('is-visible', 'is-exiting');
+setTimeout(() => rootEl.classList.remove('is-doodle-transitioning'), 920);
+}
+}
+requestAnimationFrame(tickOut);
 }
 if (doodleCircle) {
 if (prefersReduced) {
@@ -152,11 +203,11 @@ rootEl.classList.add('is-doodle-mode');
 doodleCircle.classList.add('is-visible');
 if (doodleRingFill) doodleRingFill.style.strokeDashoffset = String(DOODLE_CIRC);
 if (doodlePct) doodlePct.textContent = '0%';
-const loadDuration = 1080;
+const loadDuration = 1050;
 const start = performance.now();
 function tickIn(now) {
 const p = Math.min(1, (now - start) / loadDuration);
-const eased = 1 - Math.pow(1 - p, 2.4);
+const eased = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
 const pct = Math.round(eased * 100);
 if (doodleRingFill) {
 doodleRingFill.style.strokeDashoffset = String(DOODLE_CIRC * (1 - eased));
@@ -165,31 +216,11 @@ if (doodlePct) doodlePct.textContent = `${pct}%`;
 if (p < 1) {
 requestAnimationFrame(tickIn);
 } else {
-setTimeout(() => {
-const outStart = performance.now();
-const outDur = 460;
-doodleCircle.classList.add('is-exiting');
-rootEl.classList.add('is-doodle-transitioning');
-rootEl.classList.remove('is-doodle-mode');
-function tickOut(tNow) {
-const q = Math.min(1, (tNow - outStart) / outDur);
-const qEase = q * q;
-if (doodleRingFill) {
-doodleRingFill.style.strokeDashoffset = String(DOODLE_CIRC * qEase);
-}
-if (q < 1) {
-requestAnimationFrame(tickOut);
-} else {
-doodleCircle.classList.remove('is-visible', 'is-exiting');
-setTimeout(() => rootEl.classList.remove('is-doodle-transitioning'), 300);
-}
-}
-requestAnimationFrame(tickOut);
-}, 120);
+setTimeout(runSmoothDoodleExit, 180);
 }
 }
 requestAnimationFrame(tickIn);
-setTimeout(finishDoodleMode, 2500);
+setTimeout(runSmoothDoodleExit, 2400);
 }
 }
 const studioEmail = ['aichashiq', 'gmail.com'].join('@');
@@ -259,7 +290,7 @@ menuToggle.setAttribute('aria-expanded', 'false');
 });
 });
 }
-const filterBtns = document.querySelectorAll('.filter-btn');
+const filterBtns = document.querySelectorAll('.filter-btn[data-filter]');
 const cards = document.querySelectorAll('.work-card');
 filterBtns.forEach(btn => {
 btn.addEventListener('click', () => {
@@ -270,7 +301,7 @@ b.setAttribute('aria-selected', String(b === btn));
 });
 let visIdx = 0;
 cards.forEach(c => {
-const show = cat === 'all' || c.dataset.cat === cat;
+const show = cat === 'all' || (cat === 'recent' ? c.dataset.recent === 'true' : c.dataset.cat === cat);
 c.classList.toggle('is-hidden', !show);
 if (show && !prefersReduced) {
 c.classList.remove('is-visible', 'from-top');

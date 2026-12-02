@@ -71,4 +71,26 @@
       <image:title>Bold Streetwear Print-Ready Vector Merch Artwork</image:title>
     </image:image>
   </url>
+  <url>
+    <loc>https://aichashiq.github.io/work.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://aichashiq.github.io/assets/mascot-chibi.jpg</image:loc>
+      <image:title>Chibi Action Agent 2D Anime Mascot Vector by MD Ashikul Islam</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://aichashiq.github.io/assets/mascot-ninja.jpg</image:loc>
+      <image:title>Stylized Female Ninja Assassin 2D Game Art Character</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://aichashiq.github.io/assets/mascot-pinkdog.jpg</image:loc>
+      <image:title>Streetwear Pink Dog Custom Vector Brand Mascot</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://aichashiq.github.io/assets/mascot-shaman.jpg</image:loc>
+      <image:title>Wild Cartoon Shaman Original 2D Vector Mascot</image:title>
+    </image:image>
+  </url>
 </urlset>
