@@ -152,12 +152,35 @@ if (loaderPct) loaderPct.textContent = `${pct}%`;
 if (progress < 1) {
 requestAnimationFrame(tick);
 } else {
-setTimeout(() => loader.classList.add('is-done'), 160);
+setTimeout(finishLoader, 160);
 }
 }
 requestAnimationFrame(tick);
-setTimeout(() => loader.classList.add('is-done'), 1700);
+setTimeout(finishLoader, 1700);
 }
+}
+const sketchWrap = document.getElementById('sketchWrap');
+const sketchVeil = document.getElementById('sketchVeil');
+let sketchStarted = false;
+function endSketch() {
+if (sketchWrap) sketchWrap.classList.add('is-done');
+}
+function startSketchReveal() {
+if (sketchStarted || !sketchWrap) return;
+sketchStarted = true;
+if (prefersReduced) { endSketch(); return; }
+sketchWrap.classList.add('is-sketching');
+setTimeout(() => sketchWrap.classList.add('is-coloring'), 1150);
+if (sketchVeil) {
+sketchVeil.addEventListener('animationend', e => {
+if (e.target === sketchVeil) endSketch();
+});
+}
+setTimeout(endSketch, 1150 + 2150 + 600);
+}
+function finishLoader() {
+if (loader) loader.classList.add('is-done');
+startSketchReveal();
 }
 const studioEmail = ['aichashiq', 'gmail.com'].join('@');
 const directEmailLink = document.getElementById('directEmailLink');
