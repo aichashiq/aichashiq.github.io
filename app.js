@@ -169,41 +169,37 @@ const doodlePct = document.getElementById('doodlePct');
 const DOODLE_CIRC = 2 * Math.PI * 42;
 const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 let doodleExited = false;
-function runSmoothDoodleExit() {
+function runUnifiedDoodleExit() {
 if (doodleExited) return;
 doodleExited = true;
-const outStart = performance.now();
-const outDur = 680;
+if (doodleRingFill) doodleRingFill.style.strokeDashoffset = '0';
+if (doodlePct) doodlePct.textContent = '100%';
+rootEl.classList.add('is-doodle-exiting');
 if (doodleCircle) doodleCircle.classList.add('is-exiting');
-rootEl.classList.add('is-doodle-transitioning');
-setTimeout(() => rootEl.classList.remove('is-doodle-mode'), 140);
-function tickOut(tNow) {
-const q = Math.min(1, (tNow - outStart) / outDur);
-const qEase = q < 0.5 ? 2 * q * q : 1 - Math.pow(-2 * q + 2, 2) / 2;
-if (doodleRingFill) {
-doodleRingFill.style.strokeDashoffset = String(DOODLE_CIRC * qEase);
-}
-if (doodlePct) {
-doodlePct.textContent = `${Math.max(0, Math.round((1 - qEase) * 100))}%`;
-}
-if (q < 1) {
-requestAnimationFrame(tickOut);
-} else {
+setTimeout(() => {
+rootEl.classList.remove('is-doodle-mode', 'is-doodle-entering', 'is-doodle-exiting');
 if (doodleCircle) doodleCircle.classList.remove('is-visible', 'is-exiting');
-setTimeout(() => rootEl.classList.remove('is-doodle-transitioning'), 920);
-}
-}
-requestAnimationFrame(tickOut);
+rootEl.classList.add('is-site-entering');
+void rootEl.offsetHeight;
+requestAnimationFrame(() => {
+rootEl.classList.remove('is-site-entering');
+rootEl.classList.add('is-site-revealing');
+setTimeout(() => rootEl.classList.remove('is-site-revealing'), 600);
+});
+}, 550);
 }
 if (doodleCircle) {
 if (prefersReduced) {
-rootEl.classList.remove('is-doodle-mode');
+rootEl.classList.remove('is-doodle-mode', 'is-doodle-entering', 'is-doodle-exiting');
 } else {
-rootEl.classList.add('is-doodle-mode');
-doodleCircle.classList.add('is-visible');
+rootEl.classList.add('is-doodle-mode', 'is-doodle-entering');
 if (doodleRingFill) doodleRingFill.style.strokeDashoffset = String(DOODLE_CIRC);
 if (doodlePct) doodlePct.textContent = '0%';
-const loadDuration = 1050;
+requestAnimationFrame(() => {
+requestAnimationFrame(() => {
+rootEl.classList.remove('is-doodle-entering');
+doodleCircle.classList.add('is-visible');
+const loadDuration = 1120;
 const start = performance.now();
 function tickIn(now) {
 const p = Math.min(1, (now - start) / loadDuration);
@@ -216,11 +212,13 @@ if (doodlePct) doodlePct.textContent = `${pct}%`;
 if (p < 1) {
 requestAnimationFrame(tickIn);
 } else {
-setTimeout(runSmoothDoodleExit, 180);
+setTimeout(runUnifiedDoodleExit, 180);
 }
 }
 requestAnimationFrame(tickIn);
-setTimeout(runSmoothDoodleExit, 2400);
+});
+});
+setTimeout(runUnifiedDoodleExit, 2400);
 }
 }
 const studioEmail = ['aichashiq', 'gmail.com'].join('@');
