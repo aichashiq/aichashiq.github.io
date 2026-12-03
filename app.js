@@ -658,11 +658,11 @@ const REEL_SUBS = [
 [12.6, 25, '“Bro, when are you free? Miss hanging out.”']
 ],
 [
-[0, 3.2, 'Her: “Did you tell your dad about us?”'],
+[0, 3.2, 'Her: “Told your dad about us?”'],
 [3.2, 4.3, 'Him: “Oh no...”'],
-[4.3, 8.2, '“Hold on, I\'ll tell him now — I\'m not scared!”'],
-[8.2, 13.5, '(Rehearsing) “Dad, I love a girl & want to marry her...”'],
-[13.5, 25, '(Still rehearsing nervously...)']
+[4.3, 8.2, '“Wait, telling him now — not scared!”'],
+[8.2, 13.5, 'Practice: “Dad, I want to marry her...”'],
+[13.5, 25, '(Still practicing nervously...)']
 ]
 ];
 const reelTiles = [...document.querySelectorAll('#gigReelsStrip .reel-tile')];
