@@ -643,6 +643,26 @@ openCustomSlideLightbox(slides[cur]);
 });
 }
 });
+const REEL_ITEMS = [
+{
+src: 'assets/reel-1.mp4?v=31',
+poster: 'assets/reel-1-poster.jpg?v=31',
+views: '@aichashiquniverse · ▶ 656k · EN',
+title: '2D Character Comedy Reel (656k Views)'
+},
+{
+src: 'assets/reel-2.mp4?v=31',
+poster: 'assets/reel-2-poster.jpg?v=31',
+views: '@aichashiquniverse · ▶ 313k · EN',
+title: '2D Storytelling Animation Reel (313k Views)'
+},
+{
+src: 'assets/reel-3.mp4?v=31',
+poster: 'assets/reel-3-poster.jpg?v=31',
+views: '@aichashiquniverse · ▶ 129k · EN',
+title: '2D Dialogue Comedy Reel (129k Views)'
+}
+];
 const REEL_SUBS = [
 [
 [0, 4.8, '♪ Romantic music...'],
@@ -665,19 +685,112 @@ const REEL_SUBS = [
 [13.5, 25, '(Still practicing nervously...)']
 ]
 ];
+function getSubLine(idx, t) {
+const cues = REEL_SUBS[idx] || [];
+if (!cues.length) return '';
+const cue = cues.find(c => t >= c[0] && t < c[1]) || cues[cues.length - 1];
+return cue ? cue[2] : '';
+}
 const reelTiles = [...document.querySelectorAll('#gigReelsStrip .reel-tile')];
+const reelModal = document.getElementById('reelModal');
+const reelModalBackdrop = document.getElementById('reelModalBackdrop');
+const reelModalClose = document.getElementById('reelModalClose');
+const rmVideo = document.getElementById('rmVideo');
+const rmSub = document.getElementById('rmSub');
+const rmViews = document.getElementById('rmViews');
+const rmTitle = document.getElementById('rmTitle');
+const rmMuteBtn = document.getElementById('rmMuteBtn');
+const rmPlayIndicator = document.getElementById('rmPlayIndicator');
+const rmBookBtn = document.getElementById('rmBookBtn');
+const reelPrevBtn = document.getElementById('reelPrevBtn');
+const reelNextBtn = document.getElementById('reelNextBtn');
+let activeReelIdx = 0;
+function syncModalSub() {
+if (!rmVideo || !rmSub) return;
+rmSub.textContent = getSubLine(activeReelIdx, rmVideo.currentTime || 0);
+}
+function openReelModal(idx) {
+if (!reelModal || !rmVideo) return;
+activeReelIdx = ((idx % REEL_ITEMS.length) + REEL_ITEMS.length) % REEL_ITEMS.length;
+const item = REEL_ITEMS[activeReelIdx];
+reelTiles.forEach(t => {
+const v = t.querySelector('video');
+if (v) {
+v.muted = true;
+v.pause();
+}
+});
+rmVideo.src = item.src;
+rmVideo.poster = item.poster;
+rmVideo.muted = false;
+rmVideo.currentTime = 0;
+if (rmViews) rmViews.textContent = item.views;
+if (rmTitle) rmTitle.textContent = item.title;
+if (rmMuteBtn) rmMuteBtn.textContent = '🔊';
+if (rmPlayIndicator) rmPlayIndicator.hidden = true;
+syncModalSub();
+reelModal.hidden = false;
+document.body.style.overflow = 'hidden';
+rmVideo.play().catch(() => {
+if (rmPlayIndicator) rmPlayIndicator.hidden = false;
+});
+trackEvent('reel_modal_open', { reel: activeReelIdx + 1 });
+}
+function closeReelModal() {
+if (!reelModal || reelModal.hidden) return;
+if (rmVideo) {
+rmVideo.pause();
+rmVideo.muted = true;
+}
+reelModal.hidden = true;
+document.body.style.overflow = '';
+reelTiles.forEach(t => {
+const v = t.querySelector('video');
+if (v) {
+v.muted = true;
+v.play().catch(() => {});
+}
+});
+}
+if (rmVideo) {
+rmVideo.addEventListener('timeupdate', syncModalSub);
+rmVideo.addEventListener('seeked', syncModalSub);
+rmVideo.addEventListener('click', () => {
+if (rmVideo.paused) {
+rmVideo.play().catch(() => {});
+if (rmPlayIndicator) rmPlayIndicator.hidden = true;
+} else {
+rmVideo.pause();
+if (rmPlayIndicator) rmPlayIndicator.hidden = false;
+}
+});
+}
+if (rmPlayIndicator && rmVideo) {
+rmPlayIndicator.addEventListener('click', () => {
+rmVideo.play().catch(() => {});
+rmPlayIndicator.hidden = true;
+});
+}
+if (rmMuteBtn && rmVideo) {
+rmMuteBtn.addEventListener('click', () => {
+rmVideo.muted = !rmVideo.muted;
+rmMuteBtn.textContent = rmVideo.muted ? '🔇' : '🔊';
+});
+}
+if (reelPrevBtn) reelPrevBtn.addEventListener('click', () => openReelModal(activeReelIdx - 1));
+if (reelNextBtn) reelNextBtn.addEventListener('click', () => openReelModal(activeReelIdx + 1));
+if (reelModalClose) reelModalClose.addEventListener('click', closeReelModal);
+if (reelModalBackdrop) reelModalBackdrop.addEventListener('click', closeReelModal);
+if (rmBookBtn) rmBookBtn.addEventListener('click', closeReelModal);
 if (reelTiles.length) {
-let soundTile = null;
 reelTiles.forEach((tile, idx) => {
+const reelIdx = Number(tile.dataset.reelIdx ?? idx);
 const v = tile.querySelector('video');
 const subEl = tile.querySelector('.reel-sub');
-const cues = REEL_SUBS[Number(tile.dataset.reelIdx ?? idx)] || [];
-if (!v || !subEl || !cues.length) return;
+if (v && subEl) {
 let lastLine = '';
 const syncSub = () => {
-const t = v.currentTime || 0;
-const cue = cues.find(c => t >= c[0] && t < c[1]) || cues[cues.length - 1];
-const line = cue ? cue[2] : '';
+const line = getSubLine(reelIdx, v.currentTime || 0);
 if (line && line !== lastLine) {
 lastLine = line;
 subEl.textContent = line;
@@ -686,44 +799,9 @@ subEl.textContent = line;
 v.addEventListener('timeupdate', syncSub);
 v.addEventListener('seeked', syncSub);
 syncSub();
+}
+tile.addEventListener('click', () => openReelModal(reelIdx));
 });
-function setReelState(clickedTile) {
-const clickedVid = clickedTile.querySelector('video');
-if (!clickedVid) return;
-if (soundTile === clickedTile) {
-soundTile = null;
-reelTiles.forEach(t => {
-const v = t.querySelector('video');
-const ico = t.querySelector('.reel-icon');
-t.classList.remove('is-sound-active');
-if (ico) ico.textContent = '▶';
-if (v) {
-v.muted = true;
-v.play().catch(() => {});
-}
-});
-return;
-}
-soundTile = clickedTile;
-reelTiles.forEach(t => {
-const v = t.querySelector('video');
-const ico = t.querySelector('.reel-icon');
-if (!v) return;
-if (t === clickedTile) {
-t.classList.add('is-sound-active');
-if (ico) ico.textContent = '🔊';
-v.muted = false;
-v.currentTime = 0;
-v.play().catch(() => {});
-} else {
-t.classList.remove('is-sound-active');
-if (ico) ico.textContent = '▶';
-v.muted = true;
-v.pause();
-}
-});
-}
-reelTiles.forEach(t => t.addEventListener('click', () => setReelState(t)));
 }
 const PACKAGES = {
 mascot: {
@@ -830,8 +908,6 @@ name: '5 Custom Pinterest Pins',
 price: 10,
 days: '2 Days Delivery',
 restMeta: '3 Revisions · 5 Posts',
-expDays: 'Express 24h Rush Delivery',
-expAdd: 5,
 items: [
 '5 Custom Pinterest or Product Pins (1000×1500px PNG/JPG)',
 'High-CTR Pin Titles Crafted for Pinterest Search',
@@ -844,8 +920,6 @@ name: '15 Pinterest Pins + SEO Copy',
 price: 25,
 days: '3 Days Delivery',
 restMeta: '5 Revisions · Source Files',
-expDays: 'Express 1-Day Delivery',
-expAdd: 10,
 items: [
 '15 Custom Pinterest & Product Pins (1000×1500px)',
 'Keyword-Researched Pin Titles & SEO Descriptions',
@@ -858,8 +932,6 @@ name: '30 Pins + Pinterest Manager',
 price: 50,
 days: '5 Days Delivery',
 restMeta: 'Unlimited Revisions · Source Files',
-expDays: 'Express 3-Day Delivery',
-expAdd: 15,
 items: [
 '30 Custom Viral & Product Pins Optimized for Clicks & Saves',
 'Full Pinterest SEO Copy + Complete Board Setup',
@@ -877,8 +949,6 @@ name: 'Starter Artwork (Entry Level)',
 price: 10,
 days: '2 Days Delivery',
 restMeta: '2 Revisions · 1 Concept',
-expDays: 'Express 24h Rush Delivery',
-expAdd: 5,
 items: [
 '1 Simple T-Shirt or Sticker Design (Typography, Text & Shapes)',
 'High-Res Transparent 300 DPI PNG & JPG',
@@ -891,8 +961,6 @@ name: 'Professional Artwork',
 price: 25,
 days: '3 Days Delivery',
 restMeta: '3 Revisions · Source File',
-expDays: 'Express 1-Day Delivery',
-expAdd: 10,
 items: [
 '1 Custom Graphic T-Shirt or Sticker Design',
 'Vector Illustration + Custom Typography & Creative Details',
@@ -905,8 +973,6 @@ name: 'Premium Illustration',
 price: 50,
 days: '4 Days Delivery',
 restMeta: '5 Revisions · Commercial Use',
-expDays: 'Express 2-Day Delivery',
-expAdd: 15,
 items: [
 '1 Highly Detailed Custom Artwork or Original Character Illustration',
 'Advanced Vector Artwork, Professional Typography & Composition',
@@ -980,7 +1046,8 @@ let activeTier = 'standard';
 function renderPkg() {
 const pkg = svc[activeTier];
 if (!pkg) return;
-const isExp = Boolean(expCb && expCb.checked);
+const hasExp = Boolean(pkg.expAdd && expCb);
+const isExp = Boolean(hasExp && expCb.checked);
 const total = pkg.price + (isExp ? pkg.expAdd : 0);
 const deliveryTxt = isExp ? `⚡ ${pkg.expDays}` : pkg.days;
 if (nameEl) nameEl.textContent = pkg.name;
@@ -990,8 +1057,8 @@ priceEl.textContent = `$${total}`;
 priceEl.classList.toggle('is-express', isExp);
 }
 if (expWrap) expWrap.classList.toggle('is-checked', isExp);
-if (expText) expText.innerHTML = `Need it faster? <strong>${pkg.expDays}</strong>`;
-if (expAddEl) expAddEl.textContent = `+$${pkg.expAdd}`;
+if (hasExp && expText) expText.innerHTML = `Need it faster? <strong>${pkg.expDays}</strong>`;
+if (hasExp && expAddEl) expAddEl.textContent = `+$${pkg.expAdd}`;
 if (listEl) {
 listEl.innerHTML = pkg.items.map(i => `<li>${i}</li>`).join('');
 }
@@ -1392,6 +1459,12 @@ if (lbNextBtn) lbNextBtn.addEventListener('click', () => stepLightbox(1));
 if (lbClose) lbClose.addEventListener('click', closeLightbox);
 if (lbBackdrop) lbBackdrop.addEventListener('click', closeLightbox);
 document.addEventListener('keydown', e => {
+if (reelModal && !reelModal.hidden) {
+if (e.key === 'Escape') closeReelModal();
+if (e.key === 'ArrowRight') openReelModal(activeReelIdx + 1);
+if (e.key === 'ArrowLeft') openReelModal(activeReelIdx - 1);
+return;
+}
 if (e.key === 'Escape' && hireModal && !hireModal.hidden) {
 closeHireModal();
 return;
