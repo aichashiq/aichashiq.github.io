@@ -75,7 +75,7 @@ specs: 'Tool: Adobe Illustrator · 100% Manual Pen Tool · AI, EPS, SVG, Print P
 },
 {
 img: 'assets/tracing-1.jpg?v=12',
-cat: 'Manual Vector Tracing · 2026 Behance',
+cat: 'Manual Vector Tracing · 2026 Studio',
 service: 'Manual Vector Tracing',
 title: 'Low-Res Artwork → Crisp Print-Ready Vector',
 desc: '100% manual Adobe Illustrator Pen Tool redraw transforming blurry raster art into clean, scalable vector paths ready for DTF, screen printing, and signage.',
@@ -83,7 +83,7 @@ specs: 'Tool: Adobe Illustrator · Deliverables: AI, EPS, SVG, CMYK PDF, 300 DPI
 },
 {
 img: 'assets/tracing-2.jpg?v=12',
-cat: 'Manual Vector Tracing · 2026 Behance',
+cat: 'Manual Vector Tracing · 2026 Studio',
 service: 'Manual Vector Tracing',
 title: 'Detailed Cartoon Chef — Manual Vector Redraw',
 desc: 'Rebuilt manually from a low-resolution file with smooth curves, balanced line weights, and crisp color separation ready for embroidery and apparel.',
@@ -665,13 +665,8 @@ return;
 }
 if (portfolioGrid) portfolioGrid.style.display = '';
 if (motionShowcase) {
-const showMotionBelow = cat === 'recent' || cat === 'all';
-motionShowcase.classList.toggle('is-hidden', !showMotionBelow);
+motionShowcase.classList.add('is-hidden');
 motionShowcase.classList.remove('is-solo');
-if (showMotionBelow) {
-motionShowcase.classList.remove('is-expanded');
-updateReelsToggleLabel();
-}
 }
 let visIdx = 0;
 cards.forEach(c => {
@@ -941,6 +936,11 @@ const v = card.querySelector('video');
 if (v) { v.muted = true; v.pause(); }
 });
 }
+document.querySelectorAll('.work-card-reel').forEach(card => {
+card.classList.remove('is-hover-playing');
+const v = card.querySelector('video');
+if (v) { v.muted = true; v.pause(); }
+});
 rmVideo.src = item.src;
 rmVideo.poster = item.poster;
 rmVideo.muted = false;
@@ -1003,9 +1003,39 @@ if (reelNextBtn) reelNextBtn.addEventListener('click', () => openReelModal(activ
 if (reelModalClose) reelModalClose.addEventListener('click', closeReelModal);
 if (reelModalBackdrop) reelModalBackdrop.addEventListener('click', closeReelModal);
 if (rmBookBtn) rmBookBtn.addEventListener('click', closeReelModal);
+const canHoverDevice = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+document.querySelectorAll('.work-card-reel[data-reel-card]').forEach(card => {
+const idx = Number(card.dataset.reelCard);
+const vid = card.querySelector('.wtr-vid');
+const subEl = card.querySelector('.wtr-sub');
+const btn = card.querySelector('[data-open-reel]');
+let lastLine = '';
+if (vid && subEl) {
+vid.addEventListener('timeupdate', () => {
+const line = getSubLine(idx, vid.currentTime || 0);
+if (line && line !== lastLine) {
+lastLine = line;
+subEl.textContent = line;
+}
+});
+}
+if (canHoverDevice && vid) {
+card.addEventListener('mouseenter', () => {
+if (!vid.getAttribute('src')) vid.setAttribute('src', vid.dataset.src);
+vid.muted = true;
+card.classList.add('is-hover-playing');
+vid.play().catch(() => {});
+});
+card.addEventListener('mouseleave', () => {
+card.classList.remove('is-hover-playing');
+vid.pause();
+});
+}
+if (btn) btn.addEventListener('click', () => openReelModal(idx));
+});
 if (motionReelsGrid) {
 motionReelsGrid.innerHTML = REEL_ITEMS.map((item, idx) => `
-<article class="motion-reel-card" data-reel-idx="${idx}" ${idx >= 6 ? 'data-extra-reel="true"' : ''} role="button" tabindex="0" aria-label="Play ${item.title} with voice and English subtitles">
+<article class="motion-reel-card" data-reel-idx="${idx}" role="button" tabindex="0" aria-label="Play ${item.title} with voice and English subtitles">
 <div class="mr-media">
 <img src="${item.poster}" alt="${item.title} — 2D Animation Reel" loading="lazy" />
 <video muted loop playsinline preload="none" data-src="${item.src}"></video>
@@ -1019,7 +1049,6 @@ motionReelsGrid.innerHTML = REEL_ITEMS.map((item, idx) => `
 </div>
 </article>
 `).join('');
-const canHover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 motionReelsGrid.querySelectorAll('.motion-reel-card').forEach(card => {
 const idx = Number(card.dataset.reelIdx);
 const vid = card.querySelector('video');
@@ -1034,7 +1063,7 @@ subEl.textContent = line;
 }
 });
 }
-if (canHover && vid) {
+if (canHoverDevice && vid) {
 card.addEventListener('mouseenter', () => {
 if (!vid.getAttribute('src')) vid.setAttribute('src', vid.dataset.src);
 vid.muted = true;
