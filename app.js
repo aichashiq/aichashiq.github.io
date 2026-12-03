@@ -340,7 +340,7 @@ addLabelAt(el, true, el.classList.contains('btn-primary'), true);
 }
 const boxSel = '.client-ribbon, .proof-frame, .work-card, .service-card, .circle-stat-card, .review-card, .about-portrait-card, .cred-card, .hire-panel, .all-work-banner, .channel-card, .payment-box, .quick-brief, .portfolio-more, .faq-list details, .timeline-item';
 const compactSel = 'main .btn, .filter-btn, .pill, .eyebrow, .spec-pill, .panel-badge, .service-tag, .pay-badge, .cred-tag, .quick-brief input, .quick-brief textarea';
-const imgSel = '.work-thumb, .proof-main-shot, .sub-shot, .gig-gallery';
+const imgSel = '.work-thumb, .proof-main-shot, .sub-shot, .gig-gallery, .gig-reels-strip';
 document.querySelectorAll(boxSel).forEach(el => addBoxAt(el, false, false, false));
 document.querySelectorAll(compactSel).forEach(el => {
 if (!el.closest('#lightbox')) addBoxAt(el, false, true, false);
@@ -568,43 +568,46 @@ visIdx++;
 });
 const GIG_GALLERIES = {
 mascot: [
-{ img: 'assets/mascot-set.jpg?v=12', alt: 'Multi-Pose 2D Cartoon Character Pack', lb: 0 },
-{ img: 'assets/behance-fox.jpg?v=12', alt: 'Executive Fennec Fox — Brand Mascot', lb: 1 },
-{ img: 'assets/behance-tiger.jpg?v=12', alt: 'White Tiger Ninja — Esports 2D Mascot', lb: 2 },
-{ img: 'assets/mascot-monkey.jpg?v=12', alt: 'Construction Handyman Monkey Mascot', lb: 3 },
-{ img: 'assets/mascot-chibi.jpg?v=18', alt: 'Chibi Action Agent — 2D Anime Mascot', lb: 16 },
-{ img: 'assets/mascot-shaman.jpg?v=18', alt: 'Wild Cartoon Shaman — 2D Mascot', lb: 19 }
+{ img: 'assets/fv-mascot-1.jpg?v=31', title: 'Custom 2D Brand Mascots — Official Fiverr Gig Showcase', cat: 'Fiverr Gig Sample · 2D Mascots', service: '2D Mascot / Character' },
+{ img: 'assets/fv-mascot-2.jpg?v=31', title: 'Custom 2D Cartoon Character Sheet — Fiverr Gig Sample', cat: 'Fiverr Gig Sample · 2D Mascots', service: '2D Mascot / Character' },
+{ img: 'assets/fv-mascot-3.jpg?v=31', title: 'Original Character Design Lineup — Fiverr Gig Sample', cat: 'Fiverr Gig Sample · 2D Mascots', service: '2D Mascot / Character' },
+{ img: 'assets/fv-logo-1.jpg?v=31', title: 'Custom Cartoon Mascot Logo — Fiverr Gig Showcase', cat: 'Fiverr Gig Sample · Mascot Logo', service: '2D Mascot / Character' },
+{ img: 'assets/fv-logo-2.jpg?v=31', title: 'Business & Gaming Mascot Logo — Fiverr Gig Sample', cat: 'Fiverr Gig Sample · Mascot Logo', service: '2D Mascot / Character' },
+{ img: 'assets/fv-logo-3.jpg?v=31', title: 'Esports & Brand Mascot Emblem — Fiverr Gig Sample', cat: 'Fiverr Gig Sample · Mascot Logo', service: '2D Mascot / Character' },
+{ img: 'assets/mascot-set.jpg?v=12', title: 'Multi-Pose 2D Cartoon Character Pack', cat: 'Studio Portfolio · 2D Mascots', service: '2D Mascot / Character' },
+{ img: 'assets/behance-fox.jpg?v=12', title: 'Executive Fennec Fox — Brand Mascot', cat: 'Studio Portfolio · 2026 Behance', service: '2D Mascot / Character' },
+{ img: 'assets/behance-tiger.jpg?v=12', title: 'White Tiger Ninja — Esports 2D Mascot', cat: 'Studio Portfolio · 2026 Behance', service: '2D Mascot / Character' }
 ],
 vector: [
-{ img: 'assets/tracing-1.jpg?v=12', alt: 'Manual Vector Tracing Before & After', lb: 9 },
-{ img: 'assets/tracing-2.jpg?v=12', alt: 'Cartoon Chef Manual Vector Redraw', lb: 10 },
-{ img: 'assets/vector-8pack.jpg?v=12', alt: '8-Character Streetwear Vector Retrace Pack', lb: 7 },
-{ img: 'assets/mascot-pitbull.jpg?v=12', alt: 'American Bully Pitbull Client Retrace', lb: 8 },
-{ img: 'assets/vector-showcase.jpg?v=12', alt: 'Print-Shop Manual Vector Quality Guide', lb: 7 }
+{ img: 'assets/fv-vector-1.jpg?v=31', title: 'Manual Vector Tracing Before & After — Official Fiverr Gig', cat: 'Fiverr Gig Sample · Vector Tracing', service: 'Manual Vector Tracing' },
+{ img: 'assets/fv-vector-2.jpg?v=31', title: 'Logo Redraw & Raster to Vector — Fiverr Gig Sample', cat: 'Fiverr Gig Sample · Vector Tracing', service: 'Manual Vector Tracing' },
+{ img: 'assets/fv-vector-3.jpg?v=31', title: 'Clean Hand-Traced Vector Conversion — Fiverr Gig Sample', cat: 'Fiverr Gig Sample · Vector Tracing', service: 'Manual Vector Tracing' },
+{ img: 'assets/tracing-1.jpg?v=12', title: 'Low-Res Artwork → Crisp Print-Ready Vector', cat: 'Studio Portfolio · Manual Tracing', service: 'Manual Vector Tracing' },
+{ img: 'assets/tracing-2.jpg?v=12', title: 'Detailed Cartoon Chef — Manual Vector Redraw', cat: 'Studio Portfolio · Manual Tracing', service: 'Manual Vector Tracing' },
+{ img: 'assets/vector-8pack.jpg?v=12', title: '8-Character Streetwear Manual Vector Retrace Pack', cat: 'Studio Portfolio · Manual Retrace', service: 'Manual Vector Tracing' }
 ],
 pinterest: [
-{ img: 'assets/pinterest-strategy.jpg?v=12', alt: '3-Angle 1000x1500 Pinterest Pin System', lb: 12 },
-{ img: 'assets/pinterest-redesign.jpg?v=12', alt: 'Product Photo to High-CTR Vertical Pin', lb: 13 }
+{ img: 'assets/fv-pin-1.jpg?v=31', title: 'Viral Pinterest & Product Pins — Official Fiverr Gig', cat: 'Fiverr Gig Sample · Pinterest SEO', service: 'Pinterest Marketing & Pin Design' },
+{ img: 'assets/fv-pin-2.jpg?v=31', title: 'High-CTR Pinterest Pin Pack — Fiverr Gig Sample', cat: 'Fiverr Gig Sample · Pinterest SEO', service: 'Pinterest Marketing & Pin Design' },
+{ img: 'assets/fv-pin-3.jpg?v=31', title: 'Pinterest SEO & Board Growth — Fiverr Gig Sample', cat: 'Fiverr Gig Sample · Pinterest SEO', service: 'Pinterest Marketing & Pin Design' },
+{ img: 'assets/pinterest-strategy.jpg?v=12', title: '3-Angle 1000×1500 Pinterest Pin System', cat: 'Studio Portfolio · Pinterest SEO', service: 'Pinterest Marketing & Pin Design' },
+{ img: 'assets/pinterest-redesign.jpg?v=12', title: 'Plain Product Photo → High-CTR Vertical Pin', cat: 'Studio Portfolio · Pinterest Redesign', service: 'Pinterest Marketing & Pin Design' }
 ],
 merch: [
-{ img: 'assets/tshirt-1.jpg?v=12', alt: 'Custom Vector T-Shirt & Hoodie Graphic', lb: 14 },
-{ img: 'assets/tshirt-2.jpg?v=12', alt: 'Bold Streetwear Merch Artwork', lb: 15 },
-{ img: 'assets/behance-skeleton.jpg?v=12', alt: 'Streetwear Skeleton Client Merch Mascot', lb: 6 },
-{ img: 'assets/mascot-pinkdog.jpg?v=18', alt: 'Streetwear Pink Dog Merch Mascot', lb: 18 },
-{ img: 'assets/sticker-checklist.jpg?v=12', alt: 'Die-Cut Sticker & Print Prep Rules', lb: 14 }
-],
-motion: [
-{ img: 'assets/behance-set2.jpg?v=12', alt: 'Action & Chibi 5-Character Motion Lineup', lb: 5 },
-{ img: 'assets/mascot-ninja.jpg?v=18', alt: 'Stylized Female Ninja Action Character', lb: 17 },
-{ img: 'assets/mascot-cat.jpg?v=13', alt: 'Smart Black Cat SaaS/App Character', lb: 4 }
+{ img: 'assets/tshirt-1.jpg?v=12', title: 'Custom Vector T-Shirt & Hoodie Graphic', cat: 'Apparel & Merch · Vector Art', service: 'Apparel & Sticker Graphics' },
+{ img: 'assets/tshirt-2.jpg?v=12', title: 'Bold Streetwear & Print-Ready Merch Art', cat: 'Apparel & Merch · Streetwear', service: 'Apparel & Sticker Graphics' },
+{ img: 'assets/behance-skeleton.jpg?v=12', title: 'Streetwear Skeleton — Custom Client Merch Mascot', cat: 'Apparel & Merch · Commission', service: 'Apparel & Sticker Graphics' },
+{ img: 'assets/mascot-pinkdog.jpg?v=18', title: 'Streetwear Pink Dog — Custom Merch Mascot', cat: 'Apparel & Merch · Commission', service: 'Apparel & Sticker Graphics' }
 ],
 print: [
-{ img: 'assets/sticker-checklist.jpg?v=12', alt: 'Print-Ready Vector & Prepress Rules', lb: 11 },
-{ img: 'assets/mascot-catdog.jpg?v=12', alt: 'Print-Ready Packaging & Card Art', lb: 11 }
+{ img: 'assets/sticker-checklist.jpg?v=12', title: 'Print-Ready Vector & Prepress Rules (CMYK, Bleed & Cut-Lines)', cat: 'Brand Print · Prepress Ready', service: 'Print Collateral & Packaging' }
 ]
 };
+let activeGigGallery = null;
+let activeGigIndex = 0;
 document.querySelectorAll('.gig-gallery[data-gig-gallery]').forEach(gal => {
-const slides = GIG_GALLERIES[gal.dataset.gigGallery];
+const key = gal.dataset.gigGallery;
+const slides = GIG_GALLERIES[key];
 if (!slides || !slides.length) return;
 const imgBtn = gal.querySelector('.gig-img-btn');
 const imgEl = imgBtn?.querySelector('img');
@@ -613,7 +616,7 @@ const dotsWrap = gal.querySelector('.gig-dots');
 const prevBtn = gal.querySelector('.gig-prev');
 const nextBtn = gal.querySelector('.gig-next');
 let cur = 0;
-if (dotsWrap) {
+if (dotsWrap && slides.length > 1) {
 dotsWrap.innerHTML = slides
 .map((_, i) => `<button type="button" class="gig-dot${i === 0 ? ' active' : ''}" data-idx="${i}" aria-label="Slide ${i + 1}"></button>`)
 .join('');
@@ -624,16 +627,63 @@ cur = ((nextIdx % slides.length) + slides.length) % slides.length;
 const s = slides[cur];
 if (imgEl) {
 imgEl.src = s.img;
-imgEl.alt = s.alt;
+imgEl.alt = s.title;
 }
-if (imgBtn) imgBtn.dataset.lightbox = String(s.lb);
 if (badgeEl) badgeEl.textContent = `${cur + 1} / ${slides.length}`;
 dotBtns.forEach((d, i) => d.classList.toggle('active', i === cur));
 }
 if (prevBtn) prevBtn.addEventListener('click', e => { e.stopPropagation(); renderSlide(cur - 1); });
 if (nextBtn) nextBtn.addEventListener('click', e => { e.stopPropagation(); renderSlide(cur + 1); });
 dotBtns.forEach(d => d.addEventListener('click', e => { e.stopPropagation(); renderSlide(Number(d.dataset.idx)); }));
+if (imgBtn) {
+imgBtn.addEventListener('click', () => {
+activeGigGallery = slides;
+activeGigIndex = cur;
+openCustomSlideLightbox(slides[cur]);
 });
+}
+});
+const reelTiles = [...document.querySelectorAll('#gigReelsStrip .reel-tile')];
+if (reelTiles.length) {
+let soundTile = null;
+function setReelState(clickedTile) {
+const clickedVid = clickedTile.querySelector('video');
+if (!clickedVid) return;
+if (soundTile === clickedTile) {
+soundTile = null;
+reelTiles.forEach(t => {
+const v = t.querySelector('video');
+const ico = t.querySelector('.reel-icon');
+t.classList.remove('is-sound-active');
+if (ico) ico.textContent = '▶';
+if (v) {
+v.muted = true;
+v.play().catch(() => {});
+}
+});
+return;
+}
+soundTile = clickedTile;
+reelTiles.forEach(t => {
+const v = t.querySelector('video');
+const ico = t.querySelector('.reel-icon');
+if (!v) return;
+if (t === clickedTile) {
+t.classList.add('is-sound-active');
+if (ico) ico.textContent = '🔊';
+v.muted = false;
+v.currentTime = 0;
+v.play().catch(() => {});
+} else {
+t.classList.remove('is-sound-active');
+if (ico) ico.textContent = '▶';
+v.muted = true;
+v.pause();
+}
+});
+}
+reelTiles.forEach(t => t.addEventListener('click', () => setReelState(t)));
+}
 const PACKAGES = {
 mascot: {
 service: '2D Mascot / Character',
@@ -1149,7 +1199,26 @@ const lbNextBtn = document.getElementById('lbNextBtn');
 const lbClose = document.getElementById('lbClose');
 const lbBackdrop = document.getElementById('lbBackdrop');
 let activeIdx = 0;
+function openCustomSlideLightbox(s) {
+if (!s || !lightbox) return;
+lbImg.src = s.img;
+lbImg.alt = s.title;
+lbCat.textContent = s.cat;
+lbTitle.textContent = s.title;
+lbDesc.textContent = 'Official studio sample matching our Fiverr & direct service packages. Click below to request a free rough concept preview before committing.';
+lbSpecs.textContent = '100% Original Hand-Crafted Studio Artwork · Full Commercial Files Included in Standard & Premium';
+lbHireBtn.textContent = s.service === 'Pinterest Marketing & Pin Design'
+? 'Claim Free 2-Pin Trial →'
+: 'Request 1 Rough Preview →';
+lbHireBtn.onclick = () => {
+setService(s.service);
+closeLightbox();
+};
+lightbox.hidden = false;
+document.body.style.overflow = 'hidden';
+}
 function openLightbox(idx) {
+activeGigGallery = null;
 activeIdx = ((idx % WORKS.length) + WORKS.length) % WORKS.length;
 const w = WORKS[activeIdx];
 lbImg.src = w.img;
@@ -1168,6 +1237,14 @@ closeLightbox();
 lightbox.hidden = false;
 document.body.style.overflow = 'hidden';
 }
+function stepLightbox(dir) {
+if (activeGigGallery && activeGigGallery.length) {
+activeGigIndex = ((activeGigIndex + dir) % activeGigGallery.length + activeGigGallery.length) % activeGigGallery.length;
+openCustomSlideLightbox(activeGigGallery[activeGigIndex]);
+} else {
+openLightbox(activeIdx + dir);
+}
+}
 function closeLightbox() {
 lightbox.hidden = true;
 document.body.style.overflow = '';
@@ -1175,13 +1252,13 @@ document.body.style.overflow = '';
 document.querySelectorAll('[data-lightbox]').forEach(el => {
 el.addEventListener('click', () => openLightbox(Number(el.dataset.lightbox)));
 });
-if (lbNextBtn) lbNextBtn.addEventListener('click', () => openLightbox(activeIdx + 1));
+if (lbNextBtn) lbNextBtn.addEventListener('click', () => stepLightbox(1));
 if (lbClose) lbClose.addEventListener('click', closeLightbox);
 if (lbBackdrop) lbBackdrop.addEventListener('click', closeLightbox);
 document.addEventListener('keydown', e => {
 if (lightbox.hidden) return;
 if (e.key === 'Escape') closeLightbox();
-if (e.key === 'ArrowRight') openLightbox(activeIdx + 1);
-if (e.key === 'ArrowLeft') openLightbox(activeIdx - 1);
+if (e.key === 'ArrowRight') stepLightbox(1);
+if (e.key === 'ArrowLeft') stepLightbox(-1);
 });
 })();
