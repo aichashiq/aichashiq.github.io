@@ -562,6 +562,235 @@ visIdx++;
 });
 });
 });
+const PACKAGES = {
+mascot: {
+service: '2D Mascot / Character',
+basic: {
+name: 'Simple Character',
+price: '$15',
+meta: '3 Days Delivery · 3 Revisions · Express 2 Days (+$5)',
+items: [
+'1 Custom Half-Body or Chibi Character + Full Color',
+'High-Res 300 DPI Transparent PNG & JPG',
+'1 Rough Concept Sketch Preview Before Order'
+],
+cta: 'Start Basic ($15) · Rough Sketch First →',
+label: 'Custom 2D Brand Mascot — Basic ($15 · Simple Character)'
+},
+standard: {
+name: 'Full Custom Cartoon Character',
+price: '$35',
+meta: '4 Days Delivery · 6 Revisions · Express 3 Days (+$10)',
+items: [
+'1 Custom Character with Custom Pose, Outfit & Expression',
+'Full Color + High-Res 300 DPI Transparent PNG',
+'Editable Vector Source File + Commercial Use Included'
+],
+cta: 'Start Standard ($35) · Rough Sketch First →',
+label: 'Custom 2D Brand Mascot — Standard ($35 · Full Custom Character)'
+},
+premium: {
+name: 'Professional Detailed Character',
+price: '$70',
+meta: '6 Days Delivery · Unlimited Revisions · Express 4 Days (+$20)',
+items: [
+'Full-Body Character with Custom Pose, Outfit & Accessories',
+'Detailed Shading + Custom Background / Scene Included',
+'All Editable Source Files + Full Commercial Use Rights'
+],
+cta: 'Start Premium ($70) · Rough Sketch First →',
+label: 'Custom 2D Brand Mascot — Premium ($70 · Detailed Character + BG)'
+}
+},
+vector: {
+service: 'Manual Vector Tracing',
+basic: {
+name: 'Basic Vector Tracing',
+price: '$10',
+meta: '2 Days Delivery · 2 Revisions',
+items: [
+'100% Manual Vector Tracing (Zero Auto-Trace)',
+'1 Simple Logo or Icon Image with Clean Vector Paths',
+'Deliverables: AI, EPS, SVG & High-Res PNG'
+],
+cta: 'Start Basic ($10) · Rough Preview First →',
+label: 'Manual Vector Tracing — Basic ($10)'
+},
+standard: {
+name: 'Professional Vector Tracing',
+price: '$25',
+meta: '3 Days Delivery · 3 Revisions',
+items: [
+'100% Manual Vector Tracing or Redesign (Zero Auto-Trace)',
+'1 Standard Logo, Mascot, or Graphic with Detailed Paths',
+'Full Print & Web Pack: AI, EPS, SVG, PDF & 300 DPI PNG'
+],
+cta: 'Start Standard ($25) · Rough Preview First →',
+label: 'Manual Vector Tracing — Standard ($25)'
+},
+premium: {
+name: 'Advanced Vector Tracing',
+price: '$50',
+meta: '4 Days Delivery · 5 Revisions',
+items: [
+'100% Manual Complex Tracing (Illustration, Mascot, or T-Shirt Art)',
+'High-Quality Precision Vector Redrawing & Color Separation',
+'Complete Production Pack: AI, EPS, SVG, PDF & 300 DPI PNG'
+],
+cta: 'Start Premium ($50) · Rough Preview First →',
+label: 'Manual Vector Tracing — Premium ($50)'
+}
+},
+pinterest: {
+service: 'Pinterest Marketing & Pin Design',
+basic: {
+name: '5 Custom Pinterest Pins',
+price: '$10',
+meta: '2 Days Delivery · 3 Revisions · 5 Posts',
+items: [
+'5 Custom Pinterest or Product Pins (1000×1500px PNG/JPG)',
+'High-CTR Pin Titles Crafted for Pinterest Search',
+'Includes Free 2-Pin Analytics Audit Before Ordering'
+],
+cta: 'Start Basic ($10) · Claim Free 2-Pin Audit →',
+label: 'Pinterest Pin Pack — Basic ($10 · 5 Custom Pins)'
+},
+standard: {
+name: '15 Pinterest Pins + SEO Copy',
+price: '$25',
+meta: '3 Days Delivery · 5 Revisions · Source Files',
+items: [
+'15 Custom Pinterest & Product Pins (1000×1500px)',
+'Keyword-Researched Pin Titles & SEO Descriptions',
+'Editable Source Files Included (Plus Free 2-Pin Trial Audit)'
+],
+cta: 'Start Standard ($25) · Claim Free 2-Pin Audit →',
+label: 'Pinterest Pin Pack — Standard ($25 · 15 Pins + SEO)'
+},
+premium: {
+name: '30 Pins + Pinterest Manager',
+price: '$50',
+meta: '5 Days Delivery · Unlimited Revisions · Source Files',
+items: [
+'30 Custom Viral & Product Pins Optimized for Clicks & Saves',
+'Full Pinterest SEO Copy + Complete Board Setup',
+'Editable Source Files + Unlimited Revisions Included'
+],
+cta: 'Start Premium ($50) · Claim Free 2-Pin Audit →',
+label: 'Pinterest Pin Pack — Premium ($50 · 30 Pins + Manager)'
+}
+},
+merch: {
+service: 'Apparel & Sticker Graphics',
+basic: {
+name: 'Starter Artwork (Entry Level)',
+price: '$10',
+meta: '2 Days Delivery · 2 Revisions · 1 Initial Concept',
+items: [
+'1 Simple T-Shirt or Sticker Design (Typography, Text & Shapes)',
+'High-Res Transparent 300 DPI PNG & JPG',
+'Ready for Immediate Print & Merch Upload'
+],
+cta: 'Start Basic ($10) · Rough Concept First →',
+label: 'T-Shirt / Sticker Art — Basic ($10 · Starter Artwork)'
+},
+standard: {
+name: 'Professional Artwork',
+price: '$25',
+meta: '3 Days Delivery · 3 Revisions · Source File',
+items: [
+'1 Custom Graphic T-Shirt or Sticker Design',
+'Vector Illustration + Custom Typography & Creative Details',
+'Editable Source Files: AI, EPS, SVG, 300 DPI PNG & JPG'
+],
+cta: 'Start Standard ($25) · Rough Concept First →',
+label: 'T-Shirt / Sticker Art — Standard ($25 · Professional Artwork)'
+},
+premium: {
+name: 'Premium Illustration',
+price: '$50',
+meta: '4 Days Delivery · 5 Revisions · Commercial Use',
+items: [
+'1 Highly Detailed Custom Artwork or Original Character Illustration',
+'Advanced Vector Artwork, Professional Typography & Composition',
+'AI, EPS, SVG, PDF, PNG, JPG + Editable Source + Commercial Use'
+],
+cta: 'Start Premium ($50) · Rough Concept First →',
+label: 'T-Shirt / Sticker Art — Premium ($50 · Premium Illustration)'
+}
+},
+motion: {
+service: '2D Animated Ads & Shorts',
+basic: {
+name: 'Simple Animated Design (5–7s)',
+price: '$25',
+meta: '5 Days Delivery · 2 Revisions · 1 Concept',
+items: [
+'5–7 Seconds Simple 2D Social Media Ad or Animated GIF',
+'2D Motion Graphics, Animated Text, Logo & Basic Elements',
+'Delivered in Crisp MP4 or GIF Format'
+],
+cta: 'Start Basic ($25) · Rough Storyboard First →',
+label: '2D Animated Social Ad / GIF — Basic ($25 · 5-7s)'
+},
+standard: {
+name: 'Professional Animation (10–15s)',
+price: '$65',
+meta: '8 Days Delivery · 3 Revisions · 2–3 Scenes',
+items: [
+'10–15s Custom 2D Social Ad or GIF with Character/Object Motion',
+'Custom 2D Illustrations, Animated Typography & Transitions',
+'Background Music & Sound Effects · Delivered in MP4 or GIF'
+],
+cta: 'Start Standard ($65) · Rough Storyboard First →',
+label: '2D Animated Social Ad / GIF — Standard ($65 · 10-15s)'
+},
+premium: {
+name: 'Advanced 2D Animation (20–30s)',
+price: '$130',
+meta: '20 Days Delivery · 4 Revisions · 3–4 Scenes',
+items: [
+'20–30s Premium Social Ad or GIF with Custom Character Animation',
+'3–4 Scenes, Pro Transitions, Effects, SFX & Background Music',
+'MP4 or GIF in 2 Aspect Ratios + Editable Source File Included'
+],
+cta: 'Start Premium ($130) · Rough Storyboard First →',
+label: '2D Animated Social Ad / GIF — Premium ($130 · 20-30s)'
+}
+}
+};
+document.querySelectorAll('.service-card[data-pkg-service]').forEach(card => {
+const key = card.dataset.pkgService;
+const svc = PACKAGES[key];
+if (!svc) return;
+const tabs = card.querySelectorAll('.pkg-tab[data-tier]');
+const nameEl = card.querySelector('.pkg-name');
+const metaEl = card.querySelector('.pkg-meta');
+const priceEl = card.querySelector('.pkg-price');
+const listEl = card.querySelector('.pkg-list');
+const ctaEl = card.querySelector('.pkg-cta');
+tabs.forEach(tab => {
+tab.addEventListener('click', () => {
+const tierKey = tab.dataset.tier;
+const pkg = svc[tierKey];
+if (!pkg) return;
+tabs.forEach(t => {
+t.classList.toggle('active', t === tab);
+t.setAttribute('aria-selected', String(t === tab));
+});
+if (nameEl) nameEl.textContent = pkg.name;
+if (metaEl) metaEl.textContent = pkg.meta;
+if (priceEl) priceEl.textContent = pkg.price;
+if (listEl) {
+listEl.innerHTML = pkg.items.map(i => `<li>${i}</li>`).join('');
+}
+if (ctaEl) {
+ctaEl.textContent = pkg.cta;
+ctaEl.dataset.pkgLabel = pkg.label;
+}
+});
+});
+});
 let selectedService = '2D Mascot / Character';
 const pills = document.querySelectorAll('#servicePills .pill');
 function setService(val) {
@@ -572,8 +801,25 @@ pills.forEach(p => p.addEventListener('click', () => setService(p.dataset.val)))
 document.querySelectorAll('[data-select-service]').forEach(link => {
 link.addEventListener('click', () => {
 setService(link.dataset.selectService);
+const pkgLabel = link.dataset.pkgLabel;
+const notesEl = document.getElementById('briefNotes');
+if (pkgLabel && notesEl) {
+const prefix = `Selected Package: ${pkgLabel}\nProject details: `;
+if (!notesEl.value.trim() || notesEl.value.startsWith('Selected Package:')) {
+notesEl.value = prefix;
+}
+}
+if (pkgLabel) trackEvent('package_select', { package: pkgLabel });
+setTimeout(() => document.getElementById('clientName')?.focus({ preventScroll: true }), 420);
 });
 });
+const floatingBriefBtn = document.getElementById('floatingBriefBtn');
+if (floatingBriefBtn) {
+floatingBriefBtn.addEventListener('click', () => {
+trackEvent('hire_click', { platform: 'floating_free_preview_cta' });
+setTimeout(() => document.getElementById('clientName')?.focus({ preventScroll: true }), 420);
+});
+}
 const directBriefForm = document.getElementById('directBriefForm');
 const clientName = document.getElementById('clientName');
 const clientEmail = document.getElementById('clientEmail');
