@@ -340,7 +340,7 @@ addLabelAt(el, true, el.classList.contains('btn-primary'), true);
 }
 const boxSel = '.client-ribbon, .proof-frame, .work-card, .service-card, .circle-stat-card, .review-card, .about-portrait-card, .cred-card, .hire-panel, .all-work-banner, .channel-card, .payment-box, .quick-brief, .portfolio-more, .faq-list details, .timeline-item';
 const compactSel = 'main .btn, .filter-btn, .pill, .eyebrow, .spec-pill, .panel-badge, .service-tag, .pay-badge, .cred-tag, .quick-brief input, .quick-brief textarea';
-const imgSel = '.work-thumb, .proof-main-shot, .sub-shot';
+const imgSel = '.work-thumb, .proof-main-shot, .sub-shot, .gig-gallery';
 document.querySelectorAll(boxSel).forEach(el => addBoxAt(el, false, false, false));
 document.querySelectorAll(compactSel).forEach(el => {
 if (!el.closest('#lightbox')) addBoxAt(el, false, true, false);
@@ -425,10 +425,14 @@ const initW = window.innerWidth;
 function onLoadResize() {
 if (!doodleExited && Math.abs(window.innerWidth - initW) > 24) runDoodleStageExit();
 }
+const doodleAlreadySeen = (() => {
+try { return sessionStorage.getItem('aichashiq_doodle_seen') === '1'; } catch { return false; }
+})();
 if (doodleCircle) {
-if (prefersReduced) {
+if (prefersReduced || doodleAlreadySeen) {
 forceCleanupDoodle();
 } else {
+try { sessionStorage.setItem('aichashiq_doodle_seen', '1'); } catch {}
 try {
 doodleStage = buildDoodleStage();
 } catch {
@@ -561,6 +565,74 @@ visIdx++;
 }
 });
 });
+});
+const GIG_GALLERIES = {
+mascot: [
+{ img: 'assets/mascot-set.jpg?v=12', alt: 'Multi-Pose 2D Cartoon Character Pack', lb: 0 },
+{ img: 'assets/behance-fox.jpg?v=12', alt: 'Executive Fennec Fox — Brand Mascot', lb: 1 },
+{ img: 'assets/behance-tiger.jpg?v=12', alt: 'White Tiger Ninja — Esports 2D Mascot', lb: 2 },
+{ img: 'assets/mascot-monkey.jpg?v=12', alt: 'Construction Handyman Monkey Mascot', lb: 3 },
+{ img: 'assets/mascot-chibi.jpg?v=18', alt: 'Chibi Action Agent — 2D Anime Mascot', lb: 16 },
+{ img: 'assets/mascot-shaman.jpg?v=18', alt: 'Wild Cartoon Shaman — 2D Mascot', lb: 19 }
+],
+vector: [
+{ img: 'assets/tracing-1.jpg?v=12', alt: 'Manual Vector Tracing Before & After', lb: 9 },
+{ img: 'assets/tracing-2.jpg?v=12', alt: 'Cartoon Chef Manual Vector Redraw', lb: 10 },
+{ img: 'assets/vector-8pack.jpg?v=12', alt: '8-Character Streetwear Vector Retrace Pack', lb: 7 },
+{ img: 'assets/mascot-pitbull.jpg?v=12', alt: 'American Bully Pitbull Client Retrace', lb: 8 },
+{ img: 'assets/vector-showcase.jpg?v=12', alt: 'Print-Shop Manual Vector Quality Guide', lb: 7 }
+],
+pinterest: [
+{ img: 'assets/pinterest-strategy.jpg?v=12', alt: '3-Angle 1000x1500 Pinterest Pin System', lb: 12 },
+{ img: 'assets/pinterest-redesign.jpg?v=12', alt: 'Product Photo to High-CTR Vertical Pin', lb: 13 }
+],
+merch: [
+{ img: 'assets/tshirt-1.jpg?v=12', alt: 'Custom Vector T-Shirt & Hoodie Graphic', lb: 14 },
+{ img: 'assets/tshirt-2.jpg?v=12', alt: 'Bold Streetwear Merch Artwork', lb: 15 },
+{ img: 'assets/behance-skeleton.jpg?v=12', alt: 'Streetwear Skeleton Client Merch Mascot', lb: 6 },
+{ img: 'assets/mascot-pinkdog.jpg?v=18', alt: 'Streetwear Pink Dog Merch Mascot', lb: 18 },
+{ img: 'assets/sticker-checklist.jpg?v=12', alt: 'Die-Cut Sticker & Print Prep Rules', lb: 14 }
+],
+motion: [
+{ img: 'assets/behance-set2.jpg?v=12', alt: 'Action & Chibi 5-Character Motion Lineup', lb: 5 },
+{ img: 'assets/mascot-ninja.jpg?v=18', alt: 'Stylized Female Ninja Action Character', lb: 17 },
+{ img: 'assets/mascot-cat.jpg?v=13', alt: 'Smart Black Cat SaaS/App Character', lb: 4 }
+],
+print: [
+{ img: 'assets/sticker-checklist.jpg?v=12', alt: 'Print-Ready Vector & Prepress Rules', lb: 11 },
+{ img: 'assets/mascot-catdog.jpg?v=12', alt: 'Print-Ready Packaging & Card Art', lb: 11 }
+]
+};
+document.querySelectorAll('.gig-gallery[data-gig-gallery]').forEach(gal => {
+const slides = GIG_GALLERIES[gal.dataset.gigGallery];
+if (!slides || !slides.length) return;
+const imgBtn = gal.querySelector('.gig-img-btn');
+const imgEl = imgBtn?.querySelector('img');
+const badgeEl = gal.querySelector('.gig-slide-badge');
+const dotsWrap = gal.querySelector('.gig-dots');
+const prevBtn = gal.querySelector('.gig-prev');
+const nextBtn = gal.querySelector('.gig-next');
+let cur = 0;
+if (dotsWrap) {
+dotsWrap.innerHTML = slides
+.map((_, i) => `<button type="button" class="gig-dot${i === 0 ? ' active' : ''}" data-idx="${i}" aria-label="Slide ${i + 1}"></button>`)
+.join('');
+}
+const dotBtns = dotsWrap ? [...dotsWrap.querySelectorAll('.gig-dot')] : [];
+function renderSlide(nextIdx) {
+cur = ((nextIdx % slides.length) + slides.length) % slides.length;
+const s = slides[cur];
+if (imgEl) {
+imgEl.src = s.img;
+imgEl.alt = s.alt;
+}
+if (imgBtn) imgBtn.dataset.lightbox = String(s.lb);
+if (badgeEl) badgeEl.textContent = `${cur + 1} / ${slides.length}`;
+dotBtns.forEach((d, i) => d.classList.toggle('active', i === cur));
+}
+if (prevBtn) prevBtn.addEventListener('click', e => { e.stopPropagation(); renderSlide(cur - 1); });
+if (nextBtn) nextBtn.addEventListener('click', e => { e.stopPropagation(); renderSlide(cur + 1); });
+dotBtns.forEach(d => d.addEventListener('click', e => { e.stopPropagation(); renderSlide(Number(d.dataset.idx)); }));
 });
 const PACKAGES = {
 mascot: {
