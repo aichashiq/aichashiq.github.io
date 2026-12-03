@@ -2,7 +2,7 @@
 (() => {
 const WORKS = [
 {
-img: 'assets/mascot-set.jpg?v=12',
+img: 'assets/mascot-set.jpg?v=36',
 cat: '2D Brand Mascot · Featured',
 service: '2D Mascot / Character',
 title: 'Multi-Pose 2D Cartoon Character Pack',
@@ -10,48 +10,48 @@ desc: 'Consistent multi-pose character lineup across construction, streetwear, t
 specs: 'Format: Multi-Pose Vector Set (AI, EPS, SVG, 300 DPI PNG) · Full Commercial Rights'
 },
 {
-img: 'assets/behance-fox.jpg?v=12',
-cat: 'Corporate 2D Mascot · 2026 Behance',
+img: 'assets/behance-fox.jpg?v=36',
+cat: 'Corporate 2D Mascot · 2026 Studio',
 service: '2D Mascot / Character',
 title: 'Executive Fennec Fox — Corporate 2D Brand Mascot',
 desc: 'Sharp executive 2D mascot character designed in Adobe Illustrator for SaaS, finance, consulting, and premium brand identities.',
 specs: 'Tool: Adobe Illustrator · Scalable Vector AI/EPS/SVG + High-Res Transparent PNG'
 },
 {
-img: 'assets/behance-tiger.jpg?v=12',
-cat: 'Esports & Gaming Mascot · 2026 Behance',
+img: 'assets/behance-tiger.jpg?v=36',
+cat: 'Esports & Gaming Mascot · 2026 Studio',
 service: '2D Mascot / Character',
 title: 'White Tiger Ninja — Esports & Gaming 2D Mascot',
 desc: 'Dynamic vector mascot character crafted with bold clean line weights for esports jerseys, creator merch, stickers, and stream branding.',
 specs: 'Tool: Adobe Illustrator · Print, Merch & Digital Ready Source Files'
 },
 {
-img: 'assets/mascot-monkey.jpg?v=12',
-cat: 'Trades & Service Mascot · 2026 Behance',
+img: 'assets/mascot-monkey.jpg?v=36',
+cat: 'Trades & Service Mascot · 2026 Studio',
 service: '2D Mascot / Character',
 title: 'Construction Handyman Monkey — Brand Mascot',
 desc: 'Friendly, confident 2D brand mascot illustrated for construction, HVAC, roofing, plumbing, and home-service businesses across trucks, uniforms, and signage.',
 specs: 'Tool: Adobe Illustrator · Print, Vehicle Wrap & Merch Ready Vector Files'
 },
 {
-img: 'assets/mascot-cat.jpg?v=13',
-cat: 'EdTech & SaaS Mascot · 2026 Behance',
+img: 'assets/mascot-cat.jpg?v=36',
+cat: 'EdTech & SaaS Mascot · 2026 Studio',
 service: '2D Mascot / Character',
 title: 'Smart Black Cat — EdTech & Tech Mascot',
 desc: 'Modern tech-savvy 2D mascot character illustrated in Adobe Illustrator for EdTech platforms, SaaS startups, mobile apps, and digital agencies.',
 specs: 'Tool: Adobe Illustrator · Scalable Vector AI/EPS/SVG + High-Res Transparent PNG'
 },
 {
-img: 'assets/behance-set2.jpg?v=12',
-cat: 'Character Pack · 2026 Behance',
+img: 'assets/behance-set2.jpg?v=36',
+cat: 'Character Pack · 2026 Studio',
 service: '2D Mascot / Character',
 title: 'Action, Chibi & Streetwear 5-Character Lineup',
 desc: 'Versatile multi-style 2D character sheet covering fantasy, chibi, cartoon, and urban streetwear illustration tailored for games, comics, and apparel.',
 specs: 'Tools: Adobe Illustrator & Clip Studio Paint EX · Full Commercial Rights'
 },
 {
-img: 'assets/behance-skeleton.jpg?v=12',
-cat: 'Streetwear Brand Mascot · 2026 Behance',
+img: 'assets/behance-skeleton.jpg?v=36',
+cat: 'Streetwear Brand Mascot · 2026 Studio',
 service: '2D Mascot / Character',
 title: 'Streetwear Skeleton — Custom Client Merch Mascot',
 desc: 'Custom commissioned character illustration created for bold streetwear hoodies, T-shirts, vinyl stickers, and urban packaging.',
@@ -66,7 +66,7 @@ desc: 'Complete 8-character streetwear apparel set hand-traced 100% manually usi
 specs: 'Tool: Adobe Illustrator · 100% Manual Pen Tool · AI, EPS, SVG, CMYK PDF'
 },
 {
-img: 'assets/mascot-pitbull.jpg?v=12',
+img: 'assets/mascot-pitbull.jpg?v=36',
 cat: 'Manual Vector Retrace · Client Order',
 service: 'Manual Vector Tracing',
 title: 'American Bully Pitbull — Client Vector Retrace',
@@ -130,36 +130,124 @@ desc: 'Original graphic design built cleanly in vectors so typography and outlin
 specs: 'Format: Outlined Fonts · Color-Separated Vector Ready'
 },
 {
-img: 'assets/mascot-chibi.jpg?v=18',
-cat: 'Anime & Chibi Mascot · 2026 Behance',
+img: 'assets/mascot-chibi.jpg?v=36',
+cat: 'Anime & Chibi Mascot · 2026 Studio',
 service: '2D Mascot / Character',
 title: 'Chibi Action Agent — 2D Anime Mascot Vector',
 desc: 'Crisp anime chibi agent character illustrated in Adobe Illustrator for gaming creators, YouTube channels, stickers, and merch.',
 specs: 'Tool: Adobe Illustrator · Scalable Vector AI/EPS/SVG + 300 DPI PNG'
 },
 {
-img: 'assets/mascot-ninja.jpg?v=18',
-cat: 'Game & Creator Art · 2026 Behance',
+img: 'assets/mascot-ninja.jpg?v=36',
+cat: 'Game & Creator Art · 2026 Studio',
 service: '2D Mascot / Character',
 title: 'Stylized Female Ninja Assassin — 2D Game Art',
 desc: 'Dynamic stylized 2D character illustration crafted with bold line weights and clean shading for game branding, posters, and esports.',
 specs: 'Tools: Adobe Illustrator & Clip Studio Paint EX · Full Commercial Rights'
 },
 {
-img: 'assets/mascot-pinkdog.jpg?v=18',
-cat: 'Streetwear Mascot · 2026 Behance',
+img: 'assets/mascot-pinkdog.jpg?v=36',
+cat: 'Streetwear Mascot · 2026 Studio',
 service: '2D Mascot / Character',
 title: 'Streetwear Pink Dog — Custom Merch Mascot',
 desc: 'High-attitude urban streetwear cartoon dog mascot built in clean print-ready vector layers for hoodies, tees, and die-cut stickers.',
 specs: 'Client Commission · Print-Ready Vector Artwork (AI, EPS, SVG, PNG)'
 },
 {
-img: 'assets/mascot-shaman.jpg?v=18',
-cat: 'Fantasy 2D Mascot · 2026 Behance',
+img: 'assets/mascot-shaman.jpg?v=36',
+cat: 'Fantasy 2D Mascot · 2026 Studio',
 service: '2D Mascot / Character',
 title: 'Wild Cartoon Shaman — Original 2D Mascot',
 desc: 'Expressive comic-style character mascot with dynamic motion pose crafted for tabletop games, comics, and bold brand packaging.',
 specs: 'Tool: Adobe Illustrator · Editable Vector Layers & Print-Ready Colors'
+},
+{
+img: 'assets/mascot-strongman.jpg?v=36',
+cat: 'Client Commission · 2D Mascot',
+service: '2D Mascot / Character',
+title: 'Minimalist Cartoon Strongman — Client Character',
+desc: 'Clean custom cartoon brand character created directly for a client with bold vector outlines ready for digital branding, merch, and stickers.',
+specs: 'Client Commission · Scalable Adobe Illustrator Vector (AI, EPS, SVG, PNG)'
+},
+{
+img: 'assets/mascot-rogue.jpg?v=36',
+cat: 'Fantasy Character Art · 2026 Studio',
+service: '2D Mascot / Character',
+title: 'Fantasy Adventurer Rogue — 2D Vector Character',
+desc: 'Stylized full-body 2D fantasy adventurer illustrated with crisp line art and cel-shading for indie games, book covers, and tabletop RPGs.',
+specs: 'Tools: Adobe Illustrator & Clip Studio Paint EX · Full Commercial Rights'
+},
+{
+img: 'assets/retrace-clown.jpg?v=36',
+cat: 'Manual Vector Retrace · Client Order',
+service: 'Manual Vector Tracing',
+title: 'Streetwear Clown Character — Client Vector Retrace',
+desc: '100% hand-traced Adobe Illustrator vector redraw commissioned for a streetwear apparel brand — razor-sharp outlines for DTF & screen print.',
+specs: '100% Manual Pen Tool · AI, EPS, SVG, CMYK PDF & 300 DPI PNG'
+},
+{
+img: 'assets/retrace-poncho.jpg?v=36',
+cat: 'Manual Vector Retrace · Client Order',
+service: 'Manual Vector Tracing',
+title: 'Checkered Poncho Character — Client Vector Retrace',
+desc: 'Precision manual vector tracing capturing every checkered pattern line cleanly for commercial clothing & vinyl sticker production.',
+specs: '100% Manual Pen Tool · Zero Auto-Trace · Print-Ready Vector Layers'
+},
+{
+img: 'assets/retrace-flag.jpg?v=36',
+cat: 'Manual Vector Retrace · Client Order',
+service: 'Manual Vector Tracing',
+title: 'Flag Pride Streetwear Character — Client Vector Retrace',
+desc: 'Detailed client character and emblem redrawn 100% manually in Adobe Illustrator with clean color separation for apparel drops.',
+specs: '100% Manual Pen Tool · Color-Separated Print & Embroidery Vector'
+},
+{
+img: 'assets/retrace-girl.jpg?v=36',
+cat: 'Manual Vector Retrace · Client Order',
+service: 'Manual Vector Tracing',
+title: 'Urban Streetwear Female Character — Client Retrace',
+desc: 'Clean scalable vector character rebuild from low-resolution client reference art — smooth anchor points and crisp shading.',
+specs: '100% Manual Pen Tool · AI, EPS, SVG & 300 DPI Transparent PNG'
+},
+{
+img: 'assets/retrace-lifter.jpg?v=36',
+cat: 'Manual Vector Retrace · Client Order',
+service: 'Manual Vector Tracing',
+title: '“Chino Loco” Dumbbell Lifter — Client Vector Retrace',
+desc: 'Custom gym & streetwear client artwork rebuilt manually in vector paths so typography, tattoos, and outlines print sharp at any scale.',
+specs: '100% Manual Pen Tool · Print, Merch & Decal Ready Vector'
+},
+{
+img: 'assets/retrace-coat.jpg?v=36',
+cat: 'Manual Vector Retrace · Client Order',
+service: 'Manual Vector Tracing',
+title: 'Curly-Haired Coat Character — Client Vector Retrace',
+desc: 'Detailed hair texture and apparel folds hand-traced cleanly in Adobe Illustrator for high-resolution merch & sticker printing.',
+specs: '100% Manual Pen Tool · Editable AI, EPS, SVG & Print PDF'
+},
+{
+img: 'assets/retrace-retro.jpg?v=36',
+cat: 'Manual Vector Retrace · Client Order',
+service: 'Manual Vector Tracing',
+title: 'Retro Hat & Suspenders Character — Client Retrace',
+desc: 'Clean vector redraw of a vintage streetwear client character with balanced line weights and crisp print-safe color fills.',
+specs: '100% Manual Pen Tool · AI, EPS, SVG & High-Res PNG'
+},
+{
+img: 'assets/retrace-shades.jpg?v=36',
+cat: 'Manual Vector Retrace · Client Order',
+service: 'Manual Vector Tracing',
+title: 'Shades & Poncho Character — Client Vector Retrace',
+desc: 'Commissioned client mascot character manually retraced for sharp commercial printing across apparel, decals, and packaging.',
+specs: '100% Manual Pen Tool · Clean Vector Paths · Zero Auto-Trace'
+},
+{
+img: 'assets/retrace-dj.jpg?v=36',
+cat: 'Manual Vector Retrace · Client Order',
+service: 'Manual Vector Tracing',
+title: '“HOMIES” DJ Clown Turntable — Client Vector Retrace',
+desc: 'Custom DJ mascot graphic manually redrawn with razor-sharp vector typography and bold print-ready contrast for streetwear merch.',
+specs: '100% Manual Pen Tool · AI, EPS, SVG, CMYK PDF & 300 DPI PNG'
 }
 ];
 const rootEl = document.documentElement;
@@ -544,6 +632,21 @@ menuToggle.setAttribute('aria-expanded', 'false');
 }
 const filterBtns = document.querySelectorAll('.filter-btn[data-filter]');
 const cards = document.querySelectorAll('.work-card');
+const portfolioGrid = document.getElementById('portfolioGrid');
+const motionShowcase = document.getElementById('motionShowcase');
+const toggleAllReelsBtn = document.getElementById('toggleAllReelsBtn');
+function updateReelsToggleLabel() {
+if (!toggleAllReelsBtn || !motionShowcase) return;
+const expanded = motionShowcase.classList.contains('is-expanded');
+toggleAllReelsBtn.textContent = expanded ? 'Show Top 6 Reels ↑' : 'Show All 18 Animation Reels ↓';
+toggleAllReelsBtn.setAttribute('aria-expanded', String(expanded));
+}
+if (toggleAllReelsBtn && motionShowcase) {
+toggleAllReelsBtn.addEventListener('click', () => {
+motionShowcase.classList.toggle('is-expanded');
+updateReelsToggleLabel();
+});
+}
 filterBtns.forEach(btn => {
 btn.addEventListener('click', () => {
 const cat = btn.dataset.filter;
@@ -551,6 +654,25 @@ filterBtns.forEach(b => {
 b.classList.toggle('active', b === btn);
 b.setAttribute('aria-selected', String(b === btn));
 });
+if (cat === 'motion') {
+if (portfolioGrid) portfolioGrid.style.display = 'none';
+if (motionShowcase) {
+motionShowcase.classList.remove('is-hidden');
+motionShowcase.classList.add('is-solo', 'is-expanded');
+updateReelsToggleLabel();
+}
+return;
+}
+if (portfolioGrid) portfolioGrid.style.display = '';
+if (motionShowcase) {
+const showMotionBelow = cat === 'recent' || cat === 'all';
+motionShowcase.classList.toggle('is-hidden', !showMotionBelow);
+motionShowcase.classList.remove('is-solo');
+if (showMotionBelow) {
+motionShowcase.classList.remove('is-expanded');
+updateReelsToggleLabel();
+}
+}
 let visIdx = 0;
 cards.forEach(c => {
 const show = cat === 'all' || (cat === 'recent' ? c.dataset.recent === 'true' : c.dataset.cat === cat);
@@ -574,9 +696,9 @@ mascot: [
 { img: 'assets/fv-logo-1.jpg?v=31', title: 'Custom Cartoon Mascot Logo — Fiverr Gig Showcase', cat: 'Fiverr Gig Sample · Mascot Logo', service: '2D Mascot / Character' },
 { img: 'assets/fv-logo-2.jpg?v=31', title: 'Business & Gaming Mascot Logo — Fiverr Gig Sample', cat: 'Fiverr Gig Sample · Mascot Logo', service: '2D Mascot / Character' },
 { img: 'assets/fv-logo-3.jpg?v=31', title: 'Esports & Brand Mascot Emblem — Fiverr Gig Sample', cat: 'Fiverr Gig Sample · Mascot Logo', service: '2D Mascot / Character' },
-{ img: 'assets/mascot-set.jpg?v=12', title: 'Multi-Pose 2D Cartoon Character Pack', cat: 'Studio Portfolio · 2D Mascots', service: '2D Mascot / Character' },
-{ img: 'assets/behance-fox.jpg?v=12', title: 'Executive Fennec Fox — Brand Mascot', cat: 'Studio Portfolio · 2026 Behance', service: '2D Mascot / Character' },
-{ img: 'assets/behance-tiger.jpg?v=12', title: 'White Tiger Ninja — Esports 2D Mascot', cat: 'Studio Portfolio · 2026 Behance', service: '2D Mascot / Character' }
+{ img: 'assets/mascot-set.jpg?v=36', title: 'Multi-Pose 2D Cartoon Character Pack', cat: 'Studio Portfolio · 2D Mascots', service: '2D Mascot / Character' },
+{ img: 'assets/behance-fox.jpg?v=36', title: 'Executive Fennec Fox — Brand Mascot', cat: 'Studio Portfolio · 2026 Studio', service: '2D Mascot / Character' },
+{ img: 'assets/behance-tiger.jpg?v=36', title: 'White Tiger Ninja — Esports 2D Mascot', cat: 'Studio Portfolio · 2026 Studio', service: '2D Mascot / Character' }
 ],
 vector: [
 { img: 'assets/fv-vector-1.jpg?v=31', title: 'Manual Vector Tracing Before & After — Official Fiverr Gig', cat: 'Fiverr Gig Sample · Vector Tracing', service: 'Manual Vector Tracing' },
@@ -596,8 +718,8 @@ pinterest: [
 merch: [
 { img: 'assets/tshirt-1.jpg?v=12', title: 'Custom Vector T-Shirt & Hoodie Graphic', cat: 'Apparel & Merch · Vector Art', service: 'Apparel & Sticker Graphics' },
 { img: 'assets/tshirt-2.jpg?v=12', title: 'Bold Streetwear & Print-Ready Merch Art', cat: 'Apparel & Merch · Streetwear', service: 'Apparel & Sticker Graphics' },
-{ img: 'assets/behance-skeleton.jpg?v=12', title: 'Streetwear Skeleton — Custom Client Merch Mascot', cat: 'Apparel & Merch · Commission', service: 'Apparel & Sticker Graphics' },
-{ img: 'assets/mascot-pinkdog.jpg?v=18', title: 'Streetwear Pink Dog — Custom Merch Mascot', cat: 'Apparel & Merch · Commission', service: 'Apparel & Sticker Graphics' }
+{ img: 'assets/behance-skeleton.jpg?v=36', title: 'Streetwear Skeleton — Custom Client Merch Mascot', cat: 'Apparel & Merch · Commission', service: 'Apparel & Sticker Graphics' },
+{ img: 'assets/mascot-pinkdog.jpg?v=36', title: 'Streetwear Pink Dog — Custom Merch Mascot', cat: 'Apparel & Merch · Commission', service: 'Apparel & Sticker Graphics' }
 ],
 print: [
 { img: 'assets/sticker-checklist.jpg?v=12', title: 'Print-Ready Vector & Prepress Rules (CMYK, Bleed & Cut-Lines)', cat: 'Brand Print · Prepress Ready', service: 'Print Collateral & Packaging' }
@@ -644,45 +766,139 @@ openCustomSlideLightbox(slides[cur]);
 }
 });
 const REEL_ITEMS = [
-{
-src: 'assets/reel-1.mp4?v=31',
-poster: 'assets/reel-1-poster.jpg?v=31',
-views: '@aichashiquniverse · ▶ 656k · EN',
-title: '2D Character Comedy Reel (656k Views)'
-},
-{
-src: 'assets/reel-2.mp4?v=31',
-poster: 'assets/reel-2-poster.jpg?v=31',
-views: '@aichashiquniverse · ▶ 313k · EN',
-title: '2D Storytelling Animation Reel (313k Views)'
-},
-{
-src: 'assets/reel-3.mp4?v=31',
-poster: 'assets/reel-3-poster.jpg?v=31',
-views: '@aichashiquniverse · ▶ 129k · EN',
-title: '2D Dialogue Comedy Reel (129k Views)'
-}
+{ src: 'assets/reel-1.mp4?v=31',  poster: 'assets/reel-1-poster.jpg?v=31',  viewsNum: '656k',  views: '@aichashiquniverse · ▶ 656k · EN',  title: 'Eye Contact with Crush (Twist)',      tag: '2D Comedy Reel' },
+{ src: 'assets/reel-2.mp4?v=31',  poster: 'assets/reel-2-poster.jpg?v=31',  viewsNum: '313k',  views: '@aichashiquniverse · ▶ 313k · EN',  title: 'The Friend Who Slowly Fades',         tag: '2D Storytelling' },
+{ src: 'assets/reel-3.mp4?v=31',  poster: 'assets/reel-3-poster.jpg?v=31',  viewsNum: '129k',  views: '@aichashiquniverse · ▶ 129k · EN',  title: '“I\'m So Brave” (Telling Dad)',       tag: '2D Dialogue Comedy' },
+{ src: 'assets/reel-4.mp4?v=36',  poster: 'assets/reel-4-poster.jpg?v=36',  viewsNum: '102k',  views: '@aichashiquniverse · ▶ 102k · EN',  title: 'New Year News Interview Twist',       tag: '2D Comedy Skit' },
+{ src: 'assets/reel-5.mp4?v=36',  poster: 'assets/reel-5-poster.jpg?v=36',  viewsNum: '42.2k', views: '@aichashiquniverse · ▶ 42.2k · EN', title: 'Heartbreak Street Encounter',         tag: '2D Emotional Story' },
+{ src: 'assets/reel-6.mp4?v=36',  poster: 'assets/reel-6-poster.jpg?v=36',  viewsNum: '31.3k', views: '@aichashiquniverse · ▶ 31.3k · EN', title: 'Recording Audio vs. Noisy Family',    tag: '2D Relatable Comedy' },
+{ src: 'assets/reel-7.mp4?v=36',  poster: 'assets/reel-7-poster.jpg?v=36',  viewsNum: '25.4k', views: '@aichashiquniverse · ▶ 25.4k · EN', title: '1:01 AM Upside-Down Phone Call',      tag: '2D Comedy Skit' },
+{ src: 'assets/reel-8.mp4?v=36',  poster: 'assets/reel-8-poster.jpg?v=36',  viewsNum: '6.4k',  views: '@aichashiquniverse · ▶ 6.4k · EN',  title: 'Party Night Squad Glow-Up',           tag: '2D Collab Motion' },
+{ src: 'assets/reel-9.mp4?v=36',  poster: 'assets/reel-9-poster.jpg?v=36',  viewsNum: '5.1k',  views: '@aichashiquniverse · ▶ 5.1k · EN',  title: 'Called Her Cute… Her Brother Came',   tag: '2D Comedy Short' },
+{ src: 'assets/reel-10.mp4?v=36', poster: 'assets/reel-10-poster.jpg?v=36', viewsNum: '2.1k',  views: '@aichashiquniverse · ▶ 2.1k · EN',  title: 'Library Study Crush (Anime Loop)',    tag: '2D Anime Short' },
+{ src: 'assets/reel-11.mp4?v=36', poster: 'assets/reel-11-poster.jpg?v=36', viewsNum: '2.1k',  views: '@aichashiquniverse · ▶ 2.1k · EN',  title: 'Exam Night vs. Crying Physics Book',  tag: '2D Character Comedy' },
+{ src: 'assets/reel-12.mp4?v=36', poster: 'assets/reel-12-poster.jpg?v=36', viewsNum: '1.7k',  views: '@aichashiquniverse · ▶ 1.7k · EN',  title: 'Street Interview: Real Life Talk',    tag: '2D Dialogue Skit' },
+{ src: 'assets/reel-13.mp4?v=36', poster: 'assets/reel-13-poster.jpg?v=36', viewsNum: '1.6k',  views: '@aichashiquniverse · ▶ 1.6k · EN',  title: 'Chaotic Squad Singing Collab',        tag: '2D Animated Collab' },
+{ src: 'assets/reel-14.mp4?v=36', poster: 'assets/reel-14-poster.jpg?v=36', viewsNum: '1.4k',  views: '@aichashiquniverse · ▶ 1.4k · EN',  title: 'Loud Music Next to You (Meme)',       tag: '2D Loop Animation' },
+{ src: 'assets/reel-15.mp4?v=36', poster: 'assets/reel-15-poster.jpg?v=36', viewsNum: '1.2k',  views: '@aichashiquniverse · ▶ 1.2k · EN',  title: '“Daddy\'s Home” Suit Motion Edit',    tag: '2D Motion Ad Style' },
+{ src: 'assets/reel-16.mp4?v=36', poster: 'assets/reel-16-poster.jpg?v=36', viewsNum: '988',   views: '@aichashiquniverse · ▶ 988 · EN',   title: 'Mountain Reflection (Life Realization)', tag: '2D Atmospheric Loop' },
+{ src: 'assets/reel-17.mp4?v=36', poster: 'assets/reel-17-poster.jpg?v=36', viewsNum: '899',   views: '@aichashiquniverse · ▶ 899 · EN',   title: 'Hand-Drawn Coloring & Shading BTS',   tag: 'Studio Process Reel' },
+{ src: 'assets/reel-18.mp4?v=36', poster: 'assets/reel-18-poster.jpg?v=36', viewsNum: '843',   views: '@aichashiquniverse · ▶ 843 · EN',   title: 'Lo-Fi Chill Music Character Loop',    tag: '2D Animated GIF Loop' }
 ];
 const REEL_SUBS = [
 [
 [0, 4.8, '♪ Romantic music...'],
 [4.8, 9.8, 'Both lock eyes & blush...'],
 [9.8, 13.8, '“Wait... she\'s smiling at me?!”'],
-[13.8, 25, 'Wall sign: “DO NOT PEE HERE!” 😭']
+[13.8, 40, 'Wall sign: “DO NOT PEE HERE!” 😭']
 ],
 [
 [0, 2.7, '“Have you ever noticed...”'],
 [2.7, 6.1, '“Your best friend didn\'t really leave you...”'],
 [6.1, 9.6, '2015: Laughing together every day'],
 [9.6, 12.6, '2021: Still inseparable best friends'],
-[12.6, 25, '“Bro, when are you free? Miss hanging out.”']
+[12.6, 40, '“Bro, when are you free? Miss hanging out.”']
 ],
 [
 [0, 3.2, 'Her: “Told your dad about us?”'],
 [3.2, 4.3, 'Him: “Oh no...”'],
 [4.3, 8.2, '“Wait, telling him now — not scared!”'],
 [8.2, 13.5, 'Practice: “Dad, I want to marry her...”'],
-[13.5, 25, '(Still practicing nervously...)']
+[13.5, 40, '(Still practicing nervously...)']
+],
+[
+[0, 3.2, 'Reporter: “What did you pray for this New Year?”'],
+[3.2, 7.2, '“Sir, I pray God blesses everyone...”'],
+[7.2, 11.8, '“...just start with ME first!” 😂'],
+[11.8, 14.5, '“Happy New Year!”'],
+[14.5, 19.0, 'Friend: “Wait — doesn\'t the world end in 2026?!”'],
+[19.0, 40, 'Enjoy Today · Happy New Year!']
+],
+[
+[0, 6.2, 'Walking down the street on an ordinary day...'],
+[6.2, 12.2, 'Spots her holding someone else\'s hand...'],
+[12.2, 20.0, 'She freezes when their eyes meet...'],
+[20.0, 27.2, 'Flashback: All their happy memories together...'],
+[27.2, 40, 'Her: “Sorry... I love someone else now.”']
+],
+[
+[0, 5.2, '“Okay listen, I wanted to tell you...”'],
+[5.2, 12.0, '(Instant household chaos erupts outside!)'],
+[12.0, 17.2, 'Family: “Who\'s been in the bathroom an hour?!”'],
+[17.2, 25.0, '(Soul leaves his body — dogs barking too!)'],
+[25.0, 40, '“...I give up recording today.” 😭']
+],
+[
+[0, 3.8, 'Reads phone upside down (1:01 AM looks like 10:11!)'],
+[3.8, 13.8, '♪ Loud ringtone: “Pick up your phone!”'],
+[13.8, 21.5, '“It\'s 10 AM! We had to meet the bride at 9!”'],
+[21.5, 27.0, 'Friend checks clock (1:13 AM): “BRO IT\'S 1 AM!!”'],
+[27.0, 40, '“Wait what are you on?! Hanging up!” 😂']
+],
+[
+[0, 6.5, 'Her: “Are you coming to the party?” · “Definitely!”'],
+[6.5, 14.2, 'Friends on calls: “Yeah, I\'m coming too!”'],
+[14.2, 19.2, 'Everyone: “Count me in for tonight!”'],
+[19.2, 28.0, '♪ Party Night: Squad pulls up in sharp suits!'],
+[28.0, 40, '♪ Full 2D creator squad transformation!']
+],
+[
+[0, 2.8, '“Come on, you\'re making such a big deal...”'],
+[2.8, 7.2, '(Her angry brother shows up with a nailed bat!)'],
+[7.2, 11.2, '“I literally only said one thing...”'],
+[11.2, 40, '“...that you look very beautiful today!” 😅']
+],
+[
+[0, 3.8, '♪ Studying quietly in the library...'],
+[3.8, 10.5, 'She leans in to help him write… *instant blush*'],
+[10.5, 14.8, '♪ Daydreaming about her all afternoon...'],
+[14.8, 40, '♪ Chilling with love songs (@AichAshiq cord)']
+],
+[
+[0, 5.5, '*Big yawn* Waking up at his study desk...'],
+[5.5, 11.5, '“I\'m tired from sleeping… need another nap!”'],
+[11.5, 16.5, '“Exam is tomorrow! Better study a little...”'],
+[16.5, 25.0, 'Book singing: “Don\'t touch me! Stay away!”'],
+[25.0, 40, 'Crying Physics Book: “Let me go! You\'ll never get me!” 😭']
+],
+[
+[0, 4.8, 'Reporter: “Suppose you\'re poor…” · “I AM poor!”'],
+[4.8, 9.2, '“We\'re middle class — that\'s just called poor!”'],
+[9.2, 14.8, 'Reporter: “Suppose you had a GF — why would she stay?”'],
+[14.8, 21.5, '“Probably because she\'s even poorer than me!”'],
+[21.5, 26.5, 'Reporter: “Maybe she truly loves you?”'],
+[26.5, 40, '“Bro, without money even family forgets you…” 😢']
+],
+[
+[0, 4.2, '“When the squad hasn\'t caused chaos in days...”'],
+[4.2, 7.2, 'Friend #2 joins in with a mic at full blast!'],
+[7.2, 40, 'Friend #3: “Why am I even friends with them…” 😂']
+],
+[
+[0, 12.0, 'POV: Stranger next to you blasts loud music on speaker…'],
+[12.0, 27.0, 'Trying to survive the noise without losing it… 🎧'],
+[27.0, 40, '*Finally snaps & knocks the speaker out!* 💥']
+],
+[
+[0, 4.5, 'Custom 2D Character Motion & Glitch Transition'],
+[4.5, 15.5, '♪ Beat-synced frame flashes & dynamic lighting'],
+[15.5, 40, '“Daddy\'s Home” — High-Impact 2D Social Ad Style']
+],
+[
+[0, 6.0, '“When you realize who you were…”'],
+[6.0, 13.5, '“…who you could have been, and where you are.”'],
+[13.5, 40, 'Created by @AichAshiqUniverse · 2D Motion']
+],
+[
+[0, 3.0, 'Final 2D Character Frame — 100% Hand-Crafted'],
+[3.0, 13.0, 'Step 1: Clean Vector Line Art & Flat Coloring'],
+[13.0, 26.0, 'Step 2: Custom Lighting, Shadows & Cel-Shading'],
+[26.0, 40, 'Step 3: Final Polish Ready for 2D Animation!']
+],
+[
+[0, 10.0, '♪ Smooth 2D Lo-Fi Character Animation Loop'],
+[10.0, 20.0, 'Subtle breathing & floating musical notes'],
+[20.0, 40, 'Ideal for Spotify Canvas, YouTube Lo-Fi & GIF Ads']
 ]
 ];
 function getSubLine(idx, t) {
@@ -692,6 +908,7 @@ const cue = cues.find(c => t >= c[0] && t < c[1]) || cues[cues.length - 1];
 return cue ? cue[2] : '';
 }
 const reelTiles = [...document.querySelectorAll('#gigReelsStrip .reel-tile')];
+const motionReelsGrid = document.getElementById('motionReelsGrid');
 const reelModal = document.getElementById('reelModal');
 const reelModalBackdrop = document.getElementById('reelModalBackdrop');
 const reelModalClose = document.getElementById('reelModalClose');
@@ -715,17 +932,21 @@ activeReelIdx = ((idx % REEL_ITEMS.length) + REEL_ITEMS.length) % REEL_ITEMS.len
 const item = REEL_ITEMS[activeReelIdx];
 reelTiles.forEach(t => {
 const v = t.querySelector('video');
-if (v) {
-v.muted = true;
-v.pause();
-}
+if (v) { v.muted = true; v.pause(); }
 });
+if (motionReelsGrid) {
+motionReelsGrid.querySelectorAll('.motion-reel-card').forEach(card => {
+card.classList.remove('is-hover-playing');
+const v = card.querySelector('video');
+if (v) { v.muted = true; v.pause(); }
+});
+}
 rmVideo.src = item.src;
 rmVideo.poster = item.poster;
 rmVideo.muted = false;
 rmVideo.currentTime = 0;
 if (rmViews) rmViews.textContent = item.views;
-if (rmTitle) rmTitle.textContent = item.title;
+if (rmTitle) rmTitle.textContent = `${activeReelIdx + 1}/${REEL_ITEMS.length} · ${item.title}`;
 if (rmMuteBtn) rmMuteBtn.textContent = '🔊';
 if (rmPlayIndicator) rmPlayIndicator.hidden = true;
 syncModalSub();
@@ -734,7 +955,7 @@ document.body.style.overflow = 'hidden';
 rmVideo.play().catch(() => {
 if (rmPlayIndicator) rmPlayIndicator.hidden = false;
 });
-trackEvent('reel_modal_open', { reel: activeReelIdx + 1 });
+trackEvent('reel_modal_open', { reel: activeReelIdx + 1, title: item.title });
 }
 function closeReelModal() {
 if (!reelModal || reelModal.hidden) return;
@@ -782,6 +1003,58 @@ if (reelNextBtn) reelNextBtn.addEventListener('click', () => openReelModal(activ
 if (reelModalClose) reelModalClose.addEventListener('click', closeReelModal);
 if (reelModalBackdrop) reelModalBackdrop.addEventListener('click', closeReelModal);
 if (rmBookBtn) rmBookBtn.addEventListener('click', closeReelModal);
+if (motionReelsGrid) {
+motionReelsGrid.innerHTML = REEL_ITEMS.map((item, idx) => `
+<article class="motion-reel-card" data-reel-idx="${idx}" ${idx >= 6 ? 'data-extra-reel="true"' : ''} role="button" tabindex="0" aria-label="Play ${item.title} with voice and English subtitles">
+<div class="mr-media">
+<img src="${item.poster}" alt="${item.title} — 2D Animation Reel" loading="lazy" />
+<video muted loop playsinline preload="none" data-src="${item.src}"></video>
+<span class="mr-views">▶ ${item.viewsNum} · EN</span>
+<span class="mr-play" aria-hidden="true">▶</span>
+<div class="mr-sub" aria-live="off">${getSubLine(idx, 0)}</div>
+</div>
+<div class="mr-caption">
+<strong>${item.title}</strong>
+<span>${item.tag}</span>
+</div>
+</article>
+`).join('');
+const canHover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+motionReelsGrid.querySelectorAll('.motion-reel-card').forEach(card => {
+const idx = Number(card.dataset.reelIdx);
+const vid = card.querySelector('video');
+const subEl = card.querySelector('.mr-sub');
+let lastLine = '';
+if (vid && subEl) {
+vid.addEventListener('timeupdate', () => {
+const line = getSubLine(idx, vid.currentTime || 0);
+if (line && line !== lastLine) {
+lastLine = line;
+subEl.textContent = line;
+}
+});
+}
+if (canHover && vid) {
+card.addEventListener('mouseenter', () => {
+if (!vid.getAttribute('src')) vid.setAttribute('src', vid.dataset.src);
+vid.muted = true;
+card.classList.add('is-hover-playing');
+vid.play().catch(() => {});
+});
+card.addEventListener('mouseleave', () => {
+card.classList.remove('is-hover-playing');
+vid.pause();
+});
+}
+card.addEventListener('click', () => openReelModal(idx));
+card.addEventListener('keydown', e => {
+if (e.key === 'Enter' || e.key === ' ') {
+e.preventDefault();
+openReelModal(idx);
+}
+});
+});
+}
 if (reelTiles.length) {
 reelTiles.forEach((tile, idx) => {
 const reelIdx = Number(tile.dataset.reelIdx ?? idx);
