@@ -248,6 +248,22 @@ service: 'Manual Vector Tracing',
 title: '“HOMIES” DJ Clown Turntable — Client Vector Retrace',
 desc: 'Custom DJ mascot graphic manually redrawn with razor-sharp vector typography and bold print-ready contrast for streetwear merch.',
 specs: '100% Manual Pen Tool · AI, EPS, SVG, CMYK PDF & 300 DPI PNG'
+},
+{
+img: 'assets/mascot-spongebob.jpg?v=39',
+cat: 'Custom Character Pose · 2026 Studio',
+service: '2D Mascot / Character',
+title: 'SpongeBob — Custom 2D Character Pose Illustration',
+desc: 'Dynamic full-color custom cartoon character pose hand-crafted cleanly in Adobe Illustrator with bold expressive vector linework.',
+specs: 'Tool: Adobe Illustrator · Scalable Vector AI/EPS/SVG + 300 DPI PNG'
+},
+{
+img: 'assets/tracing-bmo.jpg?v=39',
+cat: 'Manual Vector Tracing · 2026 Studio',
+service: 'Manual Vector Tracing',
+title: 'BMO Pixel Art → Crisp Print-Ready Vector Redraw',
+desc: '100% manual Adobe Illustrator Pen Tool redraw transforming blurry pixelated character art into sharp, scalable vector paths ready for print & merch.',
+specs: 'Tool: Adobe Illustrator · 100% Manual Pen Tool · AI, EPS, SVG, CMYK PDF'
 }
 ];
 const rootEl = document.documentElement;
@@ -693,7 +709,8 @@ mascot: [
 { img: 'assets/fv-logo-3.jpg?v=31', title: 'Esports & Brand Mascot Emblem — Fiverr Gig Sample', cat: 'Fiverr Gig Sample · Mascot Logo', service: '2D Mascot / Character' },
 { img: 'assets/mascot-set.jpg?v=36', title: 'Multi-Pose 2D Cartoon Character Pack', cat: 'Studio Portfolio · 2D Mascots', service: '2D Mascot / Character' },
 { img: 'assets/behance-fox.jpg?v=36', title: 'Executive Fennec Fox — Brand Mascot', cat: 'Studio Portfolio · 2026 Studio', service: '2D Mascot / Character' },
-{ img: 'assets/behance-tiger.jpg?v=36', title: 'White Tiger Ninja — Esports 2D Mascot', cat: 'Studio Portfolio · 2026 Studio', service: '2D Mascot / Character' }
+{ img: 'assets/behance-tiger.jpg?v=36', title: 'White Tiger Ninja — Esports 2D Mascot', cat: 'Studio Portfolio · 2026 Studio', service: '2D Mascot / Character' },
+{ img: 'assets/mascot-spongebob.jpg?v=39', title: 'SpongeBob — Custom 2D Character Pose', cat: 'Studio Portfolio · Custom Pose', service: '2D Mascot / Character' }
 ],
 vector: [
 { img: 'assets/fv-vector-1.jpg?v=31', title: 'Manual Vector Tracing Before & After — Official Fiverr Gig', cat: 'Fiverr Gig Sample · Vector Tracing', service: 'Manual Vector Tracing' },
@@ -701,6 +718,7 @@ vector: [
 { img: 'assets/fv-vector-3.jpg?v=31', title: 'Clean Hand-Traced Vector Conversion — Fiverr Gig Sample', cat: 'Fiverr Gig Sample · Vector Tracing', service: 'Manual Vector Tracing' },
 { img: 'assets/tracing-1.jpg?v=12', title: 'Low-Res Artwork → Crisp Print-Ready Vector', cat: 'Studio Portfolio · Manual Tracing', service: 'Manual Vector Tracing' },
 { img: 'assets/tracing-2.jpg?v=12', title: 'Detailed Cartoon Chef — Manual Vector Redraw', cat: 'Studio Portfolio · Manual Tracing', service: 'Manual Vector Tracing' },
+{ img: 'assets/tracing-bmo.jpg?v=39', title: 'BMO Pixel Art → Crisp Print-Ready Vector Redraw', cat: 'Studio Portfolio · Manual Tracing', service: 'Manual Vector Tracing' },
 { img: 'assets/vector-8pack.jpg?v=12', title: '8-Character Streetwear Manual Vector Retrace Pack', cat: 'Studio Portfolio · Manual Retrace', service: 'Manual Vector Tracing' }
 ],
 pinterest: [
